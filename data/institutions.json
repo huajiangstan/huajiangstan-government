@@ -1,6 +1,43 @@
 [
- {"id":"library","zh":"華江斯坦國家圖書館","en":"National Library of Huajiangstan","description":"法規、憲政文件與國家文獻","descriptionEn":"Laws, constitutional documents and national archives","icon":"library","url":null},
- {"id":"museum","zh":"華江斯坦國家博物館","en":"National Museum of Huajiangstan","description":"歷史文物、文化資產與線上展覽","descriptionEn":"Historical collections, cultural heritage and online exhibitions","icon":"museum","url":"https://sites.google.com/view/nmhuajiangstan/頁首-home-page"},
- {"id":"academy","zh":"柳京科學院","en":"Academy of Sciences of Liukyo","description":"國家學術研究機構","descriptionEn":"National academic research institution","icon":"science","url":null},
- {"id":"telegraph","zh":"華江斯坦電訊報","en":"The Telegraph of Huajiangstan","description":"官方新聞與報導","descriptionEn":"Official news and reporting","icon":"news","url":null}
+  {
+    "id": "library",
+    "zh": "華江斯坦國家圖書館",
+    "en": "National Library of Huajiangstan",
+    "description": "法規、憲政文件與國家文獻",
+    "descriptionEn": "Laws, constitutional documents and national archives",
+    "icon": "library",
+    "url": "https://huajiangstan.github.io/index.html",
+    "image": "institutions/library.webp"
+  },
+  {
+    "id": "museum",
+    "zh": "華江斯坦國家博物館",
+    "en": "National Museum of Huajiangstan",
+    "description": "歷史文物、文化資產與線上展覽",
+    "descriptionEn": "Historical collections, cultural heritage and online exhibitions",
+    "icon": "museum",
+    "url": "https://sites.google.com/view/nmhuajiangstan/頁首-home-page",
+    "image": "emblem.png"
+  },
+  {
+    "id": "academy",
+    "zh": "柳京科學院",
+    "en": "Academy of Sciences of Liukyo",
+    "description": "國家學術研究機構",
+    "descriptionEn": "National academic research institution",
+    "icon": "science",
+    "url": null,
+    "image": "institutions/academy.webp",
+    "status": "尚未設置網站",
+    "statusEn": "No website yet"
+  },
+  {
+    "id": "telegraph",
+    "zh": "華江斯坦電訊報",
+    "en": "The Telegraph of Huajiangstan",
+    "description": "官方新聞與報導",
+    "descriptionEn": "Official news and reporting",
+    "icon": "news",
+    "url": null
+  }
 ]

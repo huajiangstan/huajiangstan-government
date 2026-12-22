@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "name": "華江斯坦政府資訊網",
   "nameEn": "Government Information Website of Huajiangstan",
   "country": "華江斯坦君憲國",
@@ -37,7 +37,7 @@
       "zh": "正式建國"
     },
     {
-      "value": "柳京 Lyudpolya",
+      "value": "柳德波利亞皇冠領地（柳京）",
       "en": "Capital",
       "zh": "法定首都"
     },

@@ -18,15 +18,16 @@ await page.locator('input#site-search').fill('zxzxzxzx');
 assert.match(await page.locator('#search-results').innerText(),/No matching results/);
 await page.keyboard.press('Escape');
 assert.equal(await page.locator('dialog').isVisible(),false);
-for(const section of ['about','palace','government','foreign','news','services','resources','symbols','history','divisions']){
+for(const section of ['about','palace','government','foreign','news','services','resources','symbols','history','divisions','division-lyudpolya','division-dnetlinta','division-huajiangnesia','division-huilannesia','division-graciana','division-arpads']){
  await page.goto(new URL('pages/'+section+'.html',root).href);
  assert.equal(await page.locator('h1').count(),1);
- assert.equal(await page.locator('nav a[aria-current="page"]').count(),1);
+ assert.equal(await page.locator('nav a[aria-current="page"]').count(),section==='resources'?0:1);
+ assert.equal(await page.locator('nav a').count(),6);
  assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth));
 }
 await page.goto(new URL('pages/about.html',root).href);
 await page.locator('.country-nav a').filter({hasText:'國家象徵'}).click();
-assert.equal(await page.locator('.symbol-card').count(),3);
+assert.equal(await page.locator('.symbol-card').count(),4);
 assert.equal(await page.locator('.symbol-art img').count(),2);
 assert.equal(await page.locator('.symbol-art img').evaluateAll(imgs=>imgs.every(img=>img.naturalWidth>0)),true);
 await page.locator('.country-nav a').filter({hasText:'行政區劃'}).click();
@@ -34,11 +35,15 @@ assert.equal(await page.locator('.division-card').count(),6);
 await page.locator('.search-trigger').click();
 await page.locator('#site-search').fill('阿爾帕德');
 await page.locator('#search-results a').filter({hasText:'阿爾帕德州'}).last().click();
-assert.match(page.url(),/divisions.html#arpads/);
+assert.match(page.url(),/division-arpads.html/);
 await page.goto(new URL('pages/history.html',root).href);
 assert.equal(await page.locator('.history-period').count(),5);
-await page.locator('a[href="#present"]').click();
-assert.match(page.url(),/#present/);
+await page.locator('a[href="#reform"]').click();
+assert.match(page.url(),/#reform/);
+await page.goto(new URL('pages/palace.html',root).href);
+assert.equal(await page.locator('.royal-person').count(),5);
+assert.equal(await page.locator('.successor').count(),3);
+assert.match(await page.locator('#successors').innerText(),/Successive Sultans and Sultanas/);
 await page.goto(new URL('pages/news.html',root).href);
 await page.locator('[data-filter="foreign"]').click();
 assert.equal(await page.locator('.news-card:visible').count(),0);
@@ -57,11 +62,11 @@ assert.match(page.url(),/foreign.html/);
 assert.equal(await page.locator('nav').isVisible(),false);
 for (const width of [320,390,768,1024,1365]){
  await page.setViewportSize({width,height:800});
- for (const path of ['index.html','pages/about.html','pages/symbols.html','pages/history.html','pages/divisions.html']){
+ for (const path of ['index.html','pages/about.html','pages/symbols.html','pages/history.html','pages/divisions.html','pages/division-arpads.html','pages/palace.html','pages/resources.html']){
   await page.goto(new URL(path,root).href);
   assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth),'overflow at '+width+' '+path);
  }
 }
 assert.deepEqual(errors,[]);
-console.log('PASS: 11 pages, local images, desktop/mobile nav, search, news filters, 5 widths, no browser console errors.');
+console.log('PASS: 17 pages, local images, desktop/mobile nav, search, news filters, 5 widths, no browser console errors.');
 await browser.close();

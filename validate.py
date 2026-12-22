@@ -1,0 +1,53 @@
+"""Offline validation of generated pages and local links (standard library only)."""
+from pathlib import Path
+from html.parser import HTMLParser
+import json,re
+ROOT=Path(__file__).parent
+class Doc(HTMLParser):
+    def __init__(self,path):
+        super().__init__(); self.tags=[]; self.feed(path.read_text(encoding='utf-8'))
+    def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
+    def ids(self):return [a['id'] for t,a in self.tags if 'id' in a]
+    def count(self,cls):return sum(cls in a.get('class','').split() for t,a in self.tags)
+    def all(self,t):return [a for k,a in self.tags if k==t]
+def validate():
+    html=sorted(ROOT.rglob('*.html'))
+    assert len(html)==17,len(html)
+    docs={f.resolve():Doc(f) for f in html}
+    for f in html:
+        doc=docs[f.resolve()]
+        assert len(doc.all('h1'))==1,f
+        assert len(doc.ids())==len(set(doc.ids())),f
+        for t,a in doc.tags:
+            href=a.get('href',a.get('src'))
+            if not href or re.match(r'^[a-zA-Z]+:',href):continue
+            path,_,anchor=href.partition('#')
+            dest=(f.parent/path).resolve() if path else f.resolve()
+            assert dest.exists(),(f,href)
+            if anchor and dest.suffix=='.html':assert anchor in docs[dest].ids(),(f,href)
+        assert 'v0.3.0' in f.read_text(),f
+        assert not any(t=='a' and a.get('href','').endswith('resources.html') and a.get('aria-current')=='page' for t,a in doc.tags)
+        assert sum(a.get('aria-current')=='page' for t,a in doc.tags)==(0 if f.stem in ('index','resources') else 1),f
+    index=json.loads((ROOT/'assets/js/search-data.js').read_text().removeprefix('window.SEARCH_INDEX = ').strip().removesuffix(';'))
+    for x in index:
+        if x['href'].startswith('https:'):continue
+        path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
+        assert dest in docs,x
+        if anchor:assert anchor in docs[dest].ids(),x
+    assert len(index)==87,len(index)
+    page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
+    assert page('divisions').count('division-overview')==6
+    assert sum(page('division-'+d).count('division-symbol') for d in ['lyudpolya','dnetlinta','huajiangnesia','huilannesia','graciana','arpads'])==9
+    assert page('palace').count('royal-person')==5
+    assert page('palace').count('successor')==3
+    assert page('history').count('history-period')==5
+    assert page('resources').count('resource-emblem')==3
+    assert 'Successive Sultans and Sultanas' in (ROOT/'pages/palace.html').read_text()
+    assert 'Sultanah' not in (ROOT/'pages/palace.html').read_text()
+    assert 'Dye the sky in my hue' in (ROOT/'pages/division-arpads.html').read_text()
+    assert '2023-01-01' in (ROOT/'pages/history.html').read_text()
+    assert 'Crown Territory of Lyudpolya' in (ROOT/'pages/about.html').read_text()
+    assert 'We Will Fight Alongside Dragons and Eagles' in (ROOT/'pages/symbols.html').read_text()
+    assert 'https://huajiangstan.github.io/index.html' in (ROOT/'index.html').read_text()
+    print(f'PASS: {len(html)} pages, {len(index)} search records, all local links and anchors, 6 division profiles, 9 flag/emblem displays, 5 royal portraits, 3 successive rulers.')
+if __name__=='__main__':validate()

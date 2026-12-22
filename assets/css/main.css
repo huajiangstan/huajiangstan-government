@@ -11,3 +11,72 @@
 .country-content{display:grid;gap:24px;min-width:0}.country-description{line-height:1.78;font-size:1rem;margin-top:12px}.country-description .bilingual>[lang=en]{font-size:.88em;color:var(--muted);margin-top:8px;line-height:1.6}.profile-intro{background:white;border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 240px;align-items:center;gap:32px;padding:28px;border-top:3px solid var(--gold)}.profile-art{display:grid;place-items:center}.profile-art img{object-fit:contain;max-height:226px}.profile-data{margin:0;background:white;border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.profile-data>div{padding:15px 19px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;overflow-wrap:anywhere}.profile-data>div:nth-child(odd){border-right:1px solid var(--line)}.profile-data dt{color:var(--muted);font-weight:600;font-size:.86rem}.profile-data dd{margin:0;font-weight:700;color:var(--green)}.profile-data dd [lang=en]{color:var(--muted);margin-top:4px}.country-block h2{margin-bottom:15px}.country-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.country-card{position:relative;background:white;border:1px solid var(--line);border-top:3px solid var(--gold);padding:24px 20px 46px}.country-card:hover{background:#f5efdf;border-color:var(--gold)}.country-card h3,.history-event h3{color:var(--green);font-size:1.17rem}.country-card h3 [lang=en],.history-event h3 [lang=en]{color:var(--muted);margin-top:4px}.country-card .arrow{position:absolute;right:20px;bottom:15px;color:#78591c}.country-source{border-top:1px solid var(--line);padding-top:18px;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}.country-source p>.bilingual+.bilingual{margin-top:10px}.country-source .bilingual>[lang=en]{font-size:.9em;margin-top:4px}.country-source .source-link{margin-top:12px}.symbol-card{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);padding:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;scroll-margin-top:16px}.symbol-card:has(.symbol-art){grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}.symbol-art{background:var(--cream);border:1px solid var(--line);min-height:245px;padding:20px;display:grid;place-items:center}.symbol-art img{width:100%;max-width:350px;max-height:300px;object-fit:contain}.symbol-card .source-link{margin-top:15px}.country-jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:white;padding:14px;border:1px solid var(--line)}.country-jump>span{font-weight:700;margin-right:10px}.country-jump a{border:1px solid var(--line);padding:5px 12px;font-size:.83rem}.country-jump a:hover{border-color:var(--gold);background:#f4efe1}.history-period{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;scroll-margin-top:15px}.history-period>header{padding:16px 0}.history-period>header p{color:#78591c;font-weight:700;margin-bottom:7px}.history-events{border-left:2px solid var(--gold);display:grid;gap:10px;padding-left:18px}.history-event{position:relative;display:grid;grid-template-columns:minmax(0,106px) minmax(0,1fr);gap:16px;background:white;border:1px solid var(--line);padding:19px;scroll-margin-top:15px}.history-event:before{content:"";position:absolute;left:-24px;top:26px;width:10px;height:10px;background:var(--gold);border:2px solid var(--cream);transform:rotate(45deg)}.history-date{font-size:.82rem;color:#78591c;font-weight:700;font-variant-numeric:tabular-nums}.history-event .country-description{margin-top:6px;font-size:.94rem}.division-summary{background:var(--green);color:white;display:flex;align-items:center;gap:24px;padding:23px 27px;border-bottom:3px solid var(--gold);flex-wrap:wrap}.division-summary strong{color:#f5dfa1;font-size:2.3rem;white-space:nowrap}.division-summary .bilingual{font-size:1.15rem;font-weight:700}.division-summary .source-link{color:#f5dfa1;margin-left:auto}.division-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.division-card{background:white;border:1px solid var(--line);padding:22px;border-top:3px solid var(--gold);scroll-margin-top:15px}.division-type{display:inline-block;color:#78591c;background:#f4ebcf;padding:4px 9px;font-size:.78rem;font-weight:700;margin-bottom:10px}.division-type [lang]{display:inline}.division-type [lang=en]{margin-left:8px}.division-card .profile-data{margin-top:16px;border:0;display:block}.division-card .profile-data>div{border-right:0;padding:10px 0}.division-card .country-description{font-size:.94rem}.country-content :target{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:950px){.profile-data{grid-template-columns:1fr}.profile-data>div:nth-child(odd){border-right:0}.history-period{grid-template-columns:minmax(0,195px) minmax(0,1fr)}}
 @media(max-width:700px){.country-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.country-nav a{padding:10px 5px;font-size:.9rem}.country-content{gap:18px}.profile-intro{grid-template-columns:1fr;padding:19px;gap:15px}.profile-art{grid-row:1}.profile-art img{max-height:155px}.profile-data>div{padding:12px}.country-cards,.division-grid{grid-template-columns:1fr}.country-card{padding:18px 16px 38px}.symbol-card,.symbol-card:has(.symbol-art){grid-template-columns:1fr;padding:16px;gap:15px}.symbol-art{min-height:0}.symbol-art img{max-height:220px}.history-period{grid-template-columns:1fr;gap:5px}.history-period>header{padding:8px 0}.history-event{grid-template-columns:1fr;padding:14px;gap:4px}.history-event:before{top:20px}.division-summary{padding:15px;gap:12px}.division-summary strong{font-size:1.8rem}.division-summary .source-link{margin-left:0}.division-card{padding:15px}.country-source{font-size:.81rem}}
+
+/* v0.3.0: national resources, regional profiles and palace */
+.nav-inner{grid-template-columns:repeat(6,minmax(0,1fr))}
+.resource-emblem{display:block;width:76px;height:76px;object-fit:contain;object-position:center;margin:0 0 12px}
+.resource-card{min-width:0}
+.history-chart{margin:0;border:1px solid var(--line);background:white;padding:14px;min-width:0}
+.history-chart>a{display:block;overflow:auto}
+.history-chart img{width:100%;height:auto;display:block}
+.history-chart figcaption{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding-top:12px;color:var(--muted);font-size:.92rem}
+.media-actions{display:flex;gap:18px;flex-wrap:wrap}
+.media-actions .source-link{margin:0}
+.division-overview{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.division-overview .division-flag-link{width:100%;display:block;background:#f8f7f2;border:1px solid var(--line);padding:8px}
+.division-flag{width:100%;aspect-ratio:2/1;object-fit:contain}
+.division-overview .division-type{margin:0}
+.division-overview .country-description{margin-top:0}
+.division-overview .source-link{margin-top:auto;padding-top:10px}
+.division-seat{color:var(--muted);font-weight:700}
+.division-assets{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.division-symbol{margin:0;background:white;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.division-symbol>a{height:240px;display:grid;place-items:center}
+.division-symbol img{width:100%;height:100%;object-fit:contain}
+.division-symbol figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:auto}
+.division-detail-section{display:grid;gap:14px}
+.subdivision-list{padding:0;list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.subdivision-list li{border:1px solid var(--line);background:white;padding:14px 18px;overflow-wrap:anywhere}
+.local-timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--gold);display:grid;gap:9px}
+.local-timeline li{margin-left:14px;background:white;border:1px solid var(--line);padding:12px 16px;display:grid;grid-template-columns:115px minmax(0,1fr);gap:16px}
+.local-timeline time{color:#78591c;font-size:.85rem;font-weight:700}
+.palace-heading{background:#10305a;color:#fff;border-bottom:3px solid #cba14e;text-align:center;padding:26px 0 34px}
+.palace-heading .breadcrumb{display:block;text-align:left;color:#f0ddb1}
+.palace-heading img{width:96px;height:94px;object-fit:contain;margin:6px auto 20px}
+.palace-heading h1{font-family:"Noto Serif TC","Microsoft JhengHei",serif;font-size:clamp(1.9rem,4vw,2.85rem);color:#f6e1a8;line-height:1.3}
+.palace-heading h1 [lang=en]{font-size:.5em;margin-top:9px;letter-spacing:.08em;color:#e8e3d9}
+.palace-heading p{margin-top:14px;font-size:1rem}
+.palace-heading p [lang=en]{color:#e0e4eb}
+.royal-nav a{color:#10305a}
+.royal-nav a:hover{border-color:#cba14e;background:#f3eddf}
+.palace-content{display:grid;gap:36px;min-width:0}
+.royal-block{display:grid;gap:15px;scroll-margin-top:16px}
+.royal-block>h2 .bilingual,.royal-bio h2 .bilingual{color:#10305a}
+.royal-person{background:#fff;border:1px solid var(--line);border-top:2px solid #cba14e;display:grid;min-width:0;overflow:hidden;scroll-margin-top:16px}
+.royal-lead{grid-template-columns:minmax(0,.64fr) minmax(0,1fr);align-items:center}
+.royal-portrait{background:#faf8f1;aspect-ratio:4/5;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
+.royal-portrait img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.royal-lead .royal-portrait{aspect-ratio:2/3;max-height:510px}
+.royal-bio{padding:24px;min-width:0;align-self:start}
+.royal-lead .royal-bio{align-self:center;padding:32px}
+.royal-role{color:#84621e;font-size:.9rem;font-weight:700;margin-bottom:8px}
+.royal-bio h3{color:#10305a;font-size:1.2rem}
+.royal-bio h3 [lang=en]{color:var(--muted);margin-top:4px}
+.royal-family{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.royal-family .royal-bio{padding:16px}
+.royal-bio details{margin-top:14px;padding-top:9px;border-top:1px solid var(--line)}
+.royal-bio summary{font-size:.88rem;font-weight:700;color:#10305a;cursor:pointer}
+.royal-bio summary .bilingual{display:inline-block;vertical-align:middle}
+.successors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.successor{display:flex;align-items:center;background:white;border:1px solid var(--line);gap:12px;padding:12px;min-width:0}
+.successor:hover{border-color:#cba14e;background:#faf5e7}
+.successor .royal-portrait{width:90px;flex-shrink:0}
+.successor h3{font-size:1rem;color:#10305a;line-height:1.5}
+.successor p{color:var(--muted);font-size:.8rem}
+.royal-symbols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.royal-symbols article{background:#fff;border:1px solid var(--line);padding:18px;min-width:0}
+.royal-symbols img{width:100%;height:140px;object-fit:contain;margin-bottom:12px}
+.royal-symbols h3{color:#10305a;font-size:1.1rem;margin-bottom:8px}
+@media(max-width:950px){.royal-family{grid-template-columns:repeat(2,minmax(0,1fr))}.successor{flex-direction:column;align-items:flex-start}.successor .royal-portrait{width:100%;max-height:200px}}
+@media(max-width:700px){.nav-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-emblem{width:64px;height:64px}.history-chart>a>img{min-width:720px}.division-assets,.subdivision-list{grid-template-columns:1fr}.division-symbol>a{height:180px}.local-timeline li{grid-template-columns:1fr;gap:3px}.palace-heading{padding:20px 0 26px}.palace-heading img{width:76px;height:75px}.royal-lead{grid-template-columns:1fr}.royal-lead .royal-portrait{max-height:420px}.royal-lead .royal-bio{padding:20px}.royal-family{gap:10px}.royal-family .royal-bio{padding:12px}.royal-family .royal-bio h3{font-size:1.04rem}.royal-symbols,.successors{grid-template-columns:1fr}.successor{flex-direction:row;align-items:center}.successor .royal-portrait{width:90px}.palace-content{gap:25px}}
+@media(max-width:390px){.royal-family{grid-template-columns:1fr}.royal-family .royal-portrait{max-height:285px}}

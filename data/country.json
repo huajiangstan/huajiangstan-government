@@ -1,37 +1,830 @@
 {
-  "sourceDate":"2026-12-22",
-  "profile":{
-    "zh":"華江斯坦君憲國是源於校園創作與微國家社群的君主立憲制微國家。國家以蘇丹為元首，由國家最高統治會議執行國政；2023年底由聯邦制改為單一制。首都為柳京。",
-    "en":"The Sultanate of Huajiangstan is a constitutional-monarchical micronation originating in school creative projects and the micronational community. The Sultan is head of state, and the Supreme Governing Council conducts state affairs. The federal system was replaced by a unitary structure in late 2023. Its capital is Lyudpolya.",
-    "facts":[
-      ["正式國名","Official name","華江斯坦君憲國","Sultanate of Huajiangstan"],
-      ["正式建國","Foundation","2019年4月19日（統一元年）","19 April 2019 (UC 1)"],
-      ["華江斯坦日","Huajiangstan Day","10月11日","11 October"],
-      ["首都","Capital","柳京（柳德波利亞皇冠領地）","Lyudpolya Crown Territory"],
-      ["政體","Political system","君主立憲制、單一制","Constitutional monarchy; unitary system"],
-      ["國家元首","Head of state","蘇丹 Isneya · Ludmila","Sultan Isneya · Ludmila"],
-      ["行政區劃","Administrative divisions","一皇冠領地、五州","One crown territory, five states"],
-      ["統一曆","Unified Calendar","2019年為統一元年","2019 corresponds to UC 1"]
+  "sourceDate": "2026-12-22",
+  "profile": {
+    "zh": "華江斯坦君憲國是基於伊斯蘭君主主義、施行委員會 - 君主立憲制的主權獨立國家，於2012年草創、2019年成立。華江斯坦以君主蘇丹為最高統治者，由國家最高統治會議執行國政，當前首都為柳德波利亞。",
+    "en": "The Sultanate of Huajiangstan is a sovereign and independent state founded upon Islamic monarchism and governed under a committee-based constitutional monarchy. Its origins date back to 2012, and it was formally established in 2019. The Sultan is the supreme ruler of Huajiangstan, with state affairs conducted by the Supreme Governing Council. Its present capital is Lyudpolya.",
+    "facts": [
+      [
+        "正式國名",
+        "Official name",
+        "華江斯坦君憲國",
+        "Sultanate of Huajiangstan"
+      ],
+      [
+        "正式建國",
+        "Foundation",
+        "2019年4月19日（統一元年）",
+        "19 April 2019 (UC 1)"
+      ],
+      [
+        "華江斯坦日",
+        "Huajiangstan Day",
+        "10月11日",
+        "11 October"
+      ],
+      [
+        "首都",
+        "Capital",
+        "柳德波利亞皇冠領地（柳京）",
+        "Crown Territory of Lyudpolya"
+      ],
+      [
+        "政體",
+        "Political system",
+        "君主立憲制、委員會制、單一制",
+        "Constitutional monarchy; committee system; unitary state"
+      ],
+      [
+        "最高統治者",
+        "Supreme ruler",
+        "蘇丹伊斯涅亞 · 柳德米拉",
+        "Sultan Isneya · Ludmila"
+      ],
+      [
+        "行政區劃",
+        "Administrative divisions",
+        "一皇冠領地、五州",
+        "One crown territory, five states"
+      ],
+      [
+        "統一曆",
+        "Unified Calendar",
+        "2019年為統一元年",
+        "2019 corresponds to UC 1"
+      ]
     ]
   },
-  "symbols":[
-    {"id":"flag","zh":"國旗：聯邦的旌旗","en":"National flag · Flag of the Federation","image":"flag.png","description":"2021年底國家統一後採用。星月象徵四個創始一級行政區：中央大學城、中三角州、崁腳州與阿姆坪郡。橙、深黃及赭色分別象徵狐狸、色慾與土地。","descriptionEn":"Adopted following national unification in late 2021. The crescent and four-pointed star represent the four founding first-level divisions. Orange, deep yellow and ochre signify the fox, desire and land respectively."},
-    {"id":"emblem","zh":"國徽：獅拱盾徽","en":"National emblem","image":"emblem.png","description":"以馬來亞聯合邦國徽為設計參考，兩隻馬來虎拱衛盾牌。盾面結合大漢溪、狐狸園及第四帝國的歷史象徵；五支竹筍寓意和平、共存、友好、共同防衛與合作。","descriptionEn":"Inspired by the emblem of the Federation of Malaya, the shield is supported by two Malayan tigers. It combines historical symbols of the Dahan River, the Fox Garden and the Fourth Empire. Five bamboo shoots signify peace, coexistence, amity, mutual defence and cooperation."},
-    {"id":"anthem","zh":"國歌：我們將乘巨龍與雄鷹一同戰鬥","en":"National anthem · We Shall Ride the Dragon and Eagle into Battle","description":"原為皇室頌歌，於2025年2月17日採為國歌，無歌詞。音樂請由原官網聆聽。英文曲名暫譯。","descriptionEn":"Formerly a royal anthem, adopted as the national anthem on 17 February 2025. It has no lyrics. Listen through the previous official website. English title is a provisional translation."}
+  "symbols": [
+    {
+      "id": "flag",
+      "zh": "國旗：聯邦的旌旗",
+      "en": "National flag · Flag of the Federation",
+      "image": "flag.png",
+      "description": "2021年底國家統一後採用。星月象徵四個創始一級行政區：中央大學城、中三角州、崁腳州與阿姆坪郡。橙、深黃及赭色分別象徵狐狸、色慾與土地。",
+      "descriptionEn": "Adopted following national unification in late 2021. The crescent and four-pointed star represent the four founding first-level divisions. Orange, deep yellow and ochre signify the fox, desire and land respectively."
+    },
+    {
+      "id": "emblem",
+      "zh": "國徽：獅拱盾徽",
+      "en": "National emblem",
+      "image": "emblem.png",
+      "description": "以馬來亞聯合邦國徽為設計參考，兩隻馬來虎拱衛盾牌。盾面結合大漢溪、狐狸園及第四帝國的歷史象徵；五支竹筍寓意和平、共存、友好、共同防衛與合作。",
+      "descriptionEn": "Inspired by the emblem of the Federation of Malaya, the shield is supported by two Malayan tigers. It combines historical symbols of the Dahan River, the Fox Garden and the Fourth Empire. Five bamboo shoots signify peace, coexistence, amity, mutual defence and cooperation."
+    },
+    {
+      "id": "anthem",
+      "zh": "國歌：我們將乘巨龍與雄鷹一同戰鬥",
+      "en": "National anthem · We Will Fight Alongside Dragons and Eagles",
+      "description": "原為皇室頌歌，於2025年2月17日採為國歌，無歌詞。音樂請由原官網聆聽。",
+      "descriptionEn": "Formerly a royal anthem, adopted as the national anthem on 17 February 2025. It has no lyrics. Listen through the previous official website."
+    },
+    {
+      "id": "motto",
+      "zh": "國家格言",
+      "en": "National motto",
+      "description": "蒙神庇佑，華江斯坦終成樂土。",
+      "descriptionEn": "By God’s blessing, Huajiangstan shall become a land of happiness."
+    }
   ],
-  "history":[
-    {"id":"origins","period":"2012–2013","zh":"創作與早期組織","en":"Creative origins","events":[["2012–2013","公共租界與反都聯邦","The Public Concession and Anti-Capital Federation","受《丁丁歷險記》啟發，早期創作涵蓋報刊、票券、貨幣與護照，後續組織因校園紛爭解散。","Inspired by Tintin, early projects included newspapers, tickets, currency and passports. Later organisations dissolved amid school disputes."]]},
-    {"id":"foundation","period":"2019–2020 · UC 1–2","zh":"建國與網路時期","en":"Foundation and online era","events":[["2019-04-19","建國起點","Foundation","由校園歷史考試模擬發展而來，後進入網路世界地圖角色扮演，形成第四帝國。","A school history-exam simulation developed into an online world-map roleplay project known as the Fourth Empire."],["2020-05-15","第四帝國告終","End of the Fourth Empire","網路社群衝突使原有組織瓦解。","Conflict within the online community led to the collapse of the previous organisation."]]},
-    {"id":"federation","period":"2021–2022 · UC 3–4","zh":"聯邦與憲政","en":"Federation and constitutional development","events":[["2021-03","接觸微國家社群","Micronational contacts","經調解開始接觸臺灣微國家社群。","Contact with the Taiwanese micronational community began through mediation."],["2021-07","狐狸園時期","Fox Garden period","建立狐狸園時期的憲政架構。","A constitutional framework was established during the Fox Garden period."],["2021-10-11","聯邦憲法與華江斯坦日","Federal constitution and Huajiangstan Day","新聯邦憲法生效，國名改為華江斯坦伊斯蘭聯邦共和國。","A new federal constitution took effect and the name became the Islamic Federal Republic of Huajiangstan."],["2022","憲政與外交拓展","Constitutional and diplomatic development","憲政政府開始運作，參與微國家峰會與組織；年底採用華江斯坦君憲國國名。","Constitutional government began operating, micronational summits and organisations expanded contacts, and the Sultanate name was adopted by year-end."]]},
-    {"id":"reform","period":"2023–2025 · UC 5–7","zh":"制度改革與文化發展","en":"Reform and cultural development","events":[["2023-12","改行單一制","Adoption of the unitary system","終止聯邦制度，調整國家治理架構。","The federal system ended and the structure of governance was reorganised."],["2024","政府精簡","Government streamlining","政府組織調整，並持續參與微國家交流。","Government institutions were streamlined while micronational engagement continued."],["2025-01-18","柳京定為首都","Lyudpolya designated capital","柳京成為首都。","Lyudpolya became the capital."],["2025-06-22","第三代蘇丹加冕","Coronation of the third Sultan","Isneya · Ludmila 加冕。","Isneya · Ludmila was crowned."],["2025","文化建設","Cultural development","推動七年計畫、紀念展覽與微國家外交。","A seven-year plan, commemorative exhibitions and micronational diplomacy were pursued."]]},
-    {"id":"present","period":"2026 · UC 8","zh":"當代發展","en":"Contemporary developments","events":[["2026","設計展與文化外交","Design exhibitions and cultural diplomacy","持續發展文化交流及設計展示。","Cultural exchange and design exhibitions continued."],["2026-09-20","阿爾帕德州加入","Integration of Arpads","阿爾帕德納入華江斯坦行政架構。","Arpads entered the administrative structure of Huajiangstan."],["2026-09-21","第四屆國家最高統治會議","Fourth Supreme Governing Council","新一屆國家最高統治會議組成。","The fourth Supreme Governing Council was formed."]]}
+  "history": [
+    {
+      "id": "origins",
+      "period": "2012–2019",
+      "zh": "古王國時期",
+      "en": "Early kingdoms",
+      "events": [
+        [
+          "2012–2013",
+          "公共租界政府",
+          "Public Concession Government",
+          "早期創作涵蓋報刊、票券、貨幣與護照。",
+          "Early creative projects included newspapers, tickets, money and passports."
+        ],
+        [
+          "2013–2014",
+          "反都聯邦",
+          "Anti-Capital Federation",
+          "繼公共租界政府而起。",
+          "Succeeded the Public Concession Government."
+        ],
+        [
+          "2014–2019",
+          "新共和國",
+          "New Republic",
+          "建國前的政權沿革階段。",
+          "A pre-foundation phase in the historical chronology."
+        ]
+      ]
+    },
+    {
+      "id": "foundation",
+      "period": "2019–2021 · UC 1–3",
+      "zh": "共和國、帝國時期",
+      "en": "Republic and imperial era",
+      "events": [
+        [
+          "2019-04-19",
+          "第一共和國成立",
+          "First Republic founded",
+          "正式建國，第一共和國時期開始。",
+          "Formal foundation; the First Republic began."
+        ],
+        [
+          "2019-06–2020",
+          "第一帝國",
+          "First Empire",
+          "第一共和國後進入帝國時期。",
+          "The imperial era followed the First Republic."
+        ],
+        [
+          "2020-06",
+          "第二共和國與帝國復辟",
+          "Second Republic and imperial restoration",
+          "短暫進入第二共和國，同月恢復第一帝國，延續至2021年7月8日。",
+          "A brief Second Republic was followed by restoration of the First Empire, which lasted until 8 July 2021."
+        ],
+        [
+          "2021-03",
+          "接觸微國家社群",
+          "Micronational contacts",
+          "開始與臺灣微國家社群交流。",
+          "Contacts with the Taiwanese micronational community began."
+        ]
+      ]
+    },
+    {
+      "id": "kingdom",
+      "period": "2021-07–10 · UC 3",
+      "zh": "皇國時期",
+      "en": "Imperial state era",
+      "events": [
+        [
+          "2021-07-09",
+          "王金平小狐狸園皇國",
+          "Fox Garden Empire",
+          "皇國時期自7月9日至10月10日。",
+          "The imperial state era lasted from 9 July to 10 October."
+        ],
+        [
+          "2021-08-22",
+          "華江尼西亞共和國",
+          "Republic of Huajiangnesia",
+          "華江尼西亞分支政權出現。",
+          "A separate Huajiangnesia administration emerged."
+        ]
+      ]
+    },
+    {
+      "id": "federation",
+      "period": "2021-10–2022 · UC 3–4",
+      "zh": "聯邦共和國時期",
+      "en": "Federal republic era",
+      "events": [
+        [
+          "2021-10-11",
+          "國家統一",
+          "National unification",
+          "華江斯坦伊斯蘭聯邦共和國成立；此日為華江斯坦日。",
+          "The Islamic Federal Republic of Huajiangstan was established; this date marks Huajiangstan Day."
+        ],
+        [
+          "2022-01-23",
+          "行憲",
+          "Constitutional government",
+          "憲政政府正式施行。",
+          "Constitutional government commenced."
+        ],
+        [
+          "2022-04-01",
+          "華江斯坦聯邦共和國",
+          "Federal Republic of Huajiangstan",
+          "依官方年表，此時期延續至12月31日。",
+          "According to the official chronology, this period lasted until 31 December."
+        ]
+      ]
+    },
+    {
+      "id": "reform",
+      "period": "2023–至今 · UC 5–",
+      "zh": "君憲國時期",
+      "en": "Sultanate era",
+      "events": [
+        [
+          "2023-01-01",
+          "君憲國時期開始",
+          "Sultanate era begins",
+          "華江斯坦君憲國成立。",
+          "The Sultanate era began."
+        ],
+        [
+          "2023-01-23",
+          "第二次李文甄內閣就任",
+          "Second Lee Wen-zhen cabinet",
+          "第二次李文甄內閣就任。",
+          "The second Lee Wen-zhen cabinet took office."
+        ],
+        [
+          "2023-12",
+          "改行單一制",
+          "Unitary system",
+          "終止聯邦制度，調整國家治理架構。",
+          "The federal system ended and governance was reorganised."
+        ],
+        [
+          "2024-06-23",
+          "第二任最高統治者繼位",
+          "Accession of the second supreme ruler",
+          "蘇丹娜蕾莉婭繼位。",
+          "Sultana Lelia ascended the throne."
+        ],
+        [
+          "2025-01-19",
+          "遷都柳德波利亞",
+          "Relocation of the capital",
+          "柳德波利亞皇冠領地成為首都。",
+          "The Crown Territory of Lyudpolya became the capital."
+        ],
+        [
+          "2025-06-22",
+          "第三任最高統治者繼位",
+          "Accession of the third supreme ruler",
+          "蘇丹伊斯涅亞 · 柳德米拉繼位。",
+          "Sultan Isneya · Ludmila ascended the throne."
+        ],
+        [
+          "2025-07-21",
+          "行政區重劃",
+          "Administrative reorganisation",
+          "調整華江尼西亞與洄瀾尼西亞行政地位，設立格拉西尼亞州。",
+          "Huajiangnesia and Huilannesia were reorganised, and Graciana was established."
+        ],
+        [
+          "2026-02-27",
+          "阿爾帕德託管領",
+          "Alpads trusteeship",
+          "阿爾帕德進入託管安排。",
+          "Alpads entered a trusteeship arrangement."
+        ],
+        [
+          "2026-03-04",
+          "行政區再調整",
+          "Administrative adjustments",
+          "中央大學城州併入柳京，格拉西尼亞等區重劃。",
+          "Central University City was incorporated into Lyudpolya, with changes to other divisions."
+        ],
+        [
+          "2026-09-20",
+          "阿爾帕德併入",
+          "Integration of Alpads",
+          "阿爾帕德成為華江斯坦的一州，諾客齊堡撥交阿州。",
+          "Alpads became a state of Huajiangstan; Rantau Noctchill was transferred to it."
+        ],
+        [
+          "2026-09-21",
+          "第四屆國家最高統治會議",
+          "Fourth Supreme Governing Council",
+          "新一屆國家最高統治會議組成。",
+          "The fourth Supreme Governing Council was formed."
+        ]
+      ]
+    }
   ],
-  "divisions":[
-    {"id":"lyudpolya","zh":"柳德波利亞皇冠領地","en":"Wilayah Mahkota Lyudpolya","type":"皇冠領地","typeEn":"Crown territory","seat":"柳京","seatEn":"Lyudpolya","area":"臺灣新北市三峽一帶","areaEn":"Sanxia, New Taipei, Taiwan","description":"前身為華江市，為華江斯坦的發源地，2025年1月18日成為首都。","descriptionEn":"Formerly Huajiang City, the birthplace of Huajiangstan and its capital since 18 January 2025."},
-    {"id":"dnetlinta","zh":"德涅特琳塔州","en":"Negeri Dnetlinta","type":"州","typeEn":"State","seat":"清水市","seatEn":"Qingshui City","area":"臺灣山區","areaEn":"Mountainous Taiwan","units":"1市、5堡","unitsEn":"1 city, 5 forts","description":"前身為中三角州，包含插角堡等地，以山地景觀與茶產業為特色。","descriptionEn":"Formerly Chongsanjiao Province, including Chajiao Fort; noted for mountain landscapes and tea."},
-    {"id":"huajiangnesia","zh":"華江尼西亞州","en":"Negeri Huajiangnesia","type":"州","typeEn":"State","seat":"沙戥市","seatEn":"Serdang City","area":"馬來西亞雪蘭莪一帶","areaEn":"Selangor, Malaysia","units":"1市、1堡","unitsEn":"1 city, 1 fort","description":"曾歷經共和國、海外總督區及親王領等不同形式，2025年7月21日首府遷回沙戥市。","descriptionEn":"Previously organised as a republic, overseas governorate and principality. Its seat returned to Serdang on 21 July 2025."},
-    {"id":"huilannesia","zh":"洄瀾尼西亞州","en":"Negeri Huilannesia","type":"州","typeEn":"State","seat":"下美崙市","seatEn":"Xiameilun City","area":"臺灣花東縱谷一帶","areaEn":"Hualien–Taitung Valley, Taiwan","units":"1市、3堡","unitsEn":"1 city, 3 forts","description":"原為海外國民特別自治區，於2025年7月21日調整自治地位。","descriptionEn":"Formerly a special autonomous area for overseas citizens; its status changed on 21 July 2025."},
-    {"id":"graciana","zh":"格拉西尼亞州","en":"Negeri Graciana","type":"州","typeEn":"State","seat":"蘇烏市","seatEn":"Suwu City","area":"臺灣新北市板橋一帶","areaEn":"Banqiao, New Taipei, Taiwan","units":"1市、3堡","unitsEn":"1 city, 3 forts","description":"2025年7月21日由原蘇烏市與花城省相關區劃調整成立。","descriptionEn":"Established on 21 July 2025 through the reorganisation of former Suwu City and Huacheng Province."},
-    {"id":"arpads","zh":"阿爾帕德州","en":"Negeri Arpads","type":"州","typeEn":"State","seat":"希格瑪底賽兒市","seatEn":"keinginan Σ","area":"臺灣臺中龍井、彰化二林與大城一帶","areaEn":"Longjing, Taichung; Erlin and Dacheng, Changhua, Taiwan","units":"1市、3堡","unitsEn":"1 city, 3 forts","description":"阿爾帕德於2020年成立，2026年2月27日進入託管安排，9月20日納入華江斯坦；Noctchill 隨合併調整至該州。","descriptionEn":"Arpads was established in 2020, entered a trusteeship arrangement on 27 February 2026 and joined Huajiangstan on 20 September. Noctchill was incorporated into the state as part of the merger."}
-  ]
+  "divisions": [
+    {
+      "id": "lyudpolya",
+      "zh": "柳德波利亞皇冠領地",
+      "en": "Crown Territory of Lyudpolya",
+      "seat": "柳京",
+      "seatEn": "Lyudpolya",
+      "area": "新北市三峽區",
+      "areaEn": "Sanxia, New Taipei",
+      "description": "國家首都及唯一皇冠領地，是國家發源地與政治、文化、教育中心。",
+      "descriptionEn": "The capital and sole crown territory, a birthplace of Huajiangstan and its political, cultural and educational centre.",
+      "type": "皇冠領地",
+      "typeEn": "Crown territory",
+      "flag": "divisions/lyudpolya-flag.webp",
+      "emblem": null,
+      "source": "https://www.micropedia.site/wiki/柳德波利亞皇冠領地",
+      "facts": [
+        [
+          "馬來文名稱",
+          "Malay name",
+          "Wilayah Mahkota Lyudpolia",
+          "Wilayah Mahkota Lyudpolia"
+        ],
+        [
+          "管轄機關",
+          "Administration",
+          "丹絨拉納皇宮",
+          "Tanjung Rana Palace"
+        ],
+        [
+          "行政區劃",
+          "Subdivisions",
+          "無二級行政區",
+          "No second-level divisions"
+        ],
+        [
+          "別稱",
+          "Other names",
+          "皇城、上帝的十字路口",
+          "Imperial city; Crossroads of God"
+        ],
+        [
+          "姊妹城市",
+          "Sister cities",
+          "11座（2026-05-22）",
+          "11 (22 May 2026)"
+        ]
+      ],
+      "subdivisions": [],
+      "history": [
+        [
+          "2021-10-11",
+          "華江成為首都",
+          "Huajiang became the capital"
+        ],
+        [
+          "2022-02-22",
+          "遷都中央大學城",
+          "Capital moved to Central University City"
+        ],
+        [
+          "2023-05-24",
+          "華江市升格為陪都",
+          "Huajiang became a secondary capital"
+        ],
+        [
+          "2025-01-19",
+          "恢復首都地位，更名柳德波利亞皇冠領地",
+          "Capital restored and renamed Crown Territory of Lyudpolya"
+        ],
+        [
+          "2026-03-04",
+          "合併中央大學城州",
+          "Central University City incorporated"
+        ]
+      ]
+    },
+    {
+      "id": "dnetlinta",
+      "zh": "德涅特琳塔州",
+      "en": "State of Dnetlinta",
+      "seat": "清水市",
+      "seatEn": "Qingshui City",
+      "area": "新北市土城、三峽；桃園市復興、大溪",
+      "areaEn": "Tucheng and Sanxia, New Taipei; Fuxing and Daxi, Taoyuan",
+      "description": "簡稱德州，歷史悠久、山地廣闊，為華江斯坦發源地之一。世襲埃米爾不掌握實際行政權，州務由州民共同決定。",
+      "descriptionEn": "Dnetlinta is one of the birthplaces of Huajiangstan, noted for its mountainous landscape. The hereditary Emir has no executive power; residents decide state affairs.",
+      "type": "州",
+      "typeEn": "State",
+      "flag": "divisions/dnetlinta-flag.webp",
+      "emblem": null,
+      "source": "https://www.micropedia.site/wiki/德涅特琳塔州",
+      "facts": [
+        [
+          "世襲統治者",
+          "Hereditary ruler",
+          "埃米爾張文岑殿下",
+          "H.H. Emir Zhang Wen-cen"
+        ],
+        [
+          "人口",
+          "Population",
+          "2（2026年普查）",
+          "2 (2026 census)"
+        ],
+        [
+          "區劃",
+          "Subdivisions",
+          "一市、五堡",
+          "1 city, 5 forts"
+        ],
+        [
+          "州格言",
+          "Motto",
+          "你將往何處去？",
+          "Quo vadis?"
+        ],
+        [
+          "州歌",
+          "State anthem",
+          "尚未制定",
+          "Not adopted"
+        ],
+        [
+          "別稱",
+          "Other name",
+          "總理之鄉",
+          "Home of prime ministers"
+        ]
+      ],
+      "subdivisions": [
+        [
+          "清水市",
+          "Qingshui City"
+        ],
+        [
+          "插角堡",
+          "Chajiao Fort"
+        ],
+        [
+          "紫微堡",
+          "Ziwei Fort"
+        ],
+        [
+          "鳶峰堡",
+          "Yuanfeng Fort"
+        ],
+        [
+          "外詩朗堡",
+          "Waishilang Fort"
+        ],
+        [
+          "東眼堡",
+          "Dongyan Fort"
+        ]
+      ],
+      "history": [
+        [
+          "2019-04-19",
+          "成立",
+          "Established"
+        ],
+        [
+          "2021-10-11",
+          "中三角州時期",
+          "Chongsanjiao state period"
+        ],
+        [
+          "2022-02-22",
+          "改制中三角省",
+          "Reorganised as Chongsanjiao Province"
+        ],
+        [
+          "2023-12-22",
+          "更名德涅特琳塔州",
+          "Renamed Dnetlinta"
+        ],
+        [
+          "2026-04-06",
+          "州統治者稱埃米爾",
+          "Ruler designated Emir"
+        ]
+      ]
+    },
+    {
+      "id": "huajiangnesia",
+      "zh": "華江尼西亞州",
+      "en": "State of Huajiangnesia",
+      "seat": "沙戥市",
+      "seatEn": "Serdang City",
+      "area": "馬來西亞雪蘭莪州斯里肯邦安",
+      "areaEn": "Seri Kembangan, Selangor, Malaysia",
+      "description": "簡稱江州，為唯一位於馬來西亞的州。曾歷經共和國、海外總督轄區及親王領，別稱帝國長女。",
+      "descriptionEn": "An overseas state associated with Malaysia, formerly a republic, overseas governorate and principality; known as the eldest daughter of the empire.",
+      "type": "州",
+      "typeEn": "State",
+      "flag": "divisions/huajiangnesia-flag.webp",
+      "emblem": "divisions/huajiangnesia-emblem.png",
+      "source": "https://www.micropedia.site/wiki/華江尼西亞州",
+      "facts": [
+        [
+          "世襲統治者",
+          "Hereditary ruler",
+          "埃米爾柳德米拉殿下",
+          "H.H. Emir Ludmila"
+        ],
+        [
+          "攝政",
+          "Regent",
+          "奈子公主殿下",
+          "H.R.H. Princess Nako"
+        ],
+        [
+          "人口",
+          "Population",
+          "0（2026年普查）",
+          "0 (2026 census)"
+        ],
+        [
+          "州格言",
+          "Motto",
+          "我權天授",
+          "J’ai droit à Dieu"
+        ],
+        [
+          "州歌",
+          "State anthem",
+          "神の名前に堕ちる者",
+          "神の名前に堕ちる者"
+        ],
+        [
+          "區劃",
+          "Subdivisions",
+          "一市、一堡（堡名待確認）",
+          "1 city, 1 fort (fort name pending)"
+        ]
+      ],
+      "subdivisions": [
+        [
+          "沙戥市",
+          "Serdang City"
+        ]
+      ],
+      "history": [
+        [
+          "2021-08-22",
+          "華江尼西亞共和國成立",
+          "Republic established"
+        ],
+        [
+          "2021-10-11",
+          "納入聯邦行政體制",
+          "Incorporated into federal administration"
+        ],
+        [
+          "2023-07-01",
+          "親王領政府成立",
+          "Principality government formed"
+        ],
+        [
+          "2023-12-22",
+          "改制為州",
+          "Reorganised as a state"
+        ],
+        [
+          "2025-07-21",
+          "州首府遷回沙戥市",
+          "Seat returned to Serdang"
+        ]
+      ]
+    },
+    {
+      "id": "huilannesia",
+      "zh": "洄瀾尼西亞州",
+      "en": "State of Huilannesia",
+      "seat": "下美崙市",
+      "seatEn": "Xiameilun City",
+      "area": "花蓮縣新城、花蓮市；臺東縣海端",
+      "areaEn": "Xincheng and Hualien City; Haiduan, Taitung",
+      "description": "簡稱洄瀾州，由安置海外國民戶籍的自治州發展而來，為東部州屬。",
+      "descriptionEn": "An eastern state that developed from an autonomous state established to register citizens overseas.",
+      "type": "州",
+      "typeEn": "State",
+      "flag": "divisions/huilannesia-flag.webp",
+      "emblem": "divisions/huilannesia-emblem.webp",
+      "source": "https://www.micropedia.site/wiki/洄瀾尼西亞州",
+      "facts": [
+        [
+          "世襲統治者",
+          "Hereditary ruler",
+          "埃米爾蕾莉婭殿下",
+          "H.H. Emir Lelia"
+        ],
+        [
+          "人口",
+          "Population",
+          "4（2026年普查）",
+          "4 (2026 census)"
+        ],
+        [
+          "區劃",
+          "Subdivisions",
+          "一市、三堡",
+          "1 city, 3 forts"
+        ],
+        [
+          "州格言",
+          "Motto",
+          "華江東大門，幸福滿洄瀾",
+          "Eastern gateway of Huajiangstan, happiness throughout Huilan"
+        ],
+        [
+          "州歌",
+          "State anthem",
+          "尚未制定",
+          "Not adopted"
+        ]
+      ],
+      "subdivisions": [
+        [
+          "下美崙市",
+          "Xiameilun City"
+        ],
+        [
+          "上美崙堡",
+          "Shangmeilun Fort"
+        ],
+        [
+          "新武堡",
+          "Xinwu Fort"
+        ],
+        [
+          "霧鹿堡",
+          "Wulu Fort"
+        ]
+      ],
+      "history": [
+        [
+          "2024-05-17",
+          "自治州成立",
+          "Autonomous state established"
+        ],
+        [
+          "2025-07-21",
+          "改制為州",
+          "Reorganised as a state"
+        ],
+        [
+          "2026-06-09",
+          "地方公投通過新州格言",
+          "New motto approved in local referendum"
+        ]
+      ]
+    },
+    {
+      "id": "graciana",
+      "zh": "格拉西尼亞州",
+      "en": "State of Graciana",
+      "seat": "蘇烏市",
+      "seatEn": "Suwu City",
+      "area": "新北市鶯歌、板橋；臺北市中山",
+      "areaEn": "Yingge and Banqiao, New Taipei; Zhongshan, Taipei",
+      "description": "簡稱格州，州名源自 Grace（恩典），反映天主教文化背景。2025年由華江尼西亞臺灣地區及前花城省部分區劃組成。",
+      "descriptionEn": "Named from Grace, reflecting its Catholic cultural heritage. It was formed in 2025 from the Taiwan divisions of Huajiangnesia and parts of former Huacheng Province.",
+      "type": "州",
+      "typeEn": "State",
+      "flag": "divisions/graciana-flag.webp",
+      "emblem": null,
+      "source": "https://www.micropedia.site/wiki/格拉西尼亞州",
+      "facts": [
+        [
+          "人口",
+          "Population",
+          "3（2026年普查）",
+          "3 (2026 census)"
+        ],
+        [
+          "區劃",
+          "Subdivisions",
+          "一市、四堡",
+          "1 city, 4 forts"
+        ],
+        [
+          "州格言",
+          "Motto",
+          "尚未制定",
+          "Not adopted"
+        ],
+        [
+          "州歌",
+          "State anthem",
+          "尚未制定",
+          "Not adopted"
+        ]
+      ],
+      "subdivisions": [
+        [
+          "蘇烏市",
+          "Suwu City"
+        ],
+        [
+          "花城堡",
+          "Huacheng Fort"
+        ],
+        [
+          "歡仔園堡",
+          "Huanzaiyuan Fort"
+        ],
+        [
+          "錦龍堡",
+          "Jinlong Fort"
+        ],
+        [
+          "下埤頭堡",
+          "Xiapitou Fort"
+        ]
+      ],
+      "history": [
+        [
+          "2025-07-21",
+          "格拉西尼亞州成立",
+          "State established"
+        ],
+        [
+          "2026-03-04",
+          "蘇烏市移至鶯歌；新增錦龍堡及下埤頭堡",
+          "Suwu moved to Yingge; Jinlong and Xiapitou forts established"
+        ]
+      ]
+    },
+    {
+      "id": "arpads",
+      "zh": "阿爾帕德州",
+      "en": "State of Alpads",
+      "seat": "希格瑪底賽兒市",
+      "seatEn": "keinginan Σ",
+      "area": "新北市鶯歌；臺中龍井；彰化二林、大城",
+      "areaEn": "Yingge, New Taipei; Longjing, Taichung; Erlin and Dacheng, Changhua",
+      "description": "簡稱阿州，由原阿爾帕德王國、流亡政府、獨立委員會及託管領演變而來。2026年9月20日併入華江斯坦，同日諾客齊軍政轄區改為諾客齊堡，撥交阿州管理。",
+      "descriptionEn": "Alpads evolved from a kingdom, government in exile, independent commission and trusteeship. On 20 September 2026 it joined Huajiangstan; the Noctchill military district became Rantau Noctchill and was transferred to the state.",
+      "type": "州",
+      "typeEn": "State",
+      "flag": "divisions/arpads-flag.webp",
+      "emblem": "divisions/arpads-emblem.png",
+      "source": "https://www.micropedia.site/wiki/阿爾帕德州",
+      "facts": [
+        [
+          "世襲統治者",
+          "Hereditary ruler",
+          "埃米爾弦卷心殿下",
+          "H.H. Emir Tsurumaki Kokoro"
+        ],
+        [
+          "州首席部長",
+          "Chief Minister",
+          "林清風",
+          "Lin Qingfeng"
+        ],
+        [
+          "人口",
+          "Population",
+          "4（2026年普查）",
+          "4 (2026 census)"
+        ],
+        [
+          "區劃",
+          "Subdivisions",
+          "一市、三堡",
+          "1 city, 3 forts"
+        ],
+        [
+          "州格言",
+          "Motto",
+          "Dye the sky in my hue",
+          "Dye the sky in my hue"
+        ],
+        [
+          "州歌",
+          "State anthem",
+          "尚未制定",
+          "Not adopted"
+        ]
+      ],
+      "subdivisions": [
+        [
+          "希格瑪底賽兒市",
+          "keinginan Σ"
+        ],
+        [
+          "阿露絲多蘿－美里亞堡",
+          "Alustoro–Meria Fort"
+        ],
+        [
+          "諾客齊堡",
+          "Rantau Noctchill"
+        ],
+        [
+          "康梅提克堡",
+          "Kangmeitik Fort"
+        ]
+      ],
+      "history": [
+        [
+          "2020-03-14",
+          "阿爾帕德王國成立",
+          "Kingdom established"
+        ],
+        [
+          "2023-06-17",
+          "流亡政府時期開始",
+          "Government-in-exile period began"
+        ],
+        [
+          "2024-10-13",
+          "獨立委員會成立",
+          "Independent Commission established"
+        ],
+        [
+          "2026-02-27",
+          "改制託管領",
+          "Trusteeship established"
+        ],
+        [
+          "2026-05-24",
+          "設置諾客齊軍政轄區",
+          "Noctchill military district established"
+        ],
+        [
+          "2026-09-20",
+          "併入華江斯坦，諾客齊堡撥交阿州",
+          "Alpads integrated; Rantau Noctchill transferred"
+        ]
+      ],
+      "extraSource": "https://www.micropedia.site/wiki/諾客齊堡"
+    }
+  ],
+  "historyChart": "history-chart.webp",
+  "historySource": "https://www.micropedia.site/wiki/華江斯坦君憲國"
 }
