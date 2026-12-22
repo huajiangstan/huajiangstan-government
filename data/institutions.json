@@ -35,10 +35,10 @@
     "id": "telegraph",
     "zh": "華江斯坦電訊報",
     "en": "The Telegraph of Huajiangstan",
-    "description": "官方新聞與報導",
-    "descriptionEn": "Official news and reporting",
+    "description": "新聞與時事報導",
+    "descriptionEn": "News and current affairs",
     "icon": "news",
-    "url": "https://www.facebook.com/HJST.media",
+    "url": "https://www.facebook.com/HJST.media/",
     "image": "institutions/telegraph.webp"
   }
 ]

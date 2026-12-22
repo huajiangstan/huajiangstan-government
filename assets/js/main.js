@@ -35,13 +35,6 @@
     dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
     input.addEventListener('input',renderSearch);
   }
-  const filters=document.querySelectorAll('[data-filter]');
-  const newsCards=document.querySelectorAll('[data-category]');
-  filters.forEach(btn=>btn.addEventListener('click',()=>{
-    filters.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
-    let count=0;newsCards.forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.hidden=!show;if(show)count++;});
-    const empty=document.querySelector('#no-news');if(empty)empty.hidden=count>0;
-  }));
 })();
 
 // Load the external media only after the visitor chooses playback.

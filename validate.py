@@ -12,7 +12,7 @@ class Doc(HTMLParser):
     def all(self,t):return [a for k,a in self.tags if k==t]
 def validate():
     html=sorted(ROOT.rglob('*.html'))
-    assert len(html)==18,len(html)
+    assert len(html)==18,len(html) # 17 content pages + retired route redirect
     docs={f.resolve():Doc(f) for f in html}
     for f in html:
         doc=docs[f.resolve()]
@@ -25,7 +25,18 @@ def validate():
             dest=(f.parent/path).resolve() if path else f.resolve()
             assert dest.exists(),(f,href)
             if anchor and dest.suffix=='.html':assert anchor in docs[dest].ids(),(f,href)
-        assert 'v0.5.1' in f.read_text(),f
+        if f.stem=='news':
+            assert any(a.get('http-equiv')=='refresh' and a.get('content')=='0; url=../index.html#official-channels' for a in doc.all('meta'))
+            assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
+            continue
+        assert 'v0.6.0' in f.read_text(),f
+        assert not any(a.get('href','').endswith('news.html') for a in doc.all('a'))
+        assert doc.count('news-card')==0 and doc.count('news-section')==0
+        assert 'official-channels' in doc.ids()
+        channels=json.loads((ROOT/'data/site.json').read_text())
+        hrefs={a.get('href') for a in doc.all('a')}
+        assert all(x['url'] in hrefs for x in channels['social']+channels['mediaSocial'])
+        assert len(channels['social'])==5 and len(channels['mediaSocial'])==2
         assert not any(t=='a' and a.get('href','').endswith('resources.html') and a.get('aria-current')=='page' for t,a in doc.tags)
         assert sum(a.get('aria-current')=='page' for t,a in doc.tags)==(0 if f.stem in ('index','resources') else 1),f
     index=json.loads((ROOT/'assets/js/search-data.js').read_text().removeprefix('window.SEARCH_INDEX = ').strip().removesuffix(';'))
@@ -34,7 +45,11 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==256,len(index)
+    assert len(index)==260,len(index)
+    assert not any(x['href']=='pages/news.html' for x in index)
+    assert json.loads((ROOT/'data/news.json').read_text())==[]
+    home=(ROOT/'index.html').read_text()
+    assert home.index('class="hero"')<home.index('class="facts-section"')<home.index('class="quick-section')<home.index('class="resources-grid"')<home.index('id="official-channels"')
     page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
     assert page('divisions').count('division-overview')==6
     assert sum(page('division-'+d).count('division-symbol') for d in ['lyudpolya','dnetlinta','huajiangnesia','huilannesia','graciana','arpads'])==9

@@ -75,14 +75,6 @@
     "links": []
   },
   {
-    "id": "news",
-    "zh": "新聞公告",
-    "en": "News",
-    "intro": "政府消息與國政紀錄。",
-    "introEn": "Government announcements and state records.",
-    "links": []
-  },
-  {
     "id": "services",
     "zh": "公共服務",
     "en": "Services",

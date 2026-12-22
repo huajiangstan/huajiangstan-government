@@ -18,11 +18,11 @@ await page.locator('input#site-search').fill('zxzxzxzx');
 assert.match(await page.locator('#search-results').innerText(),/No matching results/);
 await page.keyboard.press('Escape');
 assert.equal(await page.locator('dialog').isVisible(),false);
-for(const section of ['about','palace','government','foreign','missions','news','services','resources','symbols','history','divisions','division-lyudpolya','division-dnetlinta','division-huajiangnesia','division-huilannesia','division-graciana','division-arpads']){
+for(const section of ['about','palace','government','foreign','missions','services','resources','symbols','history','divisions','division-lyudpolya','division-dnetlinta','division-huajiangnesia','division-huilannesia','division-graciana','division-arpads']){
  await page.goto(new URL('pages/'+section+'.html',root).href);
  assert.equal(await page.locator('h1').count(),1);
- assert.equal(await page.locator('nav a[aria-current="page"]').count(),section==='resources'?0:1);
- assert.equal(await page.locator('nav a').count(),6);
+ assert.equal(await page.locator('#navigation a[aria-current="page"]').count(),section==='resources'?0:1);
+ assert.equal(await page.locator('#navigation a').count(),5);
  assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth));
 }
 await page.goto(new URL('pages/about.html',root).href);
@@ -80,21 +80,21 @@ await page.locator('#site-search').fill('索菲亞');
 assert.ok(await page.locator('#search-results a').filter({hasText:'瓦爾多蘭'}).count()>0);
 await page.keyboard.press('Escape');
 await page.goto(new URL('pages/news.html',root).href);
-await page.locator('[data-filter="foreign"]').click();
-assert.equal(await page.locator('.news-card:visible').count(),0);
-assert.equal(await page.locator('#no-news').isVisible(),true);
-await page.locator('[data-filter="all"]').click();
-assert.equal(await page.locator('.news-card:visible').count(),2);
+await page.waitForURL('**/index.html#official-channels');
+assert.equal(await page.locator('.official-links a').count(),5);
+assert.equal(await page.locator('.media-links a').count(),2);
+assert.equal(await page.locator('.news-card').count(),0);
+assert.equal(await page.locator('#navigation a[href$="news.html"]').count(),0);
 await page.setViewportSize({width:390,height:844});
 await page.goto(root);
 await page.screenshot({path:'../mobile.png',fullPage:true});
 assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth));
-assert.equal(await page.locator('nav').isVisible(),false);
+assert.equal(await page.locator('#navigation').isVisible(),false);
 await page.locator('.menu-trigger').click();
-assert.equal(await page.locator('nav').isVisible(),true);
-await page.locator('nav a').filter({hasText:'外交事務'}).click();
+assert.equal(await page.locator('#navigation').isVisible(),true);
+await page.locator('#navigation a').filter({hasText:'外交事務'}).click();
 assert.match(page.url(),/foreign.html/);
-assert.equal(await page.locator('nav').isVisible(),false);
+assert.equal(await page.locator('#navigation').isVisible(),false);
 for (const width of [320,390,768,1024,1365]){
  await page.setViewportSize({width,height:800});
  for (const path of ['index.html','pages/about.html','pages/symbols.html','pages/history.html','pages/divisions.html','pages/division-arpads.html','pages/palace.html','pages/resources.html','pages/government.html','pages/foreign.html','pages/missions.html']){
@@ -114,5 +114,5 @@ await page.goto(new URL('pages/symbols.html',root).href);
 await page.locator('.video-load').click();
 assert.match(await page.locator('iframe.video-frame').getAttribute('src'),/J8Xv-wU7Geo/);
 assert.deepEqual(errors,[]);
-console.log('PASS: 18 pages, local images, desktop/mobile nav, search, news filters, 5 widths, no browser console errors.');
+console.log('PASS: 17 content pages + redirect, local images, desktop/mobile nav, search, social links, 5 widths, no browser console errors.');
 await browser.close();

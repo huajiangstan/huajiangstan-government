@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "name": "華江斯坦政府資訊網",
   "nameEn": "Government Information Website of Huajiangstan",
   "country": "華江斯坦君憲國",
@@ -18,12 +18,12 @@
       "url": "https://www.instagram.com/c.m.s.o.h/"
     },
     {
-      "name": "X",
-      "url": "https://x.com/huajiangstan"
-    },
-    {
       "name": "Threads",
       "url": "https://www.threads.com/@c.m.s.o.h"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@kesultananhuajiangstan"
     },
     {
       "name": "Discord",
@@ -54,5 +54,15 @@
       "altEn": "Royal fox-eared figure raising a sword against a coastal landscape"
     }
   ],
-  "mottoLang": "ms"
+  "mottoLang": "ms",
+  "mediaSocial": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/HJST.media/"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/ifrof_news/"
+    }
+  ]
 }
