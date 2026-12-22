@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "華江斯坦政府資訊網",
   "nameEn": "Government Information Website of Huajiangstan",
   "country": "華江斯坦君憲國",
@@ -9,16 +9,49 @@
   "email": "Huajiangstan@gmail.com",
   "oldSite": "https://sites.google.com/view/huajiangstan",
   "social": [
-    {"name":"Facebook","url":"https://www.facebook.com/Huajiangstan"},
-    {"name":"Instagram","url":"https://www.instagram.com/c.m.s.o.h/"},
-    {"name":"X","url":"https://x.com/huajiangstan"},
-    {"name":"Threads","url":"https://www.threads.com/@c.m.s.o.h"},
-    {"name":"Discord","url":"https://discord.gg/PHFHNEbykZ"}
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/Huajiangstan"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/c.m.s.o.h/"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/huajiangstan"
+    },
+    {
+      "name": "Threads",
+      "url": "https://www.threads.com/@c.m.s.o.h"
+    },
+    {
+      "name": "Discord",
+      "url": "https://discord.gg/PHFHNEbykZ"
+    }
   ],
   "facts": [
-    {"value":"2019.04.19","en":"Established","zh":"正式建國"},
-    {"value":"柳京 Lyudpolya","en":"Capital","zh":"法定首都"},
-    {"value":"1 領・5 州","en":"1 territory · 5 states","zh":"行政區劃"}
+    {
+      "value": "2019.04.19",
+      "en": "Established",
+      "zh": "正式建國"
+    },
+    {
+      "value": "柳京 Lyudpolya",
+      "en": "Capital",
+      "zh": "法定首都"
+    },
+    {
+      "value": "1 領・5 州",
+      "en": "1 territory · 5 states",
+      "zh": "行政區劃"
+    }
   ],
-  "hero":[{"image":"assets/images/hero.webp","alt":"金髮狐耳皇家人物舉劍，背景為海岸與晴空","altEn":"Royal fox-eared figure raising a sword against a coastal landscape"}]
+  "hero": [
+    {
+      "image": "assets/images/hero.webp",
+      "alt": "金髮狐耳皇家人物舉劍，背景為海岸與晴空",
+      "altEn": "Royal fox-eared figure raising a sword against a coastal landscape"
+    }
+  ]
 }

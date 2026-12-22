@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from html import escape
 from urllib.parse import quote
+from country import build_country
 ROOT=Path(__file__).parent
 def read(name): return json.loads((ROOT/'data'/f'{name}.json').read_text(encoding='utf-8'))
 site, sections, news, institutions=map(read,['site','sections','news','institutions'])
@@ -46,6 +47,8 @@ home=f'''<section class="hero"><div class="container hero-grid"><div class="hero
 (ROOT/'index.html').write_text(layout('','home',home,site['name']),encoding='utf-8')
 for s in sections:
     ident=s['id']; intro=heading(s['zh'],s['en'],s['intro'],s['introEn'])
+    if ident=='about':
+        continue
     if ident=='news':
         allcards=''.join(news_card(n) for n in sorted(news,key=lambda n:n['date'],reverse=True))
         filters='<button class="filter active" data-filter="all" aria-pressed="true">全部 All</button>'+''.join(f'<button class="filter" data-filter="{k}" aria-pressed="false">{e(v[0])} {e(v[1])}</button>' for k,v in categories.items())
@@ -54,15 +57,17 @@ for s in sections:
         body='<section class="container section resources-grid">'+''.join(f'<div id="{e(i["id"])}">{resource_card(i)}</div>' for i in institutions)+'</section>'
     else:
         extra=''
-        if ident=='about': extra=f'<div class="about-summary"><img src="../assets/images/flag.png" alt="國旗 National flag"><div>{title("國家概況","National profile")}<div class="facts-grid">{facts}</div></div></div>'
         if ident=='services': extra='<div class="notice">'+bi('申請表單由原官網提供；部分服務可能需要 Google 帳戶。本站不收集申請人的個人資料。','Application forms are maintained on the existing website. Some services may require a Google account. This portal does not collect applicant data.')+'</div>'
         body=f'<section class="container section">{extra}<h2>{bi("現有官方資料","Existing official information")}</h2><p class="record-note">內容遷移期間，下列連結通往既有政府資訊網。 · Links below lead to the existing official website while content is migrated.</p><div class="link-list">'+''.join(ext(x['url'],x['zh'],x['en'],'directory-link') for x in s['links'])+'</div>'+('<div class="notice holiday-note" id="holidays">'+bi('公眾假期：正式資料待補','Public holidays: official schedule pending')+'</div>' if ident=='services' else '')+'</section>'
     (ROOT/'pages'/f'{ident}.html').write_text(layout('../',ident,intro+body,s['zh']),encoding='utf-8')
+country_index=build_country(read('country'),next(s['links'] for s in sections if s['id']=='about'),bi,ext,internal,title,heading,layout,ROOT,e)
 index=[{'title':site['name'],'en':site['nameEn'],'href':'index.html','keywords':'首頁 home 國旗 國徽'}]
 for s in sections:
+    if s['id']=='about': continue
     index.append({'title':s['zh'],'en':s['en'],'href':f'pages/{s["id"]}.html','keywords':s['intro']+' '+s['introEn']})
     index.extend({'title':a['zh'],'en':a['en'],'href':a['url'],'keywords':s['zh']} for a in s['links'])
+index.extend(country_index)
 index.extend({'title':n['title'],'en':n['titleEn'],'href':n['url'],'keywords':n['summary']+' '+n['summaryEn']} for n in news)
 index.extend({'title':n['zh'],'en':n['en'],'href':'pages/resources.html#'+n['id'],'keywords':n['description']+' '+n['descriptionEn']} for n in institutions)
 (ROOT/'assets/js/search-data.js').write_text('window.SEARCH_INDEX = '+json.dumps(index,ensure_ascii=False)+';\n',encoding='utf-8')
-print('Generated',len(sections)+1,'pages and',len(index),'search records.')
+print('Generated',len(sections)+4,'pages and',len(index),'search records.')

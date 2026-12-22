@@ -18,12 +18,27 @@ await page.locator('input#site-search').fill('zxzxzxzx');
 assert.match(await page.locator('#search-results').innerText(),/No matching results/);
 await page.keyboard.press('Escape');
 assert.equal(await page.locator('dialog').isVisible(),false);
-for(const section of ['about','palace','government','foreign','news','services','resources']){
+for(const section of ['about','palace','government','foreign','news','services','resources','symbols','history','divisions']){
  await page.goto(new URL('pages/'+section+'.html',root).href);
  assert.equal(await page.locator('h1').count(),1);
  assert.equal(await page.locator('nav a[aria-current="page"]').count(),1);
  assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth));
 }
+await page.goto(new URL('pages/about.html',root).href);
+await page.locator('.country-nav a').filter({hasText:'國家象徵'}).click();
+assert.equal(await page.locator('.symbol-card').count(),3);
+assert.equal(await page.locator('.symbol-art img').count(),2);
+assert.equal(await page.locator('.symbol-art img').evaluateAll(imgs=>imgs.every(img=>img.naturalWidth>0)),true);
+await page.locator('.country-nav a').filter({hasText:'行政區劃'}).click();
+assert.equal(await page.locator('.division-card').count(),6);
+await page.locator('.search-trigger').click();
+await page.locator('#site-search').fill('阿爾帕德');
+await page.locator('#search-results a').filter({hasText:'阿爾帕德州'}).last().click();
+assert.match(page.url(),/divisions.html#arpads/);
+await page.goto(new URL('pages/history.html',root).href);
+assert.equal(await page.locator('.history-period').count(),5);
+await page.locator('a[href="#present"]').click();
+assert.match(page.url(),/#present/);
 await page.goto(new URL('pages/news.html',root).href);
 await page.locator('[data-filter="foreign"]').click();
 assert.equal(await page.locator('.news-card:visible').count(),0);
@@ -41,9 +56,12 @@ await page.locator('nav a').filter({hasText:'外交事務'}).click();
 assert.match(page.url(),/foreign.html/);
 assert.equal(await page.locator('nav').isVisible(),false);
 for (const width of [320,390,768,1024,1365]){
- await page.setViewportSize({width,height:800});await page.goto(root);
- assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth),'overflow at '+width);
+ await page.setViewportSize({width,height:800});
+ for (const path of ['index.html','pages/about.html','pages/symbols.html','pages/history.html','pages/divisions.html']){
+  await page.goto(new URL(path,root).href);
+  assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth),'overflow at '+width+' '+path);
+ }
 }
 assert.deepEqual(errors,[]);
-console.log('PASS: 8 pages, local images, desktop/mobile nav, search, news filters, 5 widths, no browser console errors.');
+console.log('PASS: 11 pages, local images, desktop/mobile nav, search, news filters, 5 widths, no browser console errors.');
 await browser.close();
