@@ -183,3 +183,25 @@
 .mission-coverage{background:#f4efe1;padding:10px 12px;align-self:start}.mission-coverage summary{cursor:pointer;color:var(--green);font-size:.84rem;font-weight:700}.mission-coverage summary .bilingual{display:inline-block;vertical-align:middle}.mission-coverage p{font-size:.85rem;margin-top:9px;line-height:1.8}
 @media(max-width:1000px){.dip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.dip-content{gap:25px}.dip-intro,.dip-policy,.mission-grid{grid-template-columns:1fr}.dip-service,.dip-warning,.dip-policy,.mission-card{padding:16px}.dip-grid{grid-template-columns:1fr}.dip-toolbar{grid-template-columns:minmax(0,1fr) auto}.dip-toolbar label:first-child{grid-column:1/-1}.dip-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dip-stats>div{padding:13px 8px}.dip-stats>div:nth-child(2n){border-right:0}.mission-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.mission-stats>div:nth-child(2n){border-right:1px solid var(--line)}.mission-stats>div:last-child{border:0}.dip-stats strong{font-size:1.7rem}.dip-card summary{min-height:80px}.dip-whitepaper{padding:19px}.dip-principles>div{padding:10px;font-size:.9rem}}
+
+/* Historical records: compact, Chinese-first rows, native-size flags. */
+.former-row{grid-column:1/-1}
+.former-row summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto 15px;gap:14px;align-items:center;min-height:0;padding:12px 16px}
+.former-name{display:flex;align-items:center;gap:10px;min-width:0}
+.former-flag{width:24px;height:18px;object-fit:contain;flex-shrink:0}
+.former-name h3{font-size:.98rem;line-height:1.4;overflow-wrap:anywhere}
+.former-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;color:var(--green);font-size:.84rem}
+.former-dates>div{display:grid;gap:2px;min-width:0}
+.former-dates span{color:var(--muted);font-size:.73rem}
+.former-dates time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.former-row .dip-status{margin:0;white-space:nowrap}
+.former-row .dip-card-detail{padding:13px 16px}
+.former-row .dip-history{max-width:660px}
+@media(max-width:700px){
+ .former-row summary{grid-template-columns:minmax(0,1fr) auto 13px;gap:8px 10px;padding:12px}
+ .former-name{grid-column:1/3;grid-row:1}
+ .former-dates{grid-column:1/2;grid-row:2;gap:9px}
+ .former-row .dip-status{grid-column:2/4;grid-row:2;justify-self:end;font-size:.68rem}
+ .former-row .dip-expand{grid-column:3;grid-row:1}
+ .former-dates time{font-size:.76rem}
+}

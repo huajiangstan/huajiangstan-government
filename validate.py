@@ -25,7 +25,7 @@ def validate():
             dest=(f.parent/path).resolve() if path else f.resolve()
             assert dest.exists(),(f,href)
             if anchor and dest.suffix=='.html':assert anchor in docs[dest].ids(),(f,href)
-        assert 'v0.5.0' in f.read_text(),f
+        assert 'v0.5.1' in f.read_text(),f
         assert not any(t=='a' and a.get('href','').endswith('resources.html') and a.get('aria-current')=='page' for t,a in doc.tags)
         assert sum(a.get('aria-current')=='page' for t,a in doc.tags)==(0 if f.stem in ('index','resources') else 1),f
     index=json.loads((ROOT/'assets/js/search-data.js').read_text().removeprefix('window.SEARCH_INDEX = ').strip().removesuffix(';'))
@@ -34,7 +34,7 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==224,len(index)
+    assert len(index)==256,len(index)
     page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
     assert page('divisions').count('division-overview')==6
     assert sum(page('division-'+d).count('division-symbol') for d in ['lyudpolya','dnetlinta','huajiangnesia','huilannesia','graciana','arpads'])==9
@@ -64,11 +64,15 @@ def validate():
     d=json.loads((ROOT/'data/diplomacy.json').read_text())
     from collections import Counter
     records=d['records']
-    assert len(records)==100
-    assert sum(len(r['history']) for r in records)==188
-    assert Counter(r['category'] for r in records)=={'diplomatic':84,'office':11,'recognized':2,'organization':3}
-    assert Counter(r['status'] for r in records)=={'active':95,'frozen':2,'suspended':2,'terminated':1}
-    assert page('foreign').count('dip-card')==100
+    assert len(records)==132
+    assert sum(len(r['history']) for r in records)==252
+    assert Counter(r['category'] for r in records)=={'diplomatic':84,'office':11,'recognized':2,'organization':3,'former':32}
+    assert Counter(r['status'] for r in records)=={'active':95,'frozen':2,'terminated':35}
+    assert page('foreign').count('dip-card')==132
+    assert page('foreign').count('former-row')==35
+    assert page('foreign').count('former-flag')==35
+    assert all(r.get('image') for r in records)
+    assert sum(bool(r['en']) for r in records if r['category']=='former')==9
     assert page('missions').count('mission-card')==16
     assert Counter(m['type'] for m in d['missions'])=={'general':5,'embassy':8,'office':3}
     assert all(r['status']!='active' for r in records if r['id'] in ('partner-60','partner-74','partner-94'))
@@ -76,7 +80,13 @@ def validate():
     assert 'Empire of Lurtis' in foreign and '2026-05-01' in foreign
     assert 'Banned Countries' not in foreign and 'partner-99' not in foreign and 'partner-100' not in foreign
     assert 'https://forms.gle/dPf8XNqQj9FT8eMq8' in foreign
-    assert 'Observer' in foreign
+    assert 'Observer' in foreign and '共同召集國' in foreign
+    assert '已中止' not in foreign and '中止外交關係' not in foreign
+    assert page('foreign').count('dip-card')==132
+    groups=Counter(a['data-dip-group'] for _,a in page('foreign').tags if 'data-dip-group' in a)
+    assert groups=={'diplomatic':82,'office':10,'recognized':2,'historical':35,'organization':3},groups
+    assert next(a['data-dip-group'] for _,a in page('foreign').tags if a.get('id')=='partner-61')=='diplomatic'
+    assert next(a['data-dip-group'] for _,a in page('foreign').tags if a.get('id')=='partner-90')=='office'
     assert '柴可拉夫那協防組織' not in (ROOT/'pages/missions.html').read_text()
     print(f'PASS: {len(html)} pages, {len(index)} search records, all local links and anchors, 6 division profiles, 9 flag/emblem displays, 5 royal portraits, 3 successive rulers.')
 if __name__=='__main__':validate()

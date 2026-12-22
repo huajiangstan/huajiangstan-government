@@ -1388,7 +1388,7 @@
       "zh": "瓦爾多蘭與布里尼亞共和國",
       "en": "Republic of Valdoran and Brinia",
       "category": "diplomatic",
-      "status": "suspended",
+      "status": "terminated",
       "history": [
         {
           "date": "2025-12-06",
@@ -1396,7 +1396,7 @@
         },
         {
           "date": "2026-12-18",
-          "action": "中止外交關係"
+          "action": "斷交"
         }
       ],
       "fullZh": "索菲亞社會主義聯邦共和國",
@@ -1740,7 +1740,7 @@
       "zh": "和曦民國",
       "en": "Republic of Hexi",
       "category": "office",
-      "status": "suspended",
+      "status": "terminated",
       "history": [
         {
           "date": "2026-05-02",
@@ -1748,7 +1748,7 @@
         },
         {
           "date": "2026-12-18",
-          "action": "中止外交關係"
+          "action": "斷交"
         }
       ],
       "image": "diplomacy/partner-94.png",
@@ -1827,8 +1827,8 @@
         }
       ],
       "membership": [
-        "參與組織",
-        "Participant"
+        "共同召集國",
+        "Co-convening country"
       ],
       "image": "diplomacy/partner-101.png",
       "sourceImage": "unnamed(101).png"
@@ -1874,6 +1874,681 @@
       ],
       "image": "diplomacy/partner-103.png",
       "sourceImage": "unnamed(103).png"
+    },
+    {
+      "id": "former-01",
+      "zh": "梅大梅小民主國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2021-11-15",
+          "action": "建交"
+        },
+        {
+          "date": "2021-12-12",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-01.svg",
+      "sourceImage": "Flag_of_Ame.svg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-02",
+      "zh": "龍湖帝國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2021-11-15",
+          "action": "建交"
+        },
+        {
+          "date": "2022-01-01",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-02.png",
+      "sourceImage": "22px-Longhu.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-03",
+      "zh": "中華三民主義共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2021-12-15",
+          "action": "建交"
+        },
+        {
+          "date": "2022-02-21",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-03.jpg",
+      "sourceImage": "22px-中華三民主義共和國國旗.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-04",
+      "zh": "大藍冰民族聯合王國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-01-29",
+          "action": "建交"
+        },
+        {
+          "date": "2022-04-24",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-04.jpg",
+      "sourceImage": "22px-大藍冰帝國國旗.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-05",
+      "zh": "紅綠燈王國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-03-19",
+          "action": "建交"
+        },
+        {
+          "date": "2022-06-17",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-05.png",
+      "sourceImage": "22px-紅綠燈王國國旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-06",
+      "zh": "星火聯邦共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2021-06-19",
+          "action": "建交"
+        },
+        {
+          "date": "2022-09-12",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-06.png",
+      "sourceImage": "22px-星火聯邦暨星火邦旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-07",
+      "zh": "金姆維斯民主共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2021-06-19",
+          "action": "建交"
+        },
+        {
+          "date": "2022-11-09",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-07.jpg",
+      "sourceImage": "22px-Flag_of_Republic_of_Kim_Wies.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-08",
+      "zh": "大龍皇朝",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-03-19",
+          "action": "建交"
+        },
+        {
+          "date": "2023-03-15",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-08.png",
+      "sourceImage": "22px-232320g21nk2kmk1mxl1xc.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-09",
+      "zh": "中華公社",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2021-05-26",
+          "action": "建交"
+        },
+        {
+          "date": "2023-06-07",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-09.jpg",
+      "sourceImage": "22px-中華公社旗.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-10",
+      "zh": "赫歇爾星系聯邦共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2023-04-12",
+          "action": "建交"
+        },
+        {
+          "date": "2023-08-02",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-10.jpg",
+      "sourceImage": "22px-赫歇爾星系聯邦共和國.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-11",
+      "zh": "洛文共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-05-29",
+          "action": "建交"
+        },
+        {
+          "date": "2023-09-02",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-11.png",
+      "sourceImage": "22px-洛文共和國國旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-12",
+      "zh": "自由地聯合邦",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-02-11",
+          "action": "建交"
+        },
+        {
+          "date": "2023-09-27",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-12.jpg",
+      "sourceImage": "22px-自由地聯合邦.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-13",
+      "zh": "聖殿騎士日爾曼共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-06-24",
+          "action": "建交"
+        },
+        {
+          "date": "2023-09-27",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-13.png",
+      "sourceImage": "22px-SGR.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-14",
+      "zh": "阿卡塔合眾國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2023-06-20",
+          "action": "建交"
+        },
+        {
+          "date": "2023-10-14",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-14.png",
+      "sourceImage": "22px-20230816000746.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-15",
+      "zh": "末水與吉吉聯合邦",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2023-05-19",
+          "action": "建交"
+        },
+        {
+          "date": "2024-01-16",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-15.png",
+      "sourceImage": "22px-末水與吉吉聯合邦國旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-16",
+      "zh": "大施民國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2023",
+          "action": "建交"
+        },
+        {
+          "date": "2024-04-25",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-16.jpg",
+      "sourceImage": "22px-大施國旗.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-17",
+      "zh": "拉納卡共和國",
+      "en": "Republic of Larnaca",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-04-28",
+          "action": "建交"
+        },
+        {
+          "date": "2026-01-15",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-17.png",
+      "sourceImage": "22px-拉納卡共和國國旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-18",
+      "zh": "柳格布拉德聯合邦",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-12-06",
+          "action": "建交"
+        },
+        {
+          "date": "2026-02-21",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-18.png",
+      "sourceImage": "22px-Ljubgrad_Flag.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-19",
+      "zh": "花坂民主聯邦共和國",
+      "en": "Democratic Federal Republic of Hanazaka",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-03-26",
+          "action": "建交"
+        },
+        {
+          "date": "2026-04-09",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-19.svg",
+      "sourceImage": "Flag_of_Hanazaka.svg",
+      "imageSource": "encyclopedia-save",
+      "aliases": [
+        "紅花坂民主聯邦共和國"
+      ]
+    },
+    {
+      "id": "former-20",
+      "zh": "赫里斯人民共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-07-12",
+          "action": "建交"
+        },
+        {
+          "date": "2026-05-03",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-20.png",
+      "sourceImage": "22px-462557706_1079258130500645_1742473928975392151_n.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-21",
+      "zh": "黎辰社會主義共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-12-22",
+          "action": "建交"
+        },
+        {
+          "date": "2026-06-17",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-21.svg",
+      "sourceImage": "黎辰國國旗.svg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-22",
+      "zh": "光嶺共和民主邦聯",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2026-03-15",
+          "action": "建交"
+        },
+        {
+          "date": "2026-06-21",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-22.png",
+      "sourceImage": "22px-光嶺共和民主邦聯旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-23",
+      "zh": "阿爾帕德獨立委員會",
+      "en": "Independent Commission Of Arpads",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2021-10-31",
+          "action": "建交"
+        },
+        {
+          "date": "2026-09-20",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-23.jpg",
+      "sourceImage": "22px-阿爾帕德國旗.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-24",
+      "zh": "納塔瑰共和國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-02-04",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-24.png",
+      "sourceImage": "20px-納塔瑰共和國國旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-25",
+      "zh": "格萊茵聯合王國",
+      "en": "United Kingdom of Glaine",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-02-23",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-25.jpg",
+      "sourceImage": "22px-格萊茵聯合王國國旗.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-26",
+      "zh": "中正民國",
+      "en": "Republic of Chungcheng",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-03-24",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-26.jpg",
+      "sourceImage": "22px-中正民國國旗.jpg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-27",
+      "zh": "瑪莉亞王國",
+      "en": "Kingdom of Maria",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-05-29",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-27.png",
+      "sourceImage": "22px-新瑪莉亞國旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-28",
+      "zh": "杜斯格羅桑",
+      "en": "Duskrosun",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2022-06-15",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-28.png",
+      "sourceImage": "22px-杜斯格羅桑國旗(新).png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-29",
+      "zh": "明爾共和國",
+      "en": "Republic of Minger",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2023-02-28",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-29.png",
+      "sourceImage": "22px-明爾共和國國旗.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-30",
+      "zh": "摩拉維塔",
+      "en": "Moraeta",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2024-03-04",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-30.png",
+      "sourceImage": "21px-Moraeta.png",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-31",
+      "zh": "正介民國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-07-28",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-31.jpeg",
+      "sourceImage": "22px-正介國旗.jpeg",
+      "imageSource": "encyclopedia-save"
+    },
+    {
+      "id": "former-32",
+      "zh": "糰糰帝國",
+      "en": "",
+      "category": "former",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-12-18",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "斷交"
+        }
+      ],
+      "source": "encyclopedia-2026-12-09",
+      "image": "diplomacy/former-32.svg",
+      "sourceImage": "Flag_of_the_Tuan_Tuan_Empire.svg",
+      "imageSource": "encyclopedia-save"
     }
   ],
   "missionsSource": "https://www.micropedia.site/wiki/華江斯坦駐外機構列表",
@@ -2058,6 +2733,8 @@
   ],
   "sourceNotes": [
     "外交名錄以2026-10-18舊官網及使用者2026-12-23前提供的更正為準；駐外機構以2026-12-16百科為準。兩表資料日期與分類不同。",
-    "總大使館／大使館表列設置與升格日期沿用駐外機構來源，可能與外交沿革表的記載不同。"
-  ]
+    "總大使館／大使館表列設置與升格日期沿用駐外機構來源，可能與外交沿革表的記載不同。",
+    "已斷交國家：2026年12月9日百科32筆歷史名錄及使用者後續提供3筆；歷史旗幟依使用者提供之百科HTML與素材包逐筆配對；英文名僅使用標準化文件確認的9筆，其餘留空。凍結保留現有關係等級。"
+  ],
+  "relationsSource": "https://www.micropedia.site/index.php?title=華江斯坦外交&oldid=79588"
 }
