@@ -1,20 +1,112 @@
 [
- {"id":"about","zh":"認識華江斯坦","en":"About","intro":"國家概況、歷史與國家象徵。","introEn":"National profile, history and symbols.","links":[
- {"zh":"國家概況、國家象徵及歷史","en":"National profile, symbols and history","url":"https://sites.google.com/view/huajiangstan/關於華江斯坦-about-huajiangstan"},
- {"zh":"行政區劃","en":"Administrative divisions","url":"https://sites.google.com/view/huajiangstan/行政區劃-administrative-divisions"}]},
- {"id":"palace","zh":"丹絨拉納皇宮","en":"Royal Palace","intro":"蘇丹陛下、皇室成員及歷任蘇丹。","introEn":"His Majesty the Sultan, the Royal Family and former Sultans.","links":[{"zh":"丹絨拉納皇宮","en":"Tanjung Rana Palace","url":"https://sites.google.com/view/huajiangstan/丹絨拉納皇宮-tanjung-rana-palace"}]},
- {"id":"government","zh":"國家政府","en":"Government","intro":"政府組織、國家最高統治會議與各部會。","introEn":"The Supreme Governing Council and government institutions.","links":[
- {"zh":"國家最高統治會議","en":"Supreme Governing Council","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council"},
- {"zh":"國家行政部","en":"Ministry of Administration","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration"},
- {"zh":"國家防衛部","en":"Ministry of National Defense","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家防衛部-ministry-of-national-defense"},
- {"zh":"國民體育部","en":"Ministry of National Sports","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國民體育部-ministry-of-national-sports"},
- {"zh":"國家工業技術研究院","en":"National Industrial Technology Research Institute","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家工業技術研究院-n-i-t-r-i"}]},
- {"id":"foreign","zh":"外交事務","en":"Foreign Affairs","intro":"外交關係、邦交國與駐外使館。","introEn":"Diplomatic relations, partner nations and foreign missions.","links":[
- {"zh":"外交及國際事務部（含外交申請）","en":"Ministry of Foreign and International Affairs (including applications)","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/外交及國際事務部-ministry-of-foreign-and-international-affairs"},
- {"zh":"駐外領事使館","en":"Consulates and Embassies Abroad","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/駐外領事使館-consulates-and-embassies-abroad"}]},
- {"id":"news","zh":"新聞公告","en":"News","intro":"政府消息與國政紀錄。","introEn":"Government announcements and state records.","links":[]},
- {"id":"services","zh":"公共服務","en":"Services","intro":"國籍、外交、法規及其他公共資訊。","introEn":"Nationality, diplomacy, laws and public information.","links":[
- {"zh":"國籍申請與行政事務","en":"Nationality application and administrative affairs","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration"},
- {"zh":"外交申請","en":"Diplomatic applications","url":"https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/外交及國際事務部-ministry-of-foreign-and-international-affairs"}]},
- {"id":"resources","zh":"國家資源","en":"Resources","intro":"國家文獻、文化、科學及新聞機構。","introEn":"National archives, culture, science and media institutions.","links":[]}
+  {
+    "id": "about",
+    "zh": "認識華江斯坦",
+    "en": "About",
+    "intro": "國家概況、歷史與國家象徵。",
+    "introEn": "National profile, history and symbols.",
+    "links": [
+      {
+        "zh": "國家概況、國家象徵及歷史",
+        "en": "National profile, symbols and history",
+        "url": "https://sites.google.com/view/huajiangstan/關於華江斯坦-about-huajiangstan"
+      },
+      {
+        "zh": "行政區劃",
+        "en": "Administrative divisions",
+        "url": "https://sites.google.com/view/huajiangstan/行政區劃-administrative-divisions"
+      }
+    ]
+  },
+  {
+    "id": "palace",
+    "zh": "丹絨拉納皇宮",
+    "en": "Royal Palace",
+    "intro": "蘇丹陛下、皇室成員及歷任蘇丹。",
+    "introEn": "His Majesty the Sultan, the Royal Family and former Sultans.",
+    "links": [
+      {
+        "zh": "丹絨拉納皇宮",
+        "en": "Tanjung Rana Palace",
+        "url": "https://sites.google.com/view/huajiangstan/丹絨拉納皇宮-tanjung-rana-palace"
+      }
+    ]
+  },
+  {
+    "id": "government",
+    "zh": "國家政府",
+    "en": "Government",
+    "intro": "政府組織、國家最高統治會議與各部會。",
+    "introEn": "The Supreme Governing Council and government institutions.",
+    "links": [
+      {
+        "zh": "國家最高統治會議",
+        "en": "Supreme Governing Council",
+        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council"
+      },
+      {
+        "zh": "國家行政部",
+        "en": "Ministry of Administration",
+        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration"
+      },
+      {
+        "zh": "國家防衛部",
+        "en": "Ministry of National Defense",
+        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家防衛部-ministry-of-national-defense"
+      },
+      {
+        "zh": "國民體育部",
+        "en": "Ministry of National Sports",
+        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國民體育部-ministry-of-national-sports"
+      },
+      {
+        "zh": "國家工業技術研究院",
+        "en": "National Industrial Technology Research Institute",
+        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家工業技術研究院-n-i-t-r-i"
+      }
+    ]
+  },
+  {
+    "id": "foreign",
+    "zh": "外交事務",
+    "en": "Foreign Affairs",
+    "intro": "外交關係、邦交國與駐外使館。",
+    "introEn": "Diplomatic relations, partner nations and foreign missions.",
+    "links": []
+  },
+  {
+    "id": "news",
+    "zh": "新聞公告",
+    "en": "News",
+    "intro": "政府消息與國政紀錄。",
+    "introEn": "Government announcements and state records.",
+    "links": []
+  },
+  {
+    "id": "services",
+    "zh": "公共服務",
+    "en": "Services",
+    "intro": "國籍、外交、法規及其他公共資訊。",
+    "introEn": "Nationality, diplomacy, laws and public information.",
+    "links": [
+      {
+        "zh": "國籍申請與行政事務",
+        "en": "Nationality application and administrative affairs",
+        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration"
+      },
+      {
+        "zh": "外交申請",
+        "en": "Diplomatic applications",
+        "url": "https://forms.gle/dPf8XNqQj9FT8eMq8"
+      }
+    ]
+  },
+  {
+    "id": "resources",
+    "zh": "國家資源",
+    "en": "Resources",
+    "intro": "國家文獻、文化、科學及新聞機構。",
+    "introEn": "National archives, culture, science and media institutions.",
+    "links": []
+  }
 ]

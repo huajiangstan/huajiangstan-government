@@ -6,6 +6,7 @@ from urllib.parse import quote
 from country import build_country
 from royal import build_royal
 from government import build_government
+from diplomacy import build_diplomacy
 ROOT=Path(__file__).parent
 def read(name): return json.loads((ROOT/'data'/f'{name}.json').read_text(encoding='utf-8'))
 site, sections, news, institutions=map(read,['site','sections','news','institutions'])
@@ -52,7 +53,7 @@ home=f'''<section class="hero"><div class="container hero-grid"><div class="hero
 (ROOT/'index.html').write_text(layout('','home',home,site['name']),encoding='utf-8')
 for s in sections:
     ident=s['id']; intro=heading(s['zh'],s['en'],s['intro'],s['introEn'])
-    if ident in ('about','palace','government'):
+    if ident in ('about','palace','government','foreign'):
         continue
     if ident=='news':
         telegraph=next(i for i in institutions if i["id"]=="telegraph")
@@ -64,9 +65,10 @@ for s in sections:
     else:
         extra=''
         if ident=='foreign': extra='<div class="notice">'+internal('government.html#agency-foreign','外交及國際事務部','Ministry of Foreign and International Affairs','text-link')+'</div>'
-        if ident=='services': extra='<div class="notice">'+bi('申請表單由原官網提供；部分服務可能需要 Google 帳戶。本站不收集申請人的個人資料。','Application forms are maintained on the existing website. Some services may require a Google account. This portal does not collect applicant data.')+'</div>'
-        body=f'<section class="container section">{extra}<h2>{bi("現有官方資料","Existing official information")}</h2><p class="record-note">內容遷移期間，下列連結通往既有政府資訊網。 · Links below lead to the existing official website while content is migrated.</p><div class="link-list">'+''.join(ext(x['url'],x['zh'],x['en'],'directory-link') for x in s['links'])+'</div>'+('<div class="notice holiday-note" id="holidays">'+bi('公眾假期：正式資料待補','Public holidays: official schedule pending')+'</div>' if ident=='services' else '')+'</section>'
+        if ident=='services': extra='<div class="notice">'+bi('申請表單由相關機關提供；部分服務可能需要 Google 帳戶。本站不收集申請人的個人資料。','Application forms are maintained by the responsible agencies. Some services may require a Google account. This portal does not collect applicant data.')+'</div>'
+        body=f'<section class="container section">{extra}<h2>{bi("現有官方資料","Existing official information")}</h2><p class="record-note">下列連結通往相關機關的服務入口。 · Links below lead to the relevant services.</p><div class="link-list">'+''.join(ext(x['url'],x['zh'],x['en'],'directory-link') for x in s['links'])+'</div>'+('<div class="notice holiday-note" id="holidays">'+bi('公眾假期：正式資料待補','Public holidays: official schedule pending')+'</div>' if ident=='services' else '')+'</section>'
     (ROOT/'pages'/f'{ident}.html').write_text(layout('../',ident,intro+body,s['zh']),encoding='utf-8')
+dip_index=build_diplomacy(read('diplomacy'),bi,ext,internal,title,heading,layout,ROOT,e)
 gov_index=build_government(read('government'),bi,ext,internal,title,heading,layout,ROOT,e)
 country_index=build_country(read('country'),next(s['links'] for s in sections if s['id']=='about'),bi,ext,internal,title,heading,layout,ROOT,e,media)
 royal_index=build_royal(read('royal'),bi,ext,internal,title,layout,ROOT,e,media)
@@ -78,6 +80,7 @@ for s in sections:
     index.extend({'title':a['zh'],'en':a['en'],'href':a['url'],'keywords':s['zh']} for a in s['links'])
 index.extend(country_index)
 index.extend(gov_index)
+index.extend(dip_index)
 index.extend(royal_index)
 index.extend({'title':n['title'],'en':n['titleEn'],'href':n['url'],'keywords':n['summary']+' '+n['summaryEn']} for n in news)
 index.extend({'title':n['zh'],'en':n['en'],'href':'pages/resources.html#'+n['id'],'keywords':n['description']+' '+n['descriptionEn']} for n in institutions)

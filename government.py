@@ -32,7 +32,7 @@ def build_government(g, bi, ext, internal, title, heading, layout, root, e):
             heads+='<div>'+bi('次長','Deputy Minister')+'<a href="#member-'+deputy['id']+'">'+styled(deputy)+'</a></div>'
         subs='<div class="agency-sub"><h4>'+bi('下轄機關','Subordinate bodies')+'</h4><ul>'+''.join('<li>'+bi(*s)+'</li>' for s in a['subs'])+'</ul></div>' if a['subs'] else ''
         detail=ext(a['source'],'機關沿革','Institutional history','source-link') if a.get('source') else ''
-        return '<article id="agency-'+a['id']+'" class="gov-agency"><header><span class="agency-mark" aria-hidden="true">'+e(a['mark'])+'</span><h3>'+bi(a['zh'],a['en'])+'</h3></header><p class="gov-since">'+bi('首設 '+a['established'],'Established '+a['established'])+'</p>'+para(a['description'],a['descriptionEn'])+'<div class="agency-leads">'+heads+'</div>'+subs+detail+'</article>'
+        return '<article id="agency-'+a['id']+'" class="gov-agency"><header><img class="agency-emblem" src="../assets/images/emblem.png" alt="" width="58" height="58"><h3>'+bi(a['zh'],a['en'])+'</h3></header><p class="gov-since">'+bi('首設 '+a['established'],'Established '+a['established'])+'</p>'+para(a['description'],a['descriptionEn'])+'<div class="agency-leads">'+heads+'</div>'+subs+detail+'</article>'
     agencies='<section id="agencies" class="gov-block">'+title('一級行政機關','First-level executive agencies')+'<div class="gov-agencies">'+''.join(agency(a) for a in g['agencies'])+'</div></section>'
     for zh,en,k in [(g['council'],g['councilEn'],'council'),(g['cabinet'],g['cabinetEn'],'cabinet'),('憲政架構','Constitutional structure','structure')]:entry(zh,en,k)
     main=intro+nav+'<div class="container section gov-content">'+structure+council+cabinet+agencies+'</div>'

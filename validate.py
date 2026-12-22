@@ -12,7 +12,7 @@ class Doc(HTMLParser):
     def all(self,t):return [a for k,a in self.tags if k==t]
 def validate():
     html=sorted(ROOT.rglob('*.html'))
-    assert len(html)==17,len(html)
+    assert len(html)==18,len(html)
     docs={f.resolve():Doc(f) for f in html}
     for f in html:
         doc=docs[f.resolve()]
@@ -25,7 +25,7 @@ def validate():
             dest=(f.parent/path).resolve() if path else f.resolve()
             assert dest.exists(),(f,href)
             if anchor and dest.suffix=='.html':assert anchor in docs[dest].ids(),(f,href)
-        assert 'v0.4.0' in f.read_text(),f
+        assert 'v0.5.0' in f.read_text(),f
         assert not any(t=='a' and a.get('href','').endswith('resources.html') and a.get('aria-current')=='page' for t,a in doc.tags)
         assert sum(a.get('aria-current')=='page' for t,a in doc.tags)==(0 if f.stem in ('index','resources') else 1),f
     index=json.loads((ROOT/'assets/js/search-data.js').read_text().removeprefix('window.SEARCH_INDEX = ').strip().removesuffix(';'))
@@ -34,7 +34,7 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==104,len(index)
+    assert len(index)==224,len(index)
     page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
     assert page('divisions').count('division-overview')==6
     assert sum(page('division-'+d).count('division-symbol') for d in ['lyudpolya','dnetlinta','huajiangnesia','huilannesia','graciana','arpads'])==9
@@ -60,5 +60,23 @@ def validate():
     assert '2026-02-08' in (ROOT/'pages/history.html').read_text()
     assert '17 August 2025' in (ROOT/'pages/history.html').read_text()
     assert page('symbols').count('video-load')==1 and page('palace').count('video-load')==1
+    assert page('government').count('agency-emblem')==6 and page('government').count('agency-mark')==0
+    d=json.loads((ROOT/'data/diplomacy.json').read_text())
+    from collections import Counter
+    records=d['records']
+    assert len(records)==100
+    assert sum(len(r['history']) for r in records)==188
+    assert Counter(r['category'] for r in records)=={'diplomatic':84,'office':11,'recognized':2,'organization':3}
+    assert Counter(r['status'] for r in records)=={'active':95,'frozen':2,'suspended':2,'terminated':1}
+    assert page('foreign').count('dip-card')==100
+    assert page('missions').count('mission-card')==16
+    assert Counter(m['type'] for m in d['missions'])=={'general':5,'embassy':8,'office':3}
+    assert all(r['status']!='active' for r in records if r['id'] in ('partner-60','partner-74','partner-94'))
+    foreign=(ROOT/'pages/foreign.html').read_text()
+    assert 'Empire of Lurtis' in foreign and '2026-05-01' in foreign
+    assert 'Banned Countries' not in foreign and 'partner-99' not in foreign and 'partner-100' not in foreign
+    assert 'https://forms.gle/dPf8XNqQj9FT8eMq8' in foreign
+    assert 'Observer' in foreign
+    assert '柴可拉夫那協防組織' not in (ROOT/'pages/missions.html').read_text()
     print(f'PASS: {len(html)} pages, {len(index)} search records, all local links and anchors, 6 division profiles, 9 flag/emblem displays, 5 royal portraits, 3 successive rulers.')
 if __name__=='__main__':validate()

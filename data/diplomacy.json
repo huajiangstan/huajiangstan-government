@@ -1,0 +1,2063 @@
+{
+  "updated": "2026-12-23",
+  "sourceDate": "2026-10-18",
+  "application": "https://forms.gle/dPf8XNqQj9FT8eMq8",
+  "whitePaper": "https://drive.google.com/file/d/1XD_9NJwnyRxLDItiBFPCLc0KyAMBXR1Z/view?usp=sharing",
+  "library": "https://huajiangstan.github.io/index.html",
+  "records": [
+    {
+      "id": "partner-3",
+      "zh": "梅蘭聯邦",
+      "en": "Confederation of Meilan",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2021-05-26",
+          "action": "建交（中華公社）"
+        },
+        {
+          "date": "2023-04-12",
+          "action": "建交（蘭曦）"
+        },
+        {
+          "date": "2023-07-15",
+          "action": "繼承（邦聯）"
+        },
+        {
+          "date": "2025-03-25",
+          "action": "繼承（聯邦）"
+        }
+      ],
+      "image": "diplomacy/partner-3.png",
+      "sourceImage": "unnamed(3).png"
+    },
+    {
+      "id": "partner-4",
+      "zh": "大赫卡忒、里格利亞及威爾蘭君聯國",
+      "en": "United Monarchies of Great Helcart, Wriglia and Waerland",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2021-11-16",
+          "action": "建交（里格利亞）"
+        },
+        {
+          "date": "2022-08-17",
+          "action": "建交（萊塔尼亞）"
+        },
+        {
+          "date": "2022-09-11",
+          "action": "繼承（星火）"
+        },
+        {
+          "date": "2022-09-21",
+          "action": "繼承（赫里聯立）"
+        },
+        {
+          "date": "2023-08-31",
+          "action": "繼承（波什卡尼亞）"
+        },
+        {
+          "date": "2023-09-13",
+          "action": "相互設館（阿比尼亞）"
+        },
+        {
+          "date": "2023-10-17",
+          "action": "設總大使館"
+        },
+        {
+          "date": "2023-10-23",
+          "action": "繼承（威爾蘭）"
+        },
+        {
+          "date": "2024-06-21",
+          "action": "繼承（六二一法令）"
+        },
+        {
+          "date": "2024-10-17",
+          "action": "更動（奧坎獨立）"
+        },
+        {
+          "date": "2026-04-05",
+          "action": "繼承（君聯國）"
+        }
+      ],
+      "image": "diplomacy/partner-4.png",
+      "sourceImage": "unnamed(4).png"
+    },
+    {
+      "id": "partner-5",
+      "zh": "天王民主帝國",
+      "en": "Skyking Democracy Empire",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2021-12-23",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-5.png",
+      "sourceImage": "unnamed(5).png"
+    },
+    {
+      "id": "partner-6",
+      "zh": "克里斯蘭大公國",
+      "en": "Grand Duchy of Chrisland",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2021-12-25",
+          "action": "建交（第二共和國）"
+        },
+        {
+          "date": "2023-03-27",
+          "action": "繼承（大公國）"
+        }
+      ],
+      "image": "diplomacy/partner-6.png",
+      "sourceImage": "unnamed(6).png"
+    },
+    {
+      "id": "partner-7",
+      "zh": "格蘭迪亞奧格洛伊聯邦",
+      "en": "Commonwealth of Grandia-Augenore",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2021-12-26",
+          "action": "建交（大大大）"
+        },
+        {
+          "date": "2022-08-01",
+          "action": "繼承（格蘭迪亞）"
+        },
+        {
+          "date": "2022-08-27",
+          "action": "建交（烏克拉明）"
+        },
+        {
+          "date": "2023-08-02",
+          "action": "建交（洛斯維坦）"
+        },
+        {
+          "date": "2023-08-21",
+          "action": "繼承（格洛聯立）"
+        },
+        {
+          "date": "2023-09-01",
+          "action": "更動（格洛解聯）"
+        },
+        {
+          "date": "2023-11-06",
+          "action": "復交（奧克治獨立）"
+        },
+        {
+          "date": "2023-11-09",
+          "action": "繼承（奧洛聯立）"
+        },
+        {
+          "date": "2023-11-09",
+          "action": "繼承（奧格洛伊）"
+        },
+        {
+          "date": "2024-06-13",
+          "action": "繼承（聯邦）"
+        },
+        {
+          "date": "2026-02-03",
+          "action": "繼承（聯邦）"
+        },
+        {
+          "date": "2026-04-10",
+          "action": "繼承（格奧聯邦）"
+        }
+      ],
+      "image": "diplomacy/partner-7.png",
+      "sourceImage": "unnamed(7).png"
+    },
+    {
+      "id": "partner-8",
+      "zh": "大清和聯合帝國",
+      "en": "U.E of Great Qinghe",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2021-12-26",
+          "action": "建交（沃德維順）"
+        },
+        {
+          "date": "2022-08-15",
+          "action": "繼承（聯合王國）"
+        },
+        {
+          "date": "2022-12-01",
+          "action": "繼承（大清和）"
+        },
+        {
+          "date": "2022-12-10",
+          "action": "繼承（奧克治）"
+        },
+        {
+          "date": "2023-10-17",
+          "action": "設總大使館"
+        },
+        {
+          "date": "2023-11-06",
+          "action": "更動（奧克治獨立）"
+        }
+      ],
+      "image": "diplomacy/partner-8.png",
+      "sourceImage": "unnamed(8).png"
+    },
+    {
+      "id": "partner-terwas",
+      "zh": "特維斯共和國",
+      "en": "Republic of Terwas",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-01-29",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-terwas.jpg",
+      "sourceImage": "unnamed.jpg"
+    },
+    {
+      "id": "partner-9",
+      "zh": "蒙萊納瓦聯邦",
+      "en": "Federation of Monreinava",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-01-29",
+          "action": "建交（紐新）"
+        },
+        {
+          "date": "2022-03-19",
+          "action": "繼承（科紐瓦）"
+        },
+        {
+          "date": "2023-10-17",
+          "action": "設總大使館"
+        },
+        {
+          "date": "2023-11-26",
+          "action": "繼承（蒙萊納瓦）"
+        },
+        {
+          "date": "2026-03-11",
+          "action": "廢總大使館"
+        }
+      ],
+      "image": "diplomacy/partner-9.png",
+      "sourceImage": "unnamed(9).png"
+    },
+    {
+      "id": "partner-10",
+      "zh": "臺朗共和國",
+      "en": "Republic of Tairan",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-01-29",
+          "action": "建交（臺朗）"
+        },
+        {
+          "date": "2024-03-02",
+          "action": "建交（魏爾福德）"
+        },
+        {
+          "date": "2024-08-19",
+          "action": "繼承（臺朗）"
+        }
+      ],
+      "image": "diplomacy/partner-10.png",
+      "sourceImage": "unnamed(10).png"
+    },
+    {
+      "id": "partner-11",
+      "zh": "靖康民主共和國",
+      "en": "D.R Jingkang",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-02-06",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-11.jpg",
+      "sourceImage": "unnamed(11).jpg"
+    },
+    {
+      "id": "partner-12",
+      "zh": "安格斯弗黎亞南方邦聯",
+      "en": "Confederation Austral of Angosvria",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-02-09",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-12.jpg",
+      "sourceImage": "unnamed(12).jpg"
+    },
+    {
+      "id": "partner-13",
+      "zh": "赫斯維爾公國",
+      "en": "Principality of Hershwell",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-02-11",
+          "action": "建交（赫米爾）"
+        },
+        {
+          "date": "2022-03-24",
+          "action": "建交（羅斯韋爾）"
+        },
+        {
+          "date": "2022-08-17",
+          "action": "建交（奧法）"
+        },
+        {
+          "date": "2024-07-03",
+          "action": "繼承（赫斯維爾）"
+        }
+      ],
+      "image": "diplomacy/partner-13.png",
+      "sourceImage": "unnamed(13).png"
+    },
+    {
+      "id": "partner-14",
+      "zh": "眾聯國",
+      "en": "United Eurovia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-02-21",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-14.jpg",
+      "sourceImage": "unnamed(14).jpg"
+    },
+    {
+      "id": "partner-15",
+      "zh": "史東共和國",
+      "en": "Republic of Stone",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-03-20",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-15.png",
+      "sourceImage": "unnamed(15).png"
+    },
+    {
+      "id": "partner-16",
+      "zh": "波比王國",
+      "en": "Kingdom Of Bobby",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-05-14",
+          "action": "建交"
+        },
+        {
+          "date": "2024-04-16",
+          "action": "設總大使館"
+        }
+      ],
+      "fullZh": "波比民主主義人民聯邦王國",
+      "image": "diplomacy/partner-16.jpg",
+      "sourceImage": "unnamed(16).jpg"
+    },
+    {
+      "id": "partner-17",
+      "zh": "開槓主義民主共和國",
+      "en": "Republic of Kai-gang",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-06-01",
+          "action": "建交"
+        },
+        {
+          "date": "2024-12-02",
+          "action": "設總大使館"
+        }
+      ],
+      "image": "diplomacy/partner-17.png",
+      "sourceImage": "unnamed(17).png"
+    },
+    {
+      "id": "partner-18",
+      "zh": "烏諾瓦蘇丹國",
+      "en": "Sultanate Of Unova",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-06-01",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-18.jpg",
+      "sourceImage": "unnamed(18).jpg"
+    },
+    {
+      "id": "partner-19",
+      "zh": "彌衟國",
+      "en": "State Of Middag",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-06-15",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-19.jpg",
+      "sourceImage": "unnamed(19).jpg"
+    },
+    {
+      "id": "partner-20",
+      "zh": "拜然聯邦共和國－拜然尼亞",
+      "en": "Baijan F.R - Baijania",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-07-16",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-20.png",
+      "sourceImage": "unnamed(20).png"
+    },
+    {
+      "id": "partner-21",
+      "zh": "郲夏帝國",
+      "en": "Empire Of Laixia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-08-17",
+          "action": "建交"
+        }
+      ],
+      "fullZh": "大郲華夏帝國",
+      "image": "diplomacy/partner-21.jpg",
+      "sourceImage": "unnamed(21).jpg"
+    },
+    {
+      "id": "partner-22",
+      "zh": "玉堂自由國",
+      "en": "Republic Of Yutang",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-09-10",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-22.jpg",
+      "sourceImage": "unnamed(22).jpg"
+    },
+    {
+      "id": "partner-23",
+      "zh": "達爾克達聯邦",
+      "en": "Federation of Darkda",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-01-05",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-23.png",
+      "sourceImage": "unnamed(23).png"
+    },
+    {
+      "id": "partner-24",
+      "zh": "洛希提亞帝國",
+      "en": "Empire of Rositia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-02-16",
+          "action": "建交（瑪斯蒂爾）"
+        },
+        {
+          "date": "2023-02-28",
+          "action": "繼承"
+        },
+        {
+          "date": "2024-11-24",
+          "action": "設總大使館"
+        }
+      ],
+      "image": "diplomacy/partner-24.png",
+      "sourceImage": "unnamed(24).png"
+    },
+    {
+      "id": "partner-25",
+      "zh": "神聖奧琳塔利亞聯邦",
+      "en": "Shrinal Federation of Orientalia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-03-31",
+          "action": "建交（奧斯特蘭）"
+        },
+        {
+          "date": "2023-10-10",
+          "action": "繼承（奧琳塔利亞）"
+        },
+        {
+          "date": "2024-08-24",
+          "action": "繼承（神聖聯邦）"
+        }
+      ],
+      "image": "diplomacy/partner-25.jpg",
+      "sourceImage": "unnamed(25).jpg"
+    },
+    {
+      "id": "partner-26",
+      "zh": "大永帝國",
+      "en": "Great Eternity Empire",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-04-12",
+          "action": "建交（大中華王朝）"
+        },
+        {
+          "date": "2023-05-29",
+          "action": "繼承（大永）"
+        }
+      ],
+      "image": "diplomacy/partner-26.png",
+      "sourceImage": "unnamed(26).png"
+    },
+    {
+      "id": "partner-27",
+      "zh": "貓羅聯邦共和國",
+      "en": "Federal Republic of Mirai",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-05-19",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-27.jpg",
+      "sourceImage": "unnamed(27).jpg"
+    },
+    {
+      "id": "partner-28",
+      "zh": "共和邦聯",
+      "en": "U．S．T．R",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-05-21",
+          "action": "相互設館"
+        },
+        {
+          "date": "2023-06-21",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-28.jpg",
+      "sourceImage": "unnamed(28).jpg"
+    },
+    {
+      "id": "partner-29",
+      "zh": "文西亞共和國",
+      "en": "Republic of Vensia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-10-03",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-29.png",
+      "sourceImage": "unnamed(29).png"
+    },
+    {
+      "id": "partner-30",
+      "zh": "戈斯蘭大公國",
+      "en": "Grand Duchy of Gosland",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-10-03",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-30.png",
+      "sourceImage": "unnamed(30).png"
+    },
+    {
+      "id": "partner-31",
+      "zh": "東寧聯邦共和國",
+      "en": "Federal Republic of Dongning",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-10-12",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-31.png",
+      "sourceImage": "unnamed(31).png"
+    },
+    {
+      "id": "partner-32",
+      "zh": "卡特蘭民主共和國",
+      "en": "Democratic Republic of Catland",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-10-12",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-32.jpg",
+      "sourceImage": "unnamed(32).jpg"
+    },
+    {
+      "id": "partner-33",
+      "zh": "波什卡尼亞王國",
+      "en": "Kingdom of Poshkania",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-07-11",
+          "action": "相互設館"
+        },
+        {
+          "date": "2023-08-02",
+          "action": "建交"
+        },
+        {
+          "date": "2023-08-31",
+          "action": "更動（併入赫里）"
+        },
+        {
+          "date": "2024-01-28",
+          "action": "復交"
+        }
+      ],
+      "image": "diplomacy/partner-33.png",
+      "sourceImage": "unnamed(33).png"
+    },
+    {
+      "id": "partner-34",
+      "zh": "阿莫雷利亞王國",
+      "en": "Kingdom of Amorelia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-03-02",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-34.png",
+      "sourceImage": "unnamed(34).png"
+    },
+    {
+      "id": "partner-35",
+      "zh": "嵅翝張帝國",
+      "en": "HWC Empire",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-06-09",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-35.png",
+      "sourceImage": "unnamed(35).png"
+    },
+    {
+      "id": "partner-36",
+      "zh": "阿克薩地亞人民民主共和國",
+      "en": "People's D.R Of Arkzelia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-06-13",
+          "action": "建交"
+        },
+        {
+          "date": "2025-07-27",
+          "action": "繼承"
+        }
+      ],
+      "image": "diplomacy/partner-36.png",
+      "sourceImage": "unnamed(36).png"
+    },
+    {
+      "id": "partner-37",
+      "zh": "拉比琳斯王國",
+      "en": "Kingdom Of Labyrinth",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-05-03",
+          "action": "相互設館"
+        },
+        {
+          "date": "2024-06-17",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-37.png",
+      "sourceImage": "unnamed(37).png"
+    },
+    {
+      "id": "partner-38",
+      "zh": "寧洲大統制共和國",
+      "en": "Republic Of Ningchu",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-08-26",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-38.png",
+      "sourceImage": "unnamed(38).png"
+    },
+    {
+      "id": "partner-39",
+      "zh": "赫斯提亞大公國",
+      "en": "Grand Duchy of Hestia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-10-03",
+          "action": "建交（塞爾卡）"
+        },
+        {
+          "date": "2025-01-14",
+          "action": "繼承（赫斯提亞）"
+        }
+      ],
+      "image": "diplomacy/partner-39.png",
+      "sourceImage": "unnamed(39).png"
+    },
+    {
+      "id": "partner-40",
+      "zh": "盧爾提斯帝國",
+      "en": "Empire of Lurtis",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-10-04",
+          "action": "相互設館"
+        },
+        {
+          "date": "2024-10-18",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-40.png",
+      "sourceImage": "unnamed(40).png"
+    },
+    {
+      "id": "partner-41",
+      "zh": "加西亞群島共和國",
+      "en": "Republic of Garcia Islands",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-10-31",
+          "action": "建交"
+        },
+        {
+          "date": "2026-03-09",
+          "action": "繼承"
+        }
+      ],
+      "image": "diplomacy/partner-41.png",
+      "sourceImage": "unnamed(41).png"
+    },
+    {
+      "id": "partner-42",
+      "zh": "伯隆多尼亞王國",
+      "en": "Kingdom of Borondonia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-10-31",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-42.png",
+      "sourceImage": "unnamed(42).png"
+    },
+    {
+      "id": "partner-43",
+      "zh": "大洛共和國",
+      "en": "Republic Of Evelysian",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-12-10",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-43.png",
+      "sourceImage": "unnamed(43).png"
+    },
+    {
+      "id": "partner-44",
+      "zh": "芙洛華域王國",
+      "en": "Kingdom Of Faeroewarick",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-12-10",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-44.png",
+      "sourceImage": "unnamed(44).png"
+    },
+    {
+      "id": "partner-45",
+      "zh": "盧米涅企業共和國",
+      "en": "Corporate State of Lumine",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-10-04",
+          "action": "相互設館"
+        },
+        {
+          "date": "2024-12-27",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-45.png",
+      "sourceImage": "unnamed(45).png"
+    },
+    {
+      "id": "partner-46",
+      "zh": "紐盧比斯克共和國",
+      "en": "New Rubix Republic",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-12-08",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-46.png",
+      "sourceImage": "unnamed(46).png"
+    },
+    {
+      "id": "partner-47",
+      "zh": "阿卡迪亞帝國",
+      "en": "Empire of Arcadia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-01-19",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-47.png",
+      "sourceImage": "unnamed(47).png"
+    },
+    {
+      "id": "partner-48",
+      "zh": "陽元帝國聯邦",
+      "en": "Commonwealth Empire of Wakoku",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-01-19",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-48.jpg",
+      "sourceImage": "unnamed(48).jpg"
+    },
+    {
+      "id": "partner-49",
+      "zh": "卡尼亞－魯塞尼亞帝國",
+      "en": "Empire of Karnia-Ruthenia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-02-22",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-49.png",
+      "sourceImage": "unnamed(49).png"
+    },
+    {
+      "id": "partner-50",
+      "zh": "托迪亞共和國",
+      "en": "Republic of Todia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-03-08",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-50.png",
+      "sourceImage": "unnamed(50).png"
+    },
+    {
+      "id": "partner-51",
+      "zh": "伊坦里卡共和國聯邦",
+      "en": "Commonwealth of the Republic of Itanrica",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-03-08",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-51.png",
+      "sourceImage": "unnamed(51).png"
+    },
+    {
+      "id": "partner-52",
+      "zh": "晨弦霧月共和國",
+      "en": "Republic Of Morning String Fog Moon",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-03-24",
+          "action": "相互設館"
+        },
+        {
+          "date": "2025-05-01",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-52.png",
+      "sourceImage": "unnamed(52).png"
+    },
+    {
+      "id": "partner-53",
+      "zh": "奧羅拉西亞王國",
+      "en": "Kingdom of Aurorasia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-05-01",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-53.png",
+      "sourceImage": "unnamed(53).png"
+    },
+    {
+      "id": "partner-54",
+      "zh": "艾爾奈薩王國",
+      "en": "Kingdom of Elnäthar",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-05-04",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-54.png",
+      "sourceImage": "unnamed(54).png"
+    },
+    {
+      "id": "partner-55",
+      "zh": "汎列加共和國",
+      "en": "Republic of Fanleca",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-05-04",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-55.jpg",
+      "sourceImage": "unnamed(55).jpg"
+    },
+    {
+      "id": "partner-56",
+      "zh": "梅里迪安娜王國",
+      "en": "Kingdom of Meridiana",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-05-04",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-56.png",
+      "sourceImage": "unnamed(56).png"
+    },
+    {
+      "id": "partner-57",
+      "zh": "神聖西芬尼克斯帝國",
+      "en": "Holy Sifanix Empire",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-05-09",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-57.png",
+      "sourceImage": "unnamed(57).png"
+    },
+    {
+      "id": "partner-58",
+      "zh": "薩爾多利亞共和國",
+      "en": "Republic of Sardolia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-05-30",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-58.png",
+      "sourceImage": "unnamed(58).png"
+    },
+    {
+      "id": "partner-59",
+      "zh": "神聖天禮帝國",
+      "en": "Holy Theodorican Reich",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-06-01",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-59.png",
+      "sourceImage": "unnamed(59).png"
+    },
+    {
+      "id": "partner-60",
+      "zh": "萊其亞聯邦",
+      "en": "Federation Of Lechia",
+      "category": "diplomatic",
+      "status": "terminated",
+      "history": [
+        {
+          "date": "2025-06-01",
+          "action": "建交"
+        },
+        {
+          "date": "2026-01-22",
+          "action": "設總大使館"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "斷交"
+        }
+      ],
+      "image": "diplomacy/partner-60.png",
+      "sourceImage": "unnamed(60).png"
+    },
+    {
+      "id": "partner-61",
+      "zh": "奧沃特聯邦帝國",
+      "en": "Owlant Federal Empire",
+      "category": "diplomatic",
+      "status": "frozen",
+      "history": [
+        {
+          "date": "2025-06-01",
+          "action": "建交"
+        },
+        {
+          "date": "2025-09-27",
+          "action": "凍結（託管）"
+        }
+      ],
+      "image": "diplomacy/partner-61.png",
+      "sourceImage": "unnamed(61).png"
+    },
+    {
+      "id": "partner-62",
+      "zh": "西瓜聯邦共和國",
+      "en": "F.R of Watermelon",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-07-12",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-62.png",
+      "sourceImage": "unnamed(62).png"
+    },
+    {
+      "id": "partner-63",
+      "zh": "大雲帝國",
+      "en": "Great Cloud Empire",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-12-26",
+          "action": "相互設館"
+        },
+        {
+          "date": "2025-07-13",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-63.png",
+      "sourceImage": "unnamed(63).png"
+    },
+    {
+      "id": "partner-64",
+      "zh": "和爾尼亞王國",
+      "en": "Kingdom of Hornia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-04-28",
+          "action": "設館"
+        },
+        {
+          "date": "2025-07-20",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-64.png",
+      "sourceImage": "unnamed(64).png"
+    },
+    {
+      "id": "partner-65",
+      "zh": "塔卡爾尼西亞王國",
+      "en": "Kingdom of Tarkanysia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-07-30",
+          "action": "建交（納爾斯）"
+        },
+        {
+          "date": "2026-01-17",
+          "action": "繼承"
+        }
+      ],
+      "image": "diplomacy/partner-65.png",
+      "sourceImage": "unnamed(65).png"
+    },
+    {
+      "id": "partner-66",
+      "zh": "卡利斯托利亞王國",
+      "en": "Kingdom of Callistoria",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-05-05",
+          "action": "建交（奧坎）"
+        },
+        {
+          "date": "2024-06-21",
+          "action": "更動（六二一法令）"
+        },
+        {
+          "date": "2024-10-17",
+          "action": "更動（復交）"
+        },
+        {
+          "date": "2024-11-06",
+          "action": "更動（併入郲夏）"
+        },
+        {
+          "date": "2025-08-09",
+          "action": "復交（卡國獨立）"
+        }
+      ],
+      "image": "diplomacy/partner-66.png",
+      "sourceImage": "unnamed(66).png"
+    },
+    {
+      "id": "partner-67",
+      "zh": "蒙迪斯總管司",
+      "en": "Mounddies Headgovern",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-05-04",
+          "action": "相互設館"
+        },
+        {
+          "date": "2025-08-16",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-67.png",
+      "sourceImage": "unnamed(67).png"
+    },
+    {
+      "id": "partner-68",
+      "zh": "新法德利亞聯邦",
+      "en": "Federal of Fadelia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-03-26",
+          "action": "相互設館"
+        },
+        {
+          "date": "2025-08-27",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-68.png",
+      "sourceImage": "unnamed(68).png"
+    },
+    {
+      "id": "partner-69",
+      "zh": "圖莉潘尼克自由邦",
+      "en": "Free State of Tulip Neck",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-08-29",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-69.png",
+      "sourceImage": "unnamed(69).png"
+    },
+    {
+      "id": "partner-70",
+      "zh": "約克塞斯蘇維埃社會主義聯盟",
+      "en": "Federal Socialist Soviet of Yorkses",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-05-21",
+          "action": "相互設館"
+        },
+        {
+          "date": "2023-09-26",
+          "action": "斷交"
+        },
+        {
+          "date": "2025-07-12",
+          "action": "建交（赫里斯）"
+        },
+        {
+          "date": "2025-08-29",
+          "action": "復交（約克塞斯）"
+        },
+        {
+          "date": "2026-05-03",
+          "action": "繼承"
+        }
+      ],
+      "image": "diplomacy/partner-70.png",
+      "sourceImage": "unnamed(70).png"
+    },
+    {
+      "id": "partner-71",
+      "zh": "艾拉王國",
+      "en": "Kingdom of Ara",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-09-05",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-71.png",
+      "sourceImage": "unnamed(71).png"
+    },
+    {
+      "id": "partner-72",
+      "zh": "紅石聯邦共和國",
+      "en": "Federal Republic of RedStone",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-12-06",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-72.jpg",
+      "sourceImage": "unnamed(72).jpg"
+    },
+    {
+      "id": "partner-73",
+      "zh": "華陽聯邦民主共和國",
+      "en": "F.D.R Of Huayang",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-07-28",
+          "action": "相互設館"
+        },
+        {
+          "date": "2025-12-06",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-73.png",
+      "sourceImage": "unnamed(73).png"
+    },
+    {
+      "id": "partner-74",
+      "zh": "瓦爾多蘭與布里尼亞共和國",
+      "en": "Republic of Valdoran and Brinia",
+      "category": "diplomatic",
+      "status": "suspended",
+      "history": [
+        {
+          "date": "2025-12-06",
+          "action": "建交"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "中止外交關係"
+        }
+      ],
+      "fullZh": "索菲亞社會主義聯邦共和國",
+      "aliases": [
+        "瓦爾多蘭及布里尼亞共和國"
+      ],
+      "image": "diplomacy/partner-74.jpg",
+      "sourceImage": "unnamed(74).jpg"
+    },
+    {
+      "id": "partner-75",
+      "zh": "坤曼聯合王國",
+      "en": "United Kingdom of Kunman",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-12-06",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-75.png",
+      "sourceImage": "unnamed(75).png"
+    },
+    {
+      "id": "partner-76",
+      "zh": "奧連翠亞聯合邦",
+      "en": "Commonwealth of Orientria",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-12-10",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-76.png",
+      "sourceImage": "unnamed(76).png"
+    },
+    {
+      "id": "partner-77",
+      "zh": "炎夏帝國",
+      "en": "Empire of Yanxia",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-05-30",
+          "action": "相互設館"
+        },
+        {
+          "date": "2025-12-11",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-77.png",
+      "sourceImage": "unnamed(77).png"
+    },
+    {
+      "id": "partner-78",
+      "zh": "黃名帝國",
+      "en": "Wongming Empire",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-04-08",
+          "action": "封鎖"
+        },
+        {
+          "date": "2025-12-16",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-78.png",
+      "sourceImage": "unnamed(78).png"
+    },
+    {
+      "id": "partner-79",
+      "zh": "塔爾塔洛斯：第一共和前線",
+      "en": "Tartarus",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-12-18",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-79.png",
+      "sourceImage": "unnamed(79).png"
+    },
+    {
+      "id": "partner-80",
+      "zh": "星海皇國",
+      "en": "State Of Xinghai",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-05-18",
+          "action": "建交（奧哈特）"
+        },
+        {
+          "date": "2022-08-06",
+          "action": "斷交"
+        },
+        {
+          "date": "2025-12-18",
+          "action": "復交"
+        }
+      ],
+      "image": "diplomacy/partner-80.png",
+      "sourceImage": "unnamed(80).png"
+    },
+    {
+      "id": "partner-81",
+      "zh": "烏科莫王國",
+      "en": "Kingdom of Ukomo",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-01-28",
+          "action": "建交（阿喀比亞）"
+        }
+      ],
+      "image": "diplomacy/partner-81.png",
+      "sourceImage": "unnamed(81).png"
+    },
+    {
+      "id": "partner-82",
+      "zh": "厂万共和國",
+      "en": "Republic of Hi-Ve",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-01-19",
+          "action": "相互設館"
+        },
+        {
+          "date": "2026-03-21",
+          "action": "凍結（託管）"
+        },
+        {
+          "date": "2026-05-01",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-82.png",
+      "sourceImage": "unnamed(82).png"
+    },
+    {
+      "id": "partner-83",
+      "zh": "壅卿社會主義人民共和國",
+      "en": "People‘s Socialist Republic of Yongging",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-08-18",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-83.png",
+      "sourceImage": "unnamed(83).png"
+    },
+    {
+      "id": "partner-84",
+      "zh": "索洛夫社會主義聯邦共和國",
+      "en": "Socialist Federal Republic of Solov",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-08-29",
+          "action": "相互設館（華原）"
+        },
+        {
+          "date": "2025-11-19",
+          "action": "斷交"
+        },
+        {
+          "date": "2026-08-18",
+          "action": "復交"
+        }
+      ],
+      "image": "diplomacy/partner-84.png",
+      "sourceImage": "unnamed(84).png"
+    },
+    {
+      "id": "partner-85",
+      "zh": "馬爾薩納利亞獨立王國",
+      "en": "Independent Kingdom of Marsanaryas",
+      "category": "diplomatic",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-08-24",
+          "action": "建交"
+        }
+      ],
+      "image": "diplomacy/partner-85.png",
+      "sourceImage": "unnamed(85).png"
+    },
+    {
+      "id": "partner-86",
+      "zh": "燦坤自治領（馬會）",
+      "en": "A.T Of Tsann-Kun（MYFRL）",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-03-26",
+          "action": "設館"
+        }
+      ],
+      "image": "diplomacy/partner-86.png",
+      "sourceImage": "unnamed(86).png"
+    },
+    {
+      "id": "partner-87",
+      "zh": "赫斯米尼亞聯合王國",
+      "en": "United Kingdom of Hesminia",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2023-12-05",
+          "action": "設館"
+        }
+      ],
+      "image": "diplomacy/partner-87.png",
+      "sourceImage": "unnamed(87).png"
+    },
+    {
+      "id": "partner-88",
+      "zh": "克維爾聯合帝國",
+      "en": "United Empire Of Kvir",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-01-20",
+          "action": "設館"
+        },
+        {
+          "date": "2025-04-25",
+          "action": "繼承（聯合帝國）"
+        }
+      ],
+      "image": "diplomacy/partner-88.png",
+      "sourceImage": "unnamed(88).png"
+    },
+    {
+      "id": "partner-89",
+      "zh": "斯維特拉克社會主義共和國",
+      "en": "Socialist Republic of Svetlak",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2024-01-20",
+          "action": "設館"
+        }
+      ],
+      "image": "diplomacy/partner-89.jpg",
+      "sourceImage": "unnamed(89).jpg"
+    },
+    {
+      "id": "partner-90",
+      "zh": "津輕黑石東亞主權聯合民主共和國聯盟",
+      "en": "Tsugaru-Kuroishi Alliance",
+      "category": "office",
+      "status": "frozen",
+      "history": [
+        {
+          "date": "2025-05-25",
+          "action": "設館"
+        },
+        {
+          "date": "2026-03-21",
+          "action": "凍結（託管）"
+        }
+      ],
+      "image": "diplomacy/partner-90.png",
+      "sourceImage": "unnamed(90).png"
+    },
+    {
+      "id": "partner-91",
+      "zh": "凱維克及摩亞聯合王國",
+      "en": "United Kingdom of Kevik and Moa",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2025-12-07",
+          "action": "設館"
+        }
+      ],
+      "image": "diplomacy/partner-91.png",
+      "sourceImage": "unnamed(91).png"
+    },
+    {
+      "id": "partner-92",
+      "zh": "大加華洛維亞人民民主共和國聯邦",
+      "en": "Fed. of People's D.R of Greater Gahualovia",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-01-19",
+          "action": "設館（大華亞）"
+        },
+        {
+          "date": "2026-03-15",
+          "action": "設館（光嶺）"
+        }
+      ],
+      "image": "diplomacy/partner-92.jpg",
+      "sourceImage": "unnamed(92).jpg"
+    },
+    {
+      "id": "partner-93",
+      "zh": "精民聯邦共和王國",
+      "en": "Jamean Kingdom",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-01-19",
+          "action": "設館"
+        }
+      ],
+      "image": "diplomacy/partner-93.png",
+      "sourceImage": "unnamed(93).png"
+    },
+    {
+      "id": "partner-94",
+      "zh": "和曦民國",
+      "en": "Republic of Hexi",
+      "category": "office",
+      "status": "suspended",
+      "history": [
+        {
+          "date": "2026-05-02",
+          "action": "設館"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "中止外交關係"
+        }
+      ],
+      "image": "diplomacy/partner-94.png",
+      "sourceImage": "unnamed(94).png"
+    },
+    {
+      "id": "partner-95",
+      "zh": "盧華寧西亞帝國",
+      "en": "Empire of Luhuaningsia",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-08-19",
+          "action": "設館"
+        }
+      ],
+      "image": "diplomacy/partner-95.png",
+      "sourceImage": "unnamed(95).png"
+    },
+    {
+      "id": "partner-96",
+      "zh": "荷月聯合帝國",
+      "en": "United Empire of Lotus Moon",
+      "category": "office",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-08-24",
+          "action": "設館"
+        }
+      ],
+      "image": "diplomacy/partner-96.png",
+      "sourceImage": "unnamed(96).png"
+    },
+    {
+      "id": "partner-97",
+      "zh": "大齊帝國",
+      "en": "Empire Of Great Chi",
+      "category": "recognized",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-07-16",
+          "action": "承認"
+        }
+      ],
+      "image": "diplomacy/partner-97.jpg",
+      "sourceImage": "unnamed(97).jpg"
+    },
+    {
+      "id": "partner-98",
+      "zh": "域多利聯合王國",
+      "en": "United Kingdom of Victoria",
+      "category": "recognized",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-07-16",
+          "action": "承認"
+        }
+      ],
+      "image": "diplomacy/partner-98.png",
+      "sourceImage": "unnamed(98).png"
+    },
+    {
+      "id": "partner-101",
+      "zh": "自定義之箱",
+      "en": "The Box",
+      "category": "organization",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-01-28",
+          "action": "加入"
+        }
+      ],
+      "membership": [
+        "參與組織",
+        "Participant"
+      ],
+      "image": "diplomacy/partner-101.png",
+      "sourceImage": "unnamed(101).png"
+    },
+    {
+      "id": "partner-102",
+      "zh": "福爾摩沙微國家共同體",
+      "en": "T．M．A",
+      "category": "organization",
+      "status": "active",
+      "history": [
+        {
+          "date": "2022-02-04",
+          "action": "加入"
+        },
+        {
+          "date": "2022-03-07",
+          "action": "成為正式成員國"
+        }
+      ],
+      "membership": [
+        "正式成員國",
+        "Full member"
+      ],
+      "image": "diplomacy/partner-102.png",
+      "sourceImage": "unnamed(102).png"
+    },
+    {
+      "id": "partner-103",
+      "zh": "聯合微國家組織",
+      "en": "F．U．M．O",
+      "category": "organization",
+      "status": "active",
+      "history": [
+        {
+          "date": "2026-02-20",
+          "action": "加入"
+        }
+      ],
+      "membership": [
+        "觀察員",
+        "Observer"
+      ],
+      "image": "diplomacy/partner-103.png",
+      "sourceImage": "unnamed(103).png"
+    }
+  ],
+  "missionsSource": "https://www.micropedia.site/wiki/華江斯坦駐外機構列表",
+  "missionsDate": "2026-12-16",
+  "missions": [
+    {
+      "type": "general",
+      "partner": "partner-4",
+      "zh": "駐隆登堡總大使館",
+      "city": "隆登堡直轄領",
+      "representative": "李文甄",
+      "established": "2021-11-16",
+      "promoted": "2023-10-17",
+      "coverage": "克里斯蘭大公國、拜然聯邦共和國、玉堂自由國、特維斯共和國、中正民國、臺朗共和國、赫斯維爾公國、史東共和國、寧洲大統制共和國、達爾克達聯邦、蒙萊納瓦聯邦、布萊爾維亞、坡托克澤及眾主權共和國國家聯盟、格萊茵聯合王國",
+      "id": "mission-1"
+    },
+    {
+      "type": "general",
+      "partner": "partner-8",
+      "zh": "駐清華總大使館",
+      "city": "宮都直隸區",
+      "representative": "李文甄",
+      "established": "2021-12-26",
+      "promoted": "2023-10-17",
+      "coverage": "眾聯國、域多利聯合王國",
+      "id": "mission-2"
+    },
+    {
+      "type": "general",
+      "partner": "partner-17",
+      "zh": "駐開槓總大使館",
+      "city": "中南特別自治市",
+      "representative": "李文甄",
+      "established": "2022-06-01",
+      "promoted": "2024-12-02",
+      "coverage": "天王民主帝國、靖康民主共和國、大齊帝國",
+      "id": "mission-3"
+    },
+    {
+      "type": "general",
+      "partner": "partner-16",
+      "zh": "駐波比總大使館",
+      "city": "波比利亞首都特區",
+      "representative": "李文甄",
+      "established": "2022-05-14",
+      "promoted": "2024-04-16",
+      "coverage": "中華人民共和國及其境內（不含港澳）的華江斯坦邦交國",
+      "id": "mission-4"
+    },
+    {
+      "type": "general",
+      "partner": "partner-24",
+      "zh": "駐洛希提亞總大使館",
+      "city": "洛屬塔柔蒂斯",
+      "representative": "悠人日下",
+      "established": "2022-06-01",
+      "promoted": "2024-12-02",
+      "coverage": "卡特蘭民主共和國、波什卡尼亞王國、嵅翝張帝國、阿克薩地亞人民民主共和國、盧米涅企業共和國、芙洛華域王國、晨弦霧月共和國、薩爾多利亞共和國、克維爾帝國、新法德利亞聯邦、津輕聯盟、炎夏帝國、坤曼聯合王國、正介民國、凱維克及摩亞聯合王國、糰糰帝國",
+      "id": "mission-5"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-3",
+      "zh": "駐梅蘭高級專員公署",
+      "city": "甲子蘭市",
+      "representative": "林清風",
+      "established": "2021-05-26",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-6"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-7",
+      "zh": "駐格奧大使館",
+      "city": "洛嘉玫珞皇冠領地",
+      "representative": "悠人日下",
+      "established": "2023-12-09",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-7"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-21",
+      "zh": "駐郲夏大使館",
+      "city": "郲京",
+      "representative": "李文甄",
+      "established": "2022-08-17",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-8"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-25",
+      "zh": "駐奧琳塔利亞大使館",
+      "city": "科諾爾京",
+      "representative": "林清風",
+      "established": "2023-08-16",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-9"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-31",
+      "zh": "駐東寧大使館",
+      "city": "無法定位置",
+      "representative": "李文甄",
+      "established": "2024-01-24",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-10"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-40",
+      "zh": "駐盧爾提斯大使館",
+      "city": "德恩斯特堡",
+      "representative": "李文甄",
+      "established": "2024-10-03",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-11"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-83",
+      "zh": "駐壅卿大使館",
+      "city": "基多",
+      "representative": "張文岑",
+      "established": "2026-08-18",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-12"
+    },
+    {
+      "type": "embassy",
+      "partner": "partner-84",
+      "zh": "駐索洛夫大使館",
+      "city": "松京",
+      "representative": "張文岑",
+      "established": "2026-08-19",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-13"
+    },
+    {
+      "type": "office",
+      "partner": "partner-86",
+      "zh": "駐燦市代表處",
+      "city": "燦坤市",
+      "representative": "李文甄",
+      "established": "2022-03-26",
+      "promoted": null,
+      "coverage": "馬公政府（馬英九與標太郎美食研究會）",
+      "id": "mission-14"
+    },
+    {
+      "type": "office",
+      "partner": "partner-10",
+      "zh": "駐臺朗代表處",
+      "city": "柴可拉夫那",
+      "representative": "王泓毅",
+      "established": "2023-10-03",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-15"
+    },
+    {
+      "type": "office",
+      "partner": "partner-95",
+      "zh": "駐盧華寧西亞代表處",
+      "city": "內壢大城",
+      "representative": "張文岑",
+      "established": "2026-08-19",
+      "promoted": null,
+      "coverage": "",
+      "id": "mission-16"
+    }
+  ],
+  "sourceNotes": [
+    "外交名錄以2026-10-18舊官網及使用者2026-12-23前提供的更正為準；駐外機構以2026-12-16百科為準。兩表資料日期與分類不同。",
+    "總大使館／大使館表列設置與升格日期沿用駐外機構來源，可能與外交沿革表的記載不同。"
+  ]
+}

@@ -1,11 +1,12 @@
 # 華江斯坦政府資訊網 / Government Information Website of Huajiangstan
-**v0.4.0** — 中央政府、重大歷史事件及皇室版面修正
+**v0.5.0** — 外交政策、外交關係與駐外機構
 
-## 從 v0.3.0 更新
-1. 將 v0.4.0 ZIP 解壓至空資料夾。本包為完整網站，可獨立預覽。
+## 從 v0.4.0 更新
+1. 將 v0.5.0 ZIP 解壓至空資料夾。本包為完整網站，可獨立預覽。
 2. 可先開啟 index.html 核對內容，再將解壓後的檔案與目錄合併至現有儲存庫根目錄，覆寫同名檔案；保留資料夾結構及既有額外檔案。
-3. GitHub Code → Add file → Upload files，提交訊息 `Release v0.4.0`。不要上傳 ZIP 本身，也不要多包一層資料夾。
+3. GitHub Code → Add file → Upload files，提交訊息 `Release v0.5.0`。不要上傳 ZIP 本身，也不要多包一層資料夾。
 4. 等待 GitHub Pages 自動部署，不必重新設定 Pages。
+5. 本版新增100張外交素材。若使用網頁介面上傳，請分批提交（每批最多100個檔案）；建議以 GitHub Desktop 合併完整網站。可先上傳除 assets/images/diplomacy 外的檔案，再進入儲存庫 assets/images 目錄，上傳 diplomacy 資料夾，確認路徑為 assets/images/diplomacy。
 
 ## 本機預覽（不用安裝軟體）
 1. 解壓 ZIP。
@@ -43,3 +44,12 @@
 - 選舉委員會為非常時機關，暫不對外顯示。內閣使用十二月十四日改組前的原編制，非臨時改組名單。
 - 部分尚未正式確認的英文職掌及地名採暫譯。
 - 檢查：執行 python validate.py；若安裝好 Playwright 與 Chromium，可執行 node test.mjs。此版本已完成靜態連結與內容檢查，但本機缺少 Chromium，實際瀏覽器及 YouTube 播放仍待上線驗收。
+
+## v0.5.0 資料維護
+- data/diplomacy.json：100筆外交與組織名錄、188筆外交沿革（含最新使用者提供的修正）、16筆駐外機構，原圖存放 assets/images/diplomacy。
+- diplomacy.py 生成 foreign.html 及 missions.html；資料、國旗、簡稱、正式國名與沿革一併進入搜尋索引。
+- 名錄以舊站2026-10-18版本與使用者提供截至2026-12-23的更正為準；81筆有效邦交、9筆有效代表處關係、2筆承認、5筆凍結/中止/斷交，另3個國際組織。此為匯入名錄統計，而非另行調查的國家總數。
+- 駐外機構根據2026-12-16微國家百科名錄：5個總大使館、8個大使館、3個代表處；代表團不發布。外交沿革和駐外機構來源日期不同，個別設館沿革有差異，未擅自合併。
+- 波比王國、郲夏帝國保留簡稱，展開顯示正式中文國名；索菲亞社會主義聯邦共和國保留可搜尋名稱。部分英文僅沿用原站或暫譯。
+- 外交事務表單使用新網址；政策白皮書連到原 Google Drive 文件；國際條約由國家圖書館收錄。無封禁欄目、三個旅遊警示均無；國際總會已退出，聯合微國家組織列觀察員。
+- 檢查：python validate.py，node test-diplomacy.mjs（離線互動邏輯模擬），node test.mjs（需 Playwright、Chromium）。實際 Chromium 瀏覽器測試因執行檔缺失未完成。
