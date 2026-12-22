@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 from html import escape
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
+from datetime import datetime, timezone, timedelta
 from country import build_country
 from royal import build_royal
 from government import build_government
@@ -10,6 +11,8 @@ from diplomacy import build_diplomacy
 ROOT=Path(__file__).parent
 def read(name): return json.loads((ROOT/'data'/f'{name}.json').read_text(encoding='utf-8'))
 site, sections, institutions=map(read,['site','sections','institutions'])
+# One build timestamp for every page, independent of each visitor's clock.
+UPDATED_AT=datetime.now(timezone(timedelta(hours=8))).replace(second=0,microsecond=0)
 e=escape
 def url(v): return e(v,quote=True)
 def bi(zh,en,cls=''): return f'<span class="{cls} bilingual"><span lang="zh-Hant">{e(zh)}</span><span lang="en">{e(en)}</span></span>'
@@ -29,15 +32,32 @@ def resource_card(i,p=""):
 def header(p,active):
     nav=''.join(f'<a href="{page_href(s["id"],p)}"'+(' aria-current="page"' if active==s['id'] else '')+f'>{bi(s["zh"],s["en"])}</a>' for s in sections if s['id']!='resources')
     return f'''<a class="skip" href="#main">跳至主要內容 / Skip to content</a>
-<header class="site-header"><div class="utility"><div class="container utility-inner"><span>華江斯坦君憲國 · Sultanate of Huajiangstan</span><a href="mailto:{url(site['email'])}">聯絡政府 Contact</a></div></div>
+<header class="site-header"><div class="utility"><div class="container utility-inner"><span>華江斯坦君憲國 · Sultanate of Huajiangstan</span><a href="{p}pages/contact.html">聯絡政府 Contact</a></div></div>
 <div class="container identity"><a class="brand" href="{p}index.html"><img src="{p}assets/images/emblem.png" alt="華江斯坦國徽" width="64" height="58"><div>{bi(site['name'],site['nameEn'])}</div></a><div class="identity-actions"><img class="flag" src="{p}assets/images/flag.png" alt="華江斯坦國旗" width="66" height="41"><button class="search-trigger" type="button" aria-label="搜尋網站 Search website"><span class="search-icon" aria-hidden="true"></span><span class="search-label">搜尋 Search</span></button><button class="menu-trigger" type="button" aria-controls="navigation" aria-expanded="false"><span aria-hidden="true">☰</span><span>選單 Menu</span></button></div></div>
 <nav id="navigation" class="nav" aria-label="主要導覽 Main navigation"><div class="container nav-inner">{nav}</div></nav></header>'''
+def https_url(value):
+    return isinstance(value,str) and urlparse(value).scheme=='https' and bool(urlparse(value).hostname)
+def visitor_counter():
+    counter=site.get('visitorCounter',{})
+    image,page=counter.get('imageUrl'),counter.get('pageUrl')
+    if not (https_url(image) and https_url(page)):
+        return f'<p class="counter-status">{bi("統計尚未啟用","Not yet active")}</p>'
+    return f'<a class="visitor-counter" href="{url(page)}"><img src="{url(image)}" alt="來訪地區統計 · Visits by country or region" loading="lazy" referrerpolicy="no-referrer"></a><p class="counter-note">{bi("依連線地區估算，非國籍。由第三方服務統計。","Estimated by connection region, not nationality. Third-party counter.")}</p>'
+def contact_buttons(items,cls):
+    buttons=[]
+    for item in items:
+        name=item['name']; href=item.get('url')
+        if https_url(href):
+            buttons.append(f'<a class="contact-button" href="{url(href)}"><span>{e(name)}</span><span class="arrow" aria-hidden="true">↗</span></a>')
+        else:
+            buttons.append(f'<button class="contact-button contact-pending" type="button" disabled><span>{e(name)}<small>{bi("連結待補","Link pending")}</small></span></button>')
+    return f'<div class="contact-grid {cls}">'+''.join(buttons)+'</div>'
+def contact_body():
+    return f'<section class="container section contact-section"><div class="contact-mail"><h2>{bi("政府電子郵件","Government email")}</h2><a class="contact-button email-button" href="mailto:{url(site["email"])}"><span>{e(site["email"])}</span><span aria-hidden="true" class="arrow">↗</span></a></div><section class="contact-group" id="official-channels"><h2>{bi("國家官方社群","Official channels")}</h2>{contact_buttons(site["social"],"official-links")}</section><section class="contact-group" id="media-channels"><h2>{bi("華江斯坦電訊報","The Telegraph of Huajiangstan")}</h2>{contact_buttons(site["mediaSocial"],"media-links")}</section></section>'
 def footer(p):
-    def social_links(items):
-        return ''.join(f'<a href="{url(x["url"])}">{e(x["name"])} <span aria-hidden="true">↗</span></a>' for x in items)
-    socials=social_links(site['social'])
-    media_socials=social_links(site['mediaSocial'])
-    return f'''<footer class="footer"><div class="container footer-grid"><div><div class="footer-brand"><img src="{p}assets/images/flag.png" alt="國旗 National flag" width="54" height="34"><div>{bi(site['country'],site['countryEn'])}</div></div><p>{bi("本網站由華江斯坦君憲國政府負責維護","Maintained by the Government of the Sultanate of Huajiangstan.")}</p></div><div id="official-channels"><h3>{bi("國家官方社群","Official channels")}</h3><div class="social-links official-links">{socials}</div><h3 class="media-heading">{bi("華江斯坦電訊報","The Telegraph of Huajiangstan")}</h3><div class="social-links media-links">{media_socials}</div></div><div><h3>{bi("網站資訊與聯絡","Website & contact")}</h3><a href="mailto:{url(site['email'])}">{e(site['email'])}</a><p><a href="{url(site['oldSite'])}">原政府資訊網 · Previous website ↗</a></p><p><a href="{p}pages/resources.html">國家資源 · National resources</a></p><p class="version">v{e(site['version'])}</p></div></div><div class="container footer-bottom"><span>© 華江斯坦君憲國政府 · Government of Huajiangstan</span><a href="#top">返回頂端 Back to top ↑</a></div></footer>'''
+    updated=UPDATED_AT.strftime("%Y-%m-%d %H:%M")
+    time=f'<time class="last-updated" datetime="{UPDATED_AT.isoformat()}">{updated} (UTC+8)</time>'
+    return f'''<footer class="footer"><div class="container footer-grid"><div><div class="footer-brand"><img src="{p}assets/images/flag.png" alt="國旗 National flag" width="54" height="34"><div>{bi(site['country'],site['countryEn'])}</div></div><p>{bi("本網站由華江斯坦君憲國政府負責維護","Maintained by the Government of the Sultanate of Huajiangstan.")}</p><p><a href="{p}pages/contact.html">{bi("聯絡我們","Contact us")}</a></p></div><div><h3>{bi("網站資訊","Website information")}</h3><p><a href="{url(site['oldSite'])}">原政府資訊網 · Previous website ↗</a></p><p><a href="{p}pages/resources.html">國家資源 · National resources</a></p><p class="version">v{e(site['version'])}</p><p class="updated-label">{bi("最後更新","Last updated")}{time}</p></div><div class="visitor-panel"><h3>{bi("來訪地區統計","Visitors by country or region")}</h3>{visitor_counter()}</div></div><div class="container footer-bottom"><span>© 華江斯坦君憲國政府 · Government of Huajiangstan</span><a href="#top">返回頂端 Back to top ↑</a></div></footer>'''
 def layout(p,active,main,page_title):
     return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page_title)} | {e(site['name'])}</title><meta name="description" content="華江斯坦政府資訊網：國家資訊、政府、外交、公共服務及官方社群。"><meta name="theme-color" content="#203b34"><link rel="icon" href="{p}assets/images/emblem.png" type="image/png"><link rel="stylesheet" href="{p}assets/css/main.css"><script defer src="{p}assets/js/search-data.js"></script><script defer src="{p}assets/js/main.js"></script></head><body id="top" data-base="{p}">{header(p,active)}<main id="main" tabindex="-1">{main}</main>{footer(p)}<dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">網站搜尋 <span lang="en">Site search</span></h2><button class="search-close" type="button" aria-label="關閉 Close">×</button></div><label for="site-search">輸入關鍵字 Enter a keyword</label><input id="site-search" type="search" placeholder="外交、國旗、government…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog></body></html>'''
 p=''
@@ -52,7 +72,9 @@ for s in sections:
     ident=s['id']; intro=heading(s['zh'],s['en'],s['intro'],s['introEn'])
     if ident in ('about','palace','government','foreign'):
         continue
-    if ident=='resources':
+    if ident=='contact':
+        body=contact_body()
+    elif ident=='resources':
         body='<section class="container section resources-grid">'+''.join(f'<div id="{e(i["id"])}">{resource_card(i,"../")}</div>' for i in institutions)+'</section>'
     else:
         extra=''
@@ -61,7 +83,7 @@ for s in sections:
         body=f'<section class="container section">{extra}<h2>{bi("現有官方資料","Existing official information")}</h2><p class="record-note">下列連結通往相關機關的服務入口。 · Links below lead to the relevant services.</p><div class="link-list">'+''.join(ext(x['url'],x['zh'],x['en'],'directory-link') for x in s['links'])+'</div>'+('<div class="notice holiday-note" id="holidays">'+bi('公眾假期：正式資料待補','Public holidays: official schedule pending')+'</div>' if ident=='services' else '')+'</section>'
     (ROOT/'pages'/f'{ident}.html').write_text(layout('../',ident,intro+body,s['zh']),encoding='utf-8')
 # Retired news route: old bookmarks reach the official channels, without a news page.
-(ROOT/'pages/news.html').write_text('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=../index.html#official-channels"><title>官方社群 · Official channels</title></head><body><main><h1>官方社群 · Official channels</h1><p><a href="../index.html#official-channels">前往官方資訊發布渠道 · Go to official channels</a></p></main></body></html>',encoding='utf-8')
+(ROOT/'pages/news.html').write_text('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=contact.html#official-channels"><title>官方社群 · Official channels</title></head><body><main><h1>官方社群 · Official channels</h1><p><a href="contact.html#official-channels">前往官方資訊發布渠道 · Go to official channels</a></p></main></body></html>',encoding='utf-8')
 dip_index=build_diplomacy(read('diplomacy'),bi,ext,internal,title,heading,layout,ROOT,e)
 gov_index=build_government(read('government'),bi,ext,internal,title,heading,layout,ROOT,e)
 country_index=build_country(read('country'),next(s['links'] for s in sections if s['id']=='about'),bi,ext,internal,title,heading,layout,ROOT,e,media)
@@ -76,7 +98,7 @@ index.extend(country_index)
 index.extend(gov_index)
 index.extend(dip_index)
 index.extend(royal_index)
-index.extend({'title':'國家官方 '+n['name'],'en':'Official '+n['name'],'href':n['url'],'keywords':'社群 聯絡 政府 social media official'} for n in site['social'])
+index.extend({'title':'國家官方 '+n['name'],'en':'Official '+n['name'],'href':n['url'],'keywords':'社群 聯絡 政府 social media official'} for n in site['social'] if n.get('url'))
 index.extend({'title':'電訊報 '+n['name'],'en':'The Telegraph '+n['name'],'href':n['url'],'keywords':'媒體 新聞 報導 news media'} for n in site['mediaSocial'])
 index.extend({'title':n['zh'],'en':n['en'],'href':'pages/resources.html#'+n['id'],'keywords':n['description']+' '+n['descriptionEn']} for n in institutions)
 (ROOT/'assets/js/search-data.js').write_text('window.SEARCH_INDEX = '+json.dumps(index,ensure_ascii=False)+';\n',encoding='utf-8')

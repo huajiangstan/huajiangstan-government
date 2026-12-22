@@ -94,6 +94,14 @@
     ]
   },
   {
+    "id": "contact",
+    "zh": "聯絡我們",
+    "en": "Contact Us",
+    "intro": "",
+    "introEn": "",
+    "links": []
+  },
+  {
     "id": "resources",
     "zh": "國家資源",
     "en": "Resources",
