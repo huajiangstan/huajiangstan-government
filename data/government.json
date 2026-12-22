@@ -1,0 +1,243 @@
+{
+  "council": "國家最高統治會議",
+  "councilEn": "Supreme Governing Council",
+  "councilMalay": "Majlis Peraturan Tertinggi Negara",
+  "established": "2021-07-08",
+  "reorganised": "2024-12-15",
+  "source": "https://www.micropedia.site/wiki/國家最高統治會議（華江斯坦）",
+  "cabinet": "第五次悠人日下內閣（原編制）",
+  "cabinetEn": "The 5th Nichika Yujinn Cabinet (original composition)",
+  "cabinetDate": "2026-09-21",
+  "cabinetSource": "https://www.micropedia.site/wiki/第五次悠人日下內閣（華江斯坦）",
+  "reshuffleSource": "https://www.micropedia.site/wiki/第五次悠人日下改組內閣（華江斯坦）",
+  "members": [
+    {
+      "id": "nichika",
+      "zh": "悠人日下",
+      "en": "Nichika Yujinn",
+      "honor": "閣下",
+      "honorEn": "H.E.",
+      "honorBefore": false,
+      "role": "聯邦首席執政官；兼外交及國際事務部長",
+      "roleEn": "Prime Minister; Minister of Foreign and International Affairs",
+      "image": "government/display/nichika.webp"
+    },
+    {
+      "id": "zhang",
+      "zh": "張文岑",
+      "en": "Elias Chang",
+      "honor": "埃米爾殿下",
+      "honorEn": "H.H. Emir",
+      "honorBefore": false,
+      "role": "聯邦次席執政官；兼國家防衛部長",
+      "roleEn": "Deputy Prime Minister; Minister of National Defense",
+      "image": "royal/display/zhang-crop.webp"
+    },
+    {
+      "id": "lin",
+      "zh": "林清風",
+      "en": "Lin Qin－Feng",
+      "honor": "閣下",
+      "honorEn": "H.E.",
+      "honorBefore": false,
+      "role": "聯邦次席執政官；兼國民體育部次長",
+      "roleEn": "Deputy Prime Minister; Deputy Minister of National Sports",
+      "image": "government/display/lin.webp"
+    },
+    {
+      "id": "yamamoto",
+      "zh": "山本義政",
+      "en": "Yoshimasa Yamamoto",
+      "honor": "閣下",
+      "honorEn": "H.E.",
+      "honorBefore": false,
+      "role": "國家行政部長",
+      "roleEn": "Minister of State Administration",
+      "image": "government/display/yamamoto.webp"
+    },
+    {
+      "id": "hsu",
+      "zh": "許峻叡",
+      "en": "Hsu Jun-rui",
+      "honor": "閣下",
+      "honorEn": "H.E.",
+      "honorBefore": false,
+      "role": "外交及國際事務部次長",
+      "roleEn": "Deputy Minister of Foreign and International Affairs",
+      "image": "government/display/hsu.webp"
+    },
+    {
+      "id": "wang",
+      "zh": "王泓毅",
+      "en": "Hendry Wang",
+      "honor": "拿督威拉",
+      "honorEn": "Datuk Wira",
+      "honorBefore": true,
+      "role": "國民體育部長",
+      "roleEn": "Minister of National Sports",
+      "image": "government/display/wang.webp"
+    },
+    {
+      "id": "zhou",
+      "zh": "周比紅",
+      "en": "Zhou Bing - hong",
+      "honor": "拿督威拉",
+      "honorEn": "Datuk Wira",
+      "honorBefore": true,
+      "role": "國家工業技術研究院長",
+      "roleEn": "Director of the National Industrial Technology Research Institute",
+      "image": "government/display/zhou.webp"
+    },
+    {
+      "id": "nako",
+      "zh": "奈子",
+      "en": "Nako",
+      "honor": "親王殿下",
+      "honorEn": "H.R.H.",
+      "honorBefore": false,
+      "role": "國家銀行總裁",
+      "roleEn": "Governor of the National Bank",
+      "image": "royal/display/nako-crop.webp"
+    }
+  ],
+  "agencies": [
+    {
+      "id": "administration",
+      "zh": "國家行政部",
+      "en": "Ministry of State Administration",
+      "established": "2021-07-08",
+      "head": "yamamoto",
+      "deputy": null,
+      "description": "主管內政、戶政、地政、移民、文化行政、環境衛生、宗教、人民團體及國家統計。",
+      "descriptionEn": "Responsible for domestic affairs, civil and land registration, immigration, culture, environmental health, religion, associations and national statistics.",
+      "subs": [
+        [
+          "氣象廳",
+          "Meteorological Office"
+        ],
+        [
+          "主計廳",
+          "Budget and Statistics Office"
+        ],
+        [
+          "宗教事務廳",
+          "Religious Affairs Office"
+        ]
+      ],
+      "mark": "行政",
+      "source": "https://www.micropedia.site/wiki/國家行政部（華江斯坦）"
+    },
+    {
+      "id": "foreign",
+      "zh": "外交及國際事務部",
+      "en": "Ministry of Foreign and International Affairs",
+      "established": "2019-04-19",
+      "head": "nichika",
+      "deputy": "hsu",
+      "description": "主管外交、國際組織、駐外機構及僑務，為歷史最悠久的一級行政機關。",
+      "descriptionEn": "Responsible for diplomacy, international organisations, diplomatic missions and overseas citizens; the longest-established ministry.",
+      "subs": [
+        [
+          "萬國宮",
+          "Palace of Nations"
+        ],
+        [
+          "華江斯坦經濟及文化協會",
+          "Huajiangstan Economic and Cultural Association"
+        ],
+        [
+          "僑務委員會",
+          "Overseas Affairs Committee"
+        ]
+      ],
+      "mark": "外交",
+      "source": "https://www.micropedia.site/wiki/外交及國際事務部（華江斯坦）"
+    },
+    {
+      "id": "defense",
+      "zh": "國家防衛部",
+      "en": "Ministry of National Defense",
+      "established": "2025-12-02",
+      "head": "zhang",
+      "deputy": null,
+      "description": "主管國家防衛、軍政、國防動員、武裝部隊管理與國防教育。",
+      "descriptionEn": "Responsible for national defense, military administration, mobilisation, armed forces administration and defense education.",
+      "subs": [
+        [
+          "國家防衛作戰會議",
+          "National Defense Operations Council"
+        ]
+      ],
+      "mark": "防衛",
+      "source": "https://www.micropedia.site/wiki/國家防衛部（華江斯坦）"
+    },
+    {
+      "id": "sports",
+      "zh": "國民體育部",
+      "en": "Ministry of National Sports",
+      "established": "2026-09-21",
+      "head": "wang",
+      "deputy": "lin",
+      "description": "主管國家體育發展、電子競技、各類運動競技比賽及國民健康。",
+      "descriptionEn": "Responsible for sports development, esports, athletic competitions and public health.",
+      "subs": [],
+      "mark": "體育",
+      "source": null
+    },
+    {
+      "id": "bank",
+      "zh": "國家銀行",
+      "en": "National Bank",
+      "established": "2024-02-22",
+      "head": "nako",
+      "deputy": null,
+      "description": "主管國家經濟、財政、金融事務。",
+      "descriptionEn": "Responsible for national economic, fiscal and financial affairs.",
+      "subs": [],
+      "mark": "金融",
+      "source": null
+    },
+    {
+      "id": "nitri",
+      "zh": "國家工業技術研究院",
+      "en": "National Industrial Technology Research Institute",
+      "established": "2025-12-02",
+      "head": "zhou",
+      "deputy": null,
+      "description": "主管科學研究、工業技術、新興科技研發及公共造產的建置、維護與開發。",
+      "descriptionEn": "Responsible for scientific research, industrial technology, emerging technologies and development and maintenance of public assets.",
+      "subs": [],
+      "mark": "科研",
+      "source": "https://www.micropedia.site/wiki/國家工業技術研究院（華江斯坦）"
+    }
+  ],
+  "temporary": [
+    {
+      "zh": "特設選舉委員會",
+      "en": "Special Election Committee",
+      "description": "辦理全國公民投票及各項選舉事宜，有需要時設置。",
+      "descriptionEn": "Conducts national referendums and elections; constituted as needed.",
+      "active": false
+    }
+  ],
+  "foreignMinisterHistory": [
+    {
+      "name": "悠人日下",
+      "fromDate": "2025-12-02",
+      "toDate": "2026-04-10",
+      "acting": false
+    },
+    {
+      "name": "張文岑",
+      "fromDate": "2026-04-10",
+      "toDate": "2026-07-01",
+      "acting": true
+    },
+    {
+      "name": "悠人日下",
+      "fromDate": "2026-07-01",
+      "toDate": null,
+      "acting": false
+    }
+  ]
+}

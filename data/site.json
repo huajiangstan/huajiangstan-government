@@ -1,11 +1,11 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "name": "華江斯坦政府資訊網",
   "nameEn": "Government Information Website of Huajiangstan",
   "country": "華江斯坦君憲國",
   "countryEn": "Sultanate of Huajiangstan",
-  "motto": "國祚千秋萬代昌隆，蘇丹陛下垂統萬年",
-  "mottoEn": "May Huajiangstan prosper for generations, and may His Majesty the Sultan reign for ages.",
+  "motto": "上帝垂統柳京，我等宏治寰宇",
+  "mottoEn": "Tuhan memerintah Lyudpolia; kita mentadbir alam semesta.",
   "email": "Huajiangstan@gmail.com",
   "oldSite": "https://sites.google.com/view/huajiangstan",
   "social": [
@@ -37,7 +37,7 @@
       "zh": "正式建國"
     },
     {
-      "value": "柳德波利亞皇冠領地（柳京）",
+      "value": "柳德波利亞皇冠領地",
       "en": "Capital",
       "zh": "法定首都"
     },
@@ -53,5 +53,6 @@
       "alt": "金髮狐耳皇家人物舉劍，背景為海岸與晴空",
       "altEn": "Royal fox-eared figure raising a sword against a coastal landscape"
     }
-  ]
+  ],
+  "mottoLang": "ms"
 }

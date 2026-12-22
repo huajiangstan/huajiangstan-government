@@ -80,3 +80,44 @@
 @media(max-width:950px){.royal-family{grid-template-columns:repeat(2,minmax(0,1fr))}.successor{flex-direction:column;align-items:flex-start}.successor .royal-portrait{width:100%;max-height:200px}}
 @media(max-width:700px){.nav-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-emblem{width:64px;height:64px}.history-chart>a>img{min-width:720px}.division-assets,.subdivision-list{grid-template-columns:1fr}.division-symbol>a{height:180px}.local-timeline li{grid-template-columns:1fr;gap:3px}.palace-heading{padding:20px 0 26px}.palace-heading img{width:76px;height:75px}.royal-lead{grid-template-columns:1fr}.royal-lead .royal-portrait{max-height:420px}.royal-lead .royal-bio{padding:20px}.royal-family{gap:10px}.royal-family .royal-bio{padding:12px}.royal-family .royal-bio h3{font-size:1.04rem}.royal-symbols,.successors{grid-template-columns:1fr}.successor{flex-direction:row;align-items:center}.successor .royal-portrait{width:90px}.palace-content{gap:25px}}
 @media(max-width:390px){.royal-family{grid-template-columns:1fr}.royal-family .royal-portrait{max-height:285px}}
+
+/* v0.4.0 — government, historical sources and opt-in media */
+.hero h1 .bilingual>[lang=ms]{display:block;font-size:.48em;margin-top:16px;line-height:1.5;font-weight:400;color:#f4e7bd}
+.fact:nth-child(2) strong{font-size:clamp(.98rem,1.65vw,1.4rem);word-break:normal}
+.history-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}.history-links:empty{display:none}
+.history-links .source-link{font-size:.78rem;margin-top:4px}
+.gov-content,.gov-block{display:grid;gap:20px;min-width:0}.gov-content{gap:40px}.gov-block{scroll-margin-top:16px}
+.gov-flow{padding:28px;background:white;border:1px solid var(--line);display:grid;gap:10px;justify-items:center}
+.flow-node{width:min(100%,650px);padding:21px 24px;text-align:center;border:1px solid var(--line)}
+.flow-node h3{font-size:1.35rem}.flow-node h3 [lang=en]{font-size:.65em;margin-top:3px}
+.flow-node .country-description{font-size:.9rem;margin-top:9px}.flow-node.dark{background:var(--green);color:#f5e6b7;border-bottom:3px solid var(--gold)}
+.flow-node.dark .country-description [lang=en]{color:#e2e8dc}.flow-node.gold{background:#eee5c9;color:var(--green)}
+.gov-arrows{width:min(100%,600px);display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.gov-arrows>div{display:flex;flex-direction:column;gap:3px;align-items:center;font-size:.88rem;color:var(--green)}
+.gov-arrows>div>span:first-child{font-size:2rem;line-height:1;color:#317353}.gov-arrows>div+div>span:first-child{color:#a13b3a}
+.gov-arrows [lang=en]{font-size:.76em;color:var(--muted)}
+.gov-council{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start;padding:24px;background:white;border:1px solid var(--line)}
+.gov-malay{font-size:.9rem;color:var(--muted);font-style:italic}.gov-dates{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.gov-dates>div{padding:12px;background:#f3efe2;flex:1;min-width:150px}.gov-dates dt{font-size:.8rem;color:var(--muted)}.gov-dates dd{margin:5px 0 0;font-weight:700;color:var(--green)}
+.gov-flag{margin:0;background:#f6f3e9;padding:14px;border:1px solid var(--line)}.gov-flag img{width:100%;height:auto;display:block}.gov-flag figcaption{margin-top:10px;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gov-people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gov-person{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);overflow:hidden;min-width:0}
+.gov-person>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#f2eee4;display:block}
+.gov-person-info{padding:15px 14px 20px}.gov-person h3{font-size:1.15rem;color:var(--green);line-height:1.5}
+.gov-person h3 [lang=en]{font-size:.72em;overflow-wrap:anywhere;color:var(--muted)}
+.gov-person sup,.agency-leads sup{font-size:.65em;color:#795c1e;font-weight:600;vertical-align:super;margin-inline:3px;white-space:nowrap}
+.gov-person .country-description{font-size:.87rem;margin-top:8px}.gov-agencies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gov-agency{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px;min-width:0;scroll-margin-top:16px}
+.gov-agency header{display:flex;gap:14px;align-items:center}.gov-agency h3{color:var(--green);font-size:1.2rem;min-width:0}.gov-agency h3 [lang=en]{font-size:.72em;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
+.agency-mark{display:grid;place-items:center;flex-shrink:0;width:50px;height:50px;background:#e7ede4;color:var(--green);font-weight:700;font-size:.95rem;border-radius:3px}
+.gov-since{color:var(--muted);margin-top:12px;font-size:.75rem}
+.gov-agency .country-description{font-size:.95rem}
+.agency-leads{margin-top:17px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.agency-leads>div{display:flex;align-items:center;gap:12px;justify-content:space-between}.agency-leads>div>.bilingual{font-size:.82rem;color:var(--muted);min-width:65px}.agency-leads a{font-weight:700;text-align:right;color:var(--green);overflow-wrap:anywhere}.agency-leads a:hover{text-decoration:underline}
+.agency-sub{margin-top:15px}.agency-sub h4{font-size:.88rem;color:var(--green)}.agency-sub ul{margin:7px 0 0;padding-left:18px;font-size:.83rem;color:var(--muted)}.agency-sub li{margin-top:5px}.gov-agency>.source-link{margin-top:14px}
+.gov-content :target{outline:2px solid var(--gold);outline-offset:3px}
+.royal-portrait img{object-fit:cover;object-position:center top}.royal-lead .royal-portrait{aspect-ratio:4/5;max-height:520px}.successor .royal-portrait img{object-fit:cover}
+.video-block{margin-top:12px;max-width:720px}.video-load{width:100%;min-height:110px;display:flex;align-items:center;justify-content:center;gap:14px;background:#203b34;color:#fff4cf;border:1px solid #9c8347;font-weight:700;padding:16px;text-align:left}.play-icon{border:1px solid #d9bd70;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}.video-frame{border:0;width:100%;aspect-ratio:16/9;display:block}.media-note{font-size:.8rem;margin-top:8px}
+@media(max-width:950px){.gov-people{grid-template-columns:repeat(2,minmax(0,1fr))}.gov-council{grid-template-columns:1fr}.gov-flag{max-width:420px}}
+@media(max-width:700px){.gov-flow{padding:14px}.flow-node{padding:16px 10px}.gov-content{gap:28px}.gov-agencies{grid-template-columns:1fr}.gov-agency,.gov-council{padding:16px}.gov-people{gap:10px}.gov-person-info{padding:12px 9px}.gov-person h3{font-size:1rem}.gov-arrows>div{font-size:.76rem}.hero h1 .bilingual>[lang=ms]{font-size:.54em}.fact:nth-child(2) strong{font-size:.84rem}.gov-nav a{font-size:.84rem}}
+@media(max-width:360px){.gov-people{grid-template-columns:1fr}.gov-person>img{max-height:300px;object-fit:contain}.gov-agency header{gap:9px}}

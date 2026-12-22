@@ -13,7 +13,7 @@
       [
         "正式建國",
         "Foundation",
-        "2019年4月19日（統一元年）",
+        "2019年4月19日（統一曆元年）",
         "19 April 2019 (UC 1)"
       ],
       [
@@ -49,7 +49,7 @@
       [
         "統一曆",
         "Unified Calendar",
-        "2019年為統一元年",
+        "2019年為統一曆元年",
         "2019 corresponds to UC 1"
       ]
     ]
@@ -160,10 +160,10 @@
       "events": [
         [
           "2021-07-09",
-          "王金平小狐狸園皇國",
-          "Fox Garden Empire",
-          "皇國時期自7月9日至10月10日。",
-          "The imperial state era lasted from 9 July to 10 October."
+          "首次立憲",
+          "First Constitutional Establishment",
+          "華江斯坦首部成文憲法獲通過並施行，王金平小狐狸園皇國成立，開啟憲政史。",
+          "The first written constitution entered into force, founding Wang's Fox Garden Empire and beginning Huajiangstan’s constitutional history."
         ],
         [
           "2021-08-22",
@@ -182,10 +182,10 @@
       "events": [
         [
           "2021-10-11",
-          "國家統一",
-          "National unification",
-          "華江斯坦伊斯蘭聯邦共和國成立；此日為華江斯坦日。",
-          "The Islamic Federal Republic of Huajiangstan was established; this date marks Huajiangstan Day."
+          "第二次立憲與國家統一",
+          "Second Constitutional Establishment and National Unification",
+          "10月10日聯邦憲法通過；翌日中央大學城、中三角省、崁腳、阿姆坪與華江尼西亞完成統合，華江斯坦伊斯蘭聯邦共和國成立。11日訂為國家統一日。",
+          "The federal constitution was adopted on 10 October. The following day the early territories united as the Islamic Federal Republic of Huajiangstan, commemorated on National Unification Day."
         ],
         [
           "2022-01-23",
@@ -200,6 +200,13 @@
           "Federal Republic of Huajiangstan",
           "依官方年表，此時期延續至12月31日。",
           "According to the official chronology, this period lasted until 31 December."
+        ],
+        [
+          "2022-04-19 – 09-03",
+          "國慶政革",
+          "National Day Reforms",
+          "第一次李文甄內閣建設國家博物館、廢除領土法、開放黨禁報禁、推動移民，並發行新式身分證及護照。",
+          "The first Lee Wen-Zhen Cabinet established the National Museum, repealed the Territorial Act, lifted restrictions on political parties and the press, promoted immigration and issued new identity cards and passports."
         ]
       ]
     },
@@ -224,11 +231,11 @@
           "The second Lee Wen-zhen cabinet took office."
         ],
         [
-          "2023-12",
-          "改行單一制",
-          "Unitary system",
-          "終止聯邦制度，調整國家治理架構。",
-          "The federal system ended and governance was reorganised."
+          "2023-12-09 – 15",
+          "2023年華江斯坦政治危機",
+          "2023 Huajiangstan Political Crisis",
+          "地方自治選舉爭議使聯合政府瓦解；蘇丹莫哈默解散政府，全國秩序委員會接管政務。危機以改行單一制和第三次李文甄內閣成立告終。",
+          "Disputes over local elections brought down the coalition government. Sultan Muhammad dissolved the government; the National Order Committee took over. The crisis ended with a unitary system and the third Lee Wen-Zhen Cabinet."
         ],
         [
           "2024-06-23",
@@ -238,11 +245,39 @@
           "Sultana Lelia ascended the throne."
         ],
         [
+          "2024-09-22 – 2026-02-08",
+          "衛國戰爭",
+          "Patriotic War",
+          "九二二事件引發微國家社群間長期外交衝突。華江斯坦政府展開「飛龍」反擊及2025年8月17日《菁電》外交攻勢，至2026年2月8日結束。",
+          "The September 22 Incident sparked prolonged conflict in the micronational community. Huajiangstan launched Operation Flying Dragon and the Jing Telegram diplomatic initiative on 17 August 2025; the conflict ended on 8 February 2026."
+        ],
+        [
+          "2024-12-15",
+          "國家總法生效",
+          "Basic Law enters into force",
+          "《國家總法》生效，聯邦執政宮改制為國家最高統治會議。",
+          "The Basic Law entered into force and the Federal Executive Palace was reorganised into the Supreme Governing Council."
+        ],
+        [
+          "2025-01-15",
+          "第一次七年發展計劃（靖寧政綱）",
+          "First Seven-Year Development Plan",
+          "蘇丹娜蕾莉婭提出靖寧政綱，以七年為施政週期，推動行政精簡、國家安全、外交合作、文化發展、環境永續及歷史教育。",
+          "Sultana Lelia launched a seven-year policy cycle for administrative reform, national security, diplomacy, culture, environmental sustainability and historical education."
+        ],
+        [
           "2025-01-19",
           "遷都柳德波利亞",
           "Relocation of the capital",
           "柳德波利亞皇冠領地成為首都。",
           "The Crown Territory of Lyudpolya became the capital."
+        ],
+        [
+          "2025-03-02 – 04-20",
+          "始政十四周年記念華江博覽會",
+          "Expo to Commemorate the 14th Anniversary of the Founding",
+          "舉辦始政十四周年記念博覽會，展示國家歷史、文化與發展成果。",
+          "The anniversary exposition showcased national history, culture and development achievements."
         ],
         [
           "2025-06-22",
@@ -826,5 +861,65 @@
     }
   ],
   "historyChart": "history-chart.webp",
-  "historySource": "https://www.micropedia.site/wiki/華江斯坦君憲國"
+  "historySource": "https://www.micropedia.site/wiki/華江斯坦君憲國",
+  "anthemVideo": "J8Xv-wU7Geo",
+  "historyLinks": {
+    "首次立憲": [
+      [
+        "前皇國制憲大會委員會",
+        "Constituent assembly",
+        "https://www.micropedia.site/wiki/前皇國制憲大會委員會"
+      ],
+      [
+        "國家圖書館",
+        "National Library",
+        "https://huajiangstan.github.io/index.html"
+      ]
+    ],
+    "第二次立憲與國家統一": [
+      [
+        "華江斯坦日",
+        "National Unification Day",
+        "https://www.micropedia.site/wiki/華江斯坦日"
+      ]
+    ],
+    "2023年華江斯坦政治危機": [
+      [
+        "延伸閱讀",
+        "Further reading",
+        "https://www.micropedia.site/wiki/2023年華江斯坦政治危機"
+      ]
+    ],
+    "衛國戰爭": [
+      [
+        "九二二事件",
+        "September 22 Incident",
+        "https://www.micropedia.site/wiki/09_•_22嚴重特殊事態"
+      ],
+      [
+        "《菁電》事件",
+        "Jing Telegram Incident",
+        "https://www.micropedia.site/wiki/《菁電》事件"
+      ],
+      [
+        "紀念展覽",
+        "Commemorative exhibition",
+        "https://sites.google.com/view/nmhuajiangstan/常設展覽廳-permanent-exhibition-hall/皇國的隱忍九二二事件紀念展覽-the-forbearance-of-the-empire"
+      ]
+    ],
+    "第一次七年發展計劃（靖寧政綱）": [
+      [
+        "靖寧政綱",
+        "Policy document",
+        "https://drive.google.com/file/d/1ln_UMO1XBtjtiyT5gPbgkAZPqoqFsU4G/view?usp=sharing"
+      ]
+    ],
+    "始政十四周年記念華江博覽會": [
+      [
+        "博覽會",
+        "Exposition",
+        "https://sites.google.com/view/nmhuajiangstan/始政十四周年紀念華江博覽會-expo-to-commemorate-the-14th-anniversary-of-the-founding"
+      ]
+    ]
+  }
 }

@@ -25,7 +25,7 @@ def validate():
             dest=(f.parent/path).resolve() if path else f.resolve()
             assert dest.exists(),(f,href)
             if anchor and dest.suffix=='.html':assert anchor in docs[dest].ids(),(f,href)
-        assert 'v0.3.0' in f.read_text(),f
+        assert 'v0.4.0' in f.read_text(),f
         assert not any(t=='a' and a.get('href','').endswith('resources.html') and a.get('aria-current')=='page' for t,a in doc.tags)
         assert sum(a.get('aria-current')=='page' for t,a in doc.tags)==(0 if f.stem in ('index','resources') else 1),f
     index=json.loads((ROOT/'assets/js/search-data.js').read_text().removeprefix('window.SEARCH_INDEX = ').strip().removesuffix(';'))
@@ -34,14 +34,14 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==87,len(index)
+    assert len(index)==104,len(index)
     page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
     assert page('divisions').count('division-overview')==6
     assert sum(page('division-'+d).count('division-symbol') for d in ['lyudpolya','dnetlinta','huajiangnesia','huilannesia','graciana','arpads'])==9
     assert page('palace').count('royal-person')==5
     assert page('palace').count('successor')==3
     assert page('history').count('history-period')==5
-    assert page('resources').count('resource-emblem')==3
+    assert page('resources').count('resource-emblem')==4
     assert 'Successive Sultans and Sultanas' in (ROOT/'pages/palace.html').read_text()
     assert 'Sultanah' not in (ROOT/'pages/palace.html').read_text()
     assert 'Dye the sky in my hue' in (ROOT/'pages/division-arpads.html').read_text()
@@ -49,5 +49,16 @@ def validate():
     assert 'Crown Territory of Lyudpolya' in (ROOT/'pages/about.html').read_text()
     assert 'We Will Fight Alongside Dragons and Eagles' in (ROOT/'pages/symbols.html').read_text()
     assert 'https://huajiangstan.github.io/index.html' in (ROOT/'index.html').read_text()
+    assert page('government').count('gov-person')==8
+    assert page('government').count('gov-agency')==6
+    assert page('government').count('flow-node')==3
+    assert page('government').count('gov-flag')==1
+    assert 'Special Election Committee' not in (ROOT/'pages/government.html').read_text()
+    assert 'Datuk Wira' in (ROOT/'pages/government.html').read_text()
+    assert 'Sultan Muhammad' in (ROOT/'pages/palace.html').read_text()
+    assert 'Tuhan memerintah Lyudpolia' in (ROOT/'index.html').read_text()
+    assert '2026-02-08' in (ROOT/'pages/history.html').read_text()
+    assert '17 August 2025' in (ROOT/'pages/history.html').read_text()
+    assert page('symbols').count('video-load')==1 and page('palace').count('video-load')==1
     print(f'PASS: {len(html)} pages, {len(index)} search records, all local links and anchors, 6 division profiles, 9 flag/emblem displays, 5 royal portraits, 3 successive rulers.')
 if __name__=='__main__':validate()

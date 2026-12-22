@@ -1,5 +1,5 @@
 """National profile pages and search entries."""
-def build_country(country, sources, bi, ext, internal, title, heading, layout, root, e):
+def build_country(country, sources, bi, ext, internal, title, heading, layout, root, e, media):
     about, divisions_source = [a['url'] for a in sources]
     pages = [('about','認識華江斯坦','About Huajiangstan'),('symbols','國家象徵','National symbols'),('history','國家歷史','National history'),('divisions','行政區劃','Administrative divisions')]
     def subnav(active):
@@ -32,7 +32,7 @@ def build_country(country, sources, bi, ext, internal, title, heading, layout, r
     syms=''
     for item in country['symbols']:
         img=f'<div class="symbol-art"><img src="../assets/images/{e(item["image"])}" alt="{e(item["zh"])}" loading="lazy"></div>' if item.get('image') else ''
-        action='' if item['id']=='motto' else ext(about,'前往原官網聆聽國歌','Listen on the previous website','source-link') if item['id']=='anthem' else f'<a href="../assets/images/{e(item["image"])}" download class="source-link">{bi("下載原始圖檔","Download original artwork")} ↓</a>'
+        action='' if item['id']=='motto' else media(country['anthemVideo'],'播放國歌','Play national anthem') if item['id']=='anthem' else f'<a href="../assets/images/{e(item["image"])}" download class="source-link">{bi("下載原始圖檔","Download original artwork")} ↓</a>'
         syms+=f'<article class="symbol-card" id="{e(item["id"])}">{img}<div><h2>{bi(item["zh"],item["en"])}</h2>{description(item["description"],item["descriptionEn"])}{action}</div></article>'
         entry(item['zh'],item['en'],'symbols.html#'+item['id'],item['description']+' '+item['descriptionEn'])
     save('symbols','國家象徵','National symbols',syms+source(about,'原官網國家象徵','Previous official symbols'),'旗幟、徽章及國歌','Flag, emblem and anthem')
@@ -43,7 +43,8 @@ def build_country(country, sources, bi, ext, internal, title, heading, layout, r
         events=''
         for i,(date,zh,en,summary,summary_en) in enumerate(period['events']):
             event_id=f'{period["id"]}-{i+1}'
-            events+=f'<article class="history-event" id="{e(event_id)}"><div class="history-date">{e(date)}</div><div><h3>{bi(zh,en)}</h3>{description(summary,summary_en)}</div></article>'
+            links=''.join(ext(h,z,n,'source-link') for z,n,h in country.get('historyLinks',{}).get(zh,[]))
+            events+=f'<article class="history-event" id="{e(event_id)}"><div class="history-date">{e(date)}</div><div><h3>{bi(zh,en)}</h3>{description(summary,summary_en)}<div class="history-links">{links}</div></div></article>'
             entry(zh,en,'history.html#'+event_id,date+' '+summary+' '+summary_en)
         timeline+=f'<section class="history-period" id="{e(period["id"])}"><header><p>{e(period["period"])}</p><h2>{bi(period["zh"],period["en"])}</h2></header><div class="history-events">{events}</div></section>'
     chart='<figure class="history-chart"><a href="../assets/images/'+e(country['historyChart'])+'"><img src="../assets/images/'+e(country['historyChart'])+'" alt="華江斯坦年表：2012年至2027年；政權沿革詳見下方文字時間軸"></a><figcaption>'+bi('華江斯坦年表（2026年12月18日修訂）','Chronology of Huajiangstan (revised 18 December 2026)')+'<div class="media-actions"><a class="source-link" href="../assets/images/'+e(country['historyChart'])+'">'+bi('查看大圖','View full size')+'</a><a class="source-link" href="../assets/images/'+e(country['historyChart'])+'" download>'+bi('下載年表','Download chronology')+'</a></div></figcaption></figure>'
@@ -56,11 +57,11 @@ def build_country(country, sources, bi, ext, internal, title, heading, layout, r
         flag=f'<img class="division-flag" src="../assets/images/{e(d["flag"])}" alt="{e(d["zh"])}旗">'
         cards+=f'<article id="{e(ident)}" class="division-card division-overview"><a href="{href}" class="division-flag-link">{flag}</a><div class="division-type">{bi(d["type"],d["typeEn"])}</div><h2>{bi(d["zh"],d["en"])}</h2><p class="division-seat">{bi(d["seat"],d["seatEn"])}</p>{description(d["description"],d["descriptionEn"])}{internal(href,"詳細資料","View profile","source-link")}</article>'
         entry(d['zh'],d['en'],href,d['seat']+' '+d['seatEn']+' '+d['description']+' '+d['area'])
-        def media(path,label,en):
+        def division_media(path,label,en):
             return f'<figure class="division-symbol"><a href="../assets/images/{e(path)}"><img src="../assets/images/{e(path)}" alt="{e(label)}"></a><figcaption>{bi(label,en)}<a class="source-link" href="../assets/images/{e(path)}" download>{bi("下載圖檔","Download artwork")} ↓</a></figcaption></figure>'
-        art=media(d['flag'],'領地旗' if ident=='lyudpolya' else '州旗','Territorial flag' if ident=='lyudpolya' else 'State flag')
+        art=division_media(d['flag'],'領地旗' if ident=='lyudpolya' else '州旗','Territorial flag' if ident=='lyudpolya' else 'State flag')
         if d.get('emblem'):
-            art+=media(d['emblem'],'州徽','State emblem')
+            art+=division_media(d['emblem'],'州徽','State emblem')
         sub=''
         for k,(zh,en) in enumerate(d['subdivisions']):
             sub+=f'<li id="subdivision-{k}">{bi(zh,en)}</li>'

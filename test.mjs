@@ -44,6 +44,17 @@ await page.goto(new URL('pages/palace.html',root).href);
 assert.equal(await page.locator('.royal-person').count(),5);
 assert.equal(await page.locator('.successor').count(),3);
 assert.match(await page.locator('#successors').innerText(),/Successive Sultans and Sultanas/);
+await page.goto(new URL('pages/government.html',root).href);
+assert.equal(await page.locator('.gov-person').count(),8);
+assert.equal(await page.locator('.gov-agency').count(),6);
+await page.locator('#cabinet').scrollIntoViewIfNeeded();
+await page.locator('.gov-person').last().scrollIntoViewIfNeeded();
+await page.waitForFunction(()=>Array.from(document.querySelectorAll('.gov-person img')).every(i=>i.complete&&i.naturalWidth>0));
+await page.screenshot({path:'../v04-government-desktop.png',fullPage:true});
+await page.locator('.search-trigger').click();
+await page.locator('#site-search').fill('Hendry Wang');
+assert.ok(await page.locator('#search-results a').filter({hasText:'王泓毅'}).count()>0);
+await page.keyboard.press('Escape');
 await page.goto(new URL('pages/news.html',root).href);
 await page.locator('[data-filter="foreign"]').click();
 assert.equal(await page.locator('.news-card:visible').count(),0);
@@ -62,11 +73,22 @@ assert.match(page.url(),/foreign.html/);
 assert.equal(await page.locator('nav').isVisible(),false);
 for (const width of [320,390,768,1024,1365]){
  await page.setViewportSize({width,height:800});
- for (const path of ['index.html','pages/about.html','pages/symbols.html','pages/history.html','pages/divisions.html','pages/division-arpads.html','pages/palace.html','pages/resources.html']){
+ for (const path of ['index.html','pages/about.html','pages/symbols.html','pages/history.html','pages/divisions.html','pages/division-arpads.html','pages/palace.html','pages/resources.html','pages/government.html']){
   await page.goto(new URL(path,root).href);
   assert.ok(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth),'overflow at '+width+' '+path);
  }
 }
+await page.setViewportSize({width:390,height:844});
+await page.goto(new URL('pages/government.html',root).href);
+await page.screenshot({path:'../v04-government-mobile.png',fullPage:true});
+await page.goto(new URL('pages/palace.html',root).href);
+await page.screenshot({path:'../v04-palace-mobile.png',fullPage:true});
+await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({body:'<html>Media test</html>',contentType:'text/html'}));
+await page.locator('.video-load').click();
+assert.match(await page.locator('iframe.video-frame').getAttribute('src'),/uVt54wfAkt8/);
+await page.goto(new URL('pages/symbols.html',root).href);
+await page.locator('.video-load').click();
+assert.match(await page.locator('iframe.video-frame').getAttribute('src'),/J8Xv-wU7Geo/);
 assert.deepEqual(errors,[]);
 console.log('PASS: 17 pages, local images, desktop/mobile nav, search, news filters, 5 widths, no browser console errors.');
 await browser.close();

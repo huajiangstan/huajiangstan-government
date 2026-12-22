@@ -43,3 +43,19 @@
     const empty=document.querySelector('#no-news');if(empty)empty.hidden=count>0;
   }));
 })();
+
+// Load the external media only after the visitor chooses playback.
+document.querySelectorAll('.video-load').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const id=button.dataset.youtube;
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    const frame=document.createElement('iframe');
+    frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+    frame.title=button.getAttribute('aria-label')||'YouTube video';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.className='video-frame';
+    button.replaceWith(frame);
+  },{once:true});
+});

@@ -1,11 +1,76 @@
 {
- "source":"https://sites.google.com/view/huajiangstan/丹絨拉納皇宮-tanjung-rana-palace",
- "anthem":"https://www.youtube.com/watch?v=uVt54wfAkt8",
- "members":[
- {"id":"isneya","zh":"蘇丹伊斯涅亞 · 柳德米拉陛下","en":"H.M. Sultan Isneya · Ludmila","role":"全華江斯坦最高統治者","roleEn":"Supreme Ruler of Huajiangstan","title":"四里地的統治者，柳德波利亞的至高皇帝，山林與河流的至高解放者，全華江斯坦蘇丹暨獨裁者，蘇丹伊斯涅亞 · 柳德米拉","titleEn":"Ruler of the Four Territories, Supreme Emperor of Lyudpolya, Supreme Liberator of the Mountains and Rivers, Sultan and Dictator of all Huajiangstan, Sultan Isneya · Ludmila","bio":"建國元勳之一。2019年參與建國，曾任首任總理；2024年6月退休，2025年6月22日繼位。施政重視行政效率、國家韌性與休養生息。","bioEn":"A founding figure of Huajiangstan. After participating in its foundation in 2019, His Majesty served as the first Prime Minister, retired in June 2024 and ascended the throne on 22 June 2025. His approach emphasises efficient administration, national resilience and public well-being.","reign":"2025.06.22－至今","reignEn":"22 June 2025 – present","historical":"蘇丹伊斯涅亞 · 柳德米拉","historicalEn":"Sultan Isneya · Ludmila","order":3},
- {"id":"nako","zh":"皇儲奈子殿下","en":"H.R.H. Crown Prince Nako","role":"埃斯卡提爾女親王","roleEn":"Princess Escatil","title":"巒安宮奈子親王殿下，埃斯卡提爾女親王，康瓦納公爵及其他自治領地的解放者，華江尼西亞公爵，菁山領主。","titleEn":"H.R.H. Princess Escatil, Duchess of Kangwana and Liberator of Other Dominions, Duchess of Huajiangnesia, Lord of Jingshan.","bio":"於2026年3月獲立皇嗣。宮號巒安取自南投山林地名，寓意山巒安寧；兼任華江尼西亞攝政。","bioEn":"Designated heir in March 2026. The palace name Luan-An refers to a mountain locality in Nantou and expresses a wish for tranquillity. Also serves as Regent of Huajiangnesia."},
- {"id":"zhang","zh":"埃米爾張文岑殿下","en":"H.H. Emir Zhang Wen-cen","role":"德涅特琳塔埃米爾","roleEn":"Emir of Dnetlinta","title":"攝政宮埃米爾埃利亞斯 · 克萊門斯 · 張文岑殿下","titleEn":"H.H. Emir Elias · Clemens · Zhang Wen-cen","bio":"建國元勳之一，2021年出任首任最高統治者；在位期間推動政黨及新聞制度改革。2024年6月22日退位，後回歸國政，現為德涅特琳塔埃米爾。","bioEn":"A founding figure and first supreme ruler from 2021. His reign included political-party and press reforms. After abdicating on 22 June 2024, he returned to public service and now serves as Emir of Dnetlinta.","historical":"蘇丹莫哈默","historicalEn":"Sultan Mohammed","reign":"2021.05.04－2024.06.22","reignEn":"4 May 2021 – 22 June 2024","order":1},
- {"id":"lelia","zh":"埃米爾蕾莉婭殿下","en":"H.H. Emir Lelia","role":"洄瀾尼西亞埃米爾","roleEn":"Emir of Huilannesia","title":"蕾莉婭 · 瓦爾赫拉 · 愛莎","titleEn":"Lelia · Valhera · Elsa","bio":"2024年6月23日繼位為第二任最高統治者蘇丹娜蕾莉婭；在位期間倡導休養生息與國家建設。2025年6月退位，獲封洄瀾尼西亞埃米爾。","bioEn":"Ascended on 23 June 2024 as Sultana Lelia, the second supreme ruler. Her reign prioritised national development and public well-being. Following abdication in June 2025, she became Emir of Huilannesia.","historical":"蘇丹娜蕾莉婭","historicalEn":"Sultana Lelia","reign":"2024.06.23－2025.06.21","reignEn":"23 June 2024 – 21 June 2025","order":2},
- {"id":"kokoro","zh":"埃米爾弦卷心殿下","en":"H.H. Emir Tsurumaki Kokoro","role":"阿爾帕德埃米爾","roleEn":"Emir of Alpads","title":"阿爾帕德埃米爾殿下","titleEn":"H.H. the Emir of Alpads","bio":"曾任阿爾帕德獨立委員會委員長，2026年9月20日阿爾帕德併入華江斯坦後獲封埃米爾。","bioEn":"Former chair of the Independent Commission of Alpads. Appointed Emir following the integration of Alpads on 20 September 2026."}
- ]
+  "source": "https://sites.google.com/view/huajiangstan/丹絨拉納皇宮-tanjung-rana-palace",
+  "anthem": "https://www.youtube.com/watch?v=uVt54wfAkt8",
+  "members": [
+    {
+      "id": "isneya",
+      "zh": "蘇丹伊斯涅亞 · 柳德米拉陛下",
+      "en": "H.M. Sultan Isneya · Ludmila",
+      "role": "全華江斯坦最高統治者",
+      "roleEn": "Supreme Ruler of Huajiangstan",
+      "title": "四里地的統治者，柳德波利亞的至高皇帝，山林與河流的至高解放者，全華江斯坦蘇丹暨獨裁者，蘇丹伊斯涅亞 · 柳德米拉",
+      "titleEn": "Ruler of the Four Territories, Supreme Emperor of Lyudpolya, Supreme Liberator of the Mountains and Rivers, Sultan and Dictator of all Huajiangstan, Sultan Isneya · Ludmila",
+      "bio": "建國元勳之一。2019年參與建國，曾任首任總理；2024年6月退休，2025年6月22日繼位。施政重視行政效率、國家韌性與休養生息。",
+      "bioEn": "A founding figure of Huajiangstan. After participating in its foundation in 2019, His Majesty served as the first Prime Minister, retired in June 2024 and ascended the throne on 22 June 2025. His approach emphasises efficient administration, national resilience and public well-being.",
+      "reign": "2025.06.22－至今",
+      "reignEn": "22 June 2025 – present",
+      "historical": "蘇丹伊斯涅亞 · 柳德米拉",
+      "historicalEn": "Sultan Isneya · Ludmila",
+      "order": 3
+    },
+    {
+      "id": "nako",
+      "zh": "奈子親王殿下",
+      "en": "H.R.H. Nako",
+      "role": "埃斯卡提爾女親王",
+      "roleEn": "Princess Escatil",
+      "title": "巒安宮奈子親王殿下，埃斯卡提爾女親王，康瓦納公爵及其他自治領地的解放者，華江尼西亞公爵，菁山領主。",
+      "titleEn": "H.R.H. Princess Escatil, Duchess of Kangwana and Liberator of Other Dominions, Duchess of Huajiangnesia, Lord of Jingshan.",
+      "bio": "於2026年3月獲立皇嗣。宮號巒安取自南投山林地名，寓意山巒安寧；兼任華江尼西亞攝政。",
+      "bioEn": "Designated heir in March 2026. The palace name Luan-An refers to a mountain locality in Nantou and expresses a wish for tranquillity. Also serves as Regent of Huajiangnesia."
+    },
+    {
+      "id": "zhang",
+      "zh": "埃米爾張文岑殿下",
+      "en": "H.H. Emir Elias Chang",
+      "role": "德涅特琳塔埃米爾",
+      "roleEn": "Emir of Dnetlinta",
+      "title": "攝政宮埃米爾埃利亞斯 · 克萊門斯 · 張文岑殿下",
+      "titleEn": "H.H. Emir Elias · Clemens · Chang",
+      "bio": "建國元勳之一，2021年出任首任最高統治者；在位期間推動政黨及新聞制度改革。2024年6月22日退位，後回歸國政，現為德涅特琳塔埃米爾。",
+      "bioEn": "A founding figure and first supreme ruler from 2021. His reign included political-party and press reforms. After abdicating on 22 June 2024, he returned to public service and now serves as Emir of Dnetlinta.",
+      "historical": "蘇丹莫哈默",
+      "historicalEn": "Sultan Muhammad",
+      "reign": "2021.05.04－2024.06.22",
+      "reignEn": "4 May 2021 – 22 June 2024",
+      "order": 1
+    },
+    {
+      "id": "lelia",
+      "zh": "埃米爾蕾莉婭殿下",
+      "en": "H.H. Emir Lelia",
+      "role": "洄瀾尼西亞埃米爾",
+      "roleEn": "Emir of Huilannesia",
+      "title": "蕾莉婭 · 瓦爾赫拉 · 愛莎",
+      "titleEn": "Lelia · Valhera · Elsa",
+      "bio": "2024年6月23日繼位為第二任最高統治者蘇丹娜蕾莉婭；在位期間倡導休養生息與國家建設。2025年6月退位，獲封洄瀾尼西亞埃米爾。",
+      "bioEn": "Ascended on 23 June 2024 as Sultana Lelia, the second supreme ruler. Her reign prioritised national development and public well-being. Following abdication in June 2025, she became Emir of Huilannesia.",
+      "historical": "蘇丹娜蕾莉婭",
+      "historicalEn": "Sultana Lelia",
+      "reign": "2024.06.23－2025.06.21",
+      "reignEn": "23 June 2024 – 21 June 2025",
+      "order": 2
+    },
+    {
+      "id": "kokoro",
+      "zh": "埃米爾弦卷心殿下",
+      "en": "H.H. Emir Tsurumaki Kokoro",
+      "role": "阿爾帕德埃米爾",
+      "roleEn": "Emir of Alpads",
+      "title": "阿爾帕德埃米爾殿下",
+      "titleEn": "H.H. the Emir of Alpads",
+      "bio": "曾任阿爾帕德獨立委員會委員長，2026年9月20日阿爾帕德併入華江斯坦後獲封埃米爾。",
+      "bioEn": "Former chair of the Independent Commission of Alpads. Appointed Emir following the integration of Alpads on 20 September 2026."
+    }
+  ]
 }
