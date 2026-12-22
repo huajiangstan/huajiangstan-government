@@ -59,3 +59,55 @@ document.querySelectorAll('.video-load').forEach(button=>{
     button.replaceWith(frame);
   },{once:true});
 });
+
+// Diplomatic directory: type/name filters and direct-link reveal.
+(() => {
+  const query=document.querySelector('#dip-query');
+  const filter=document.querySelector('#dip-filter');
+  const list=document.querySelector('#dip-list');
+  if(!query||!filter||!list)return;
+  const cards=[...list.querySelectorAll('.dip-card')];
+  const count=document.querySelector('#dip-count');
+  const empty=document.querySelector('#dip-empty');
+  function render(){
+    const terms=query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    let n=0;
+    for(const card of cards){
+      const match=(filter.value==='all'||filter.value===card.dataset.dipGroup)&&terms.every(t=>card.dataset.dipSearch.toLocaleLowerCase().includes(t));
+      card.hidden=!match;if(match)n++;
+    }
+    count.textContent=n+' 筆資料 / '+n+' records';
+    empty.hidden=n!==0;
+  }
+  function reveal(){
+    const id=location.hash.slice(1);
+    const target=cards.find(c=>c.id===id);
+    if(!target)return;
+    query.value='';filter.value=target.dataset.dipGroup;render();
+    target.querySelector('details').open=true;
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  query.addEventListener('input',()=>{filter.value=query.value.trim()?'all':'diplomatic';render();});
+  filter.addEventListener('change',render);
+  document.querySelector('#dip-reset').addEventListener('click',()=>{query.value='';filter.value='diplomatic';render();query.focus();});
+  window.addEventListener('hashchange',reveal);
+  render();reveal();
+})();
+
+(() => {
+  const query=document.querySelector('#mission-query');if(!query)return;
+  const cards=[...document.querySelectorAll('.mission-card')];
+  const groups=[...document.querySelectorAll('.mission-group')];
+  const count=document.querySelector('#mission-count');
+  const empty=document.querySelector('#mission-empty');
+  function render(){
+    const terms=query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    let n=0;
+    for(const card of cards){const match=terms.every(t=>card.dataset.missionSearch.toLocaleLowerCase().includes(t));card.hidden=!match;if(match)n++;}
+    groups.forEach(g=>g.hidden=![...g.querySelectorAll('.mission-card')].some(c=>!c.hidden));
+    count.textContent=n+' 個機構 / '+n+' missions';empty.hidden=n!==0;
+  }
+  query.addEventListener('input',render);
+  window.addEventListener('hashchange',()=>{if(cards.some(c=>'#'+c.id===location.hash)){query.value='';render();}});
+  render();
+})();
