@@ -84,14 +84,59 @@
       {
         "zh": "國籍申請與行政事務",
         "en": "Nationality application and administrative affairs",
-        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration"
+        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration",
+        "id": "nationality",
+        "group": "application",
+        "source": "原國家行政部頁面",
+        "sourceEn": "Previous Ministry of Administration page"
       },
       {
         "zh": "外交申請",
         "en": "Diplomatic applications",
-        "url": "https://forms.gle/dPf8XNqQj9FT8eMq8"
+        "url": "https://forms.gle/dPf8XNqQj9FT8eMq8",
+        "id": "diplomatic-application",
+        "group": "application",
+        "source": "外交及國際事務部表單",
+        "sourceEn": "Ministry of Foreign and International Affairs form"
+      },
+      {
+        "id": "laws",
+        "group": "information",
+        "zh": "法規及國家文獻",
+        "en": "Laws and national archives",
+        "url": "https://huajiangstan.github.io/index.html",
+        "source": "華江斯坦國家圖書館",
+        "sourceEn": "National Library of Huajiangstan"
+      },
+      {
+        "id": "travel",
+        "group": "information",
+        "zh": "旅遊警示及外交資訊",
+        "en": "Travel advisories and foreign affairs",
+        "url": "pages/foreign.html",
+        "source": "外交事務專區",
+        "sourceEn": "Foreign Affairs"
+      },
+      {
+        "id": "missions",
+        "group": "information",
+        "zh": "駐外機構查詢",
+        "en": "Foreign missions directory",
+        "url": "pages/missions.html",
+        "source": "駐外機構名錄",
+        "sourceEn": "Foreign missions directory"
+      },
+      {
+        "id": "contact-government",
+        "group": "information",
+        "zh": "聯絡政府",
+        "en": "Contact the government",
+        "url": "pages/contact.html",
+        "source": "電子郵件及官方社群",
+        "sourceEn": "Email and official channels"
       }
-    ]
+    ],
+    "oneStopUrl": null
   },
   {
     "id": "contact",

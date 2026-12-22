@@ -59,7 +59,7 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==261,len(index)
+    assert len(index)==265,len(index)
     assert not any(x['href']=='pages/news.html' for x in index)
     assert json.loads((ROOT/'data/news.json').read_text())==[]
     home=(ROOT/'index.html').read_text()
@@ -67,6 +67,8 @@ def validate():
     stamps={a['datetime'] for doc in docs.values() for a in doc.all('time') if 'last-updated' in a.get('class','').split()}
     assert len(stamps)==1,stamps
     page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
+    assert page('services').count('service-entry')==6
+    assert all(x in page('services').ids() for x in ('nationality','diplomatic-application','holidays','laws','travel','missions','contact-government'))
     assert page('divisions').count('division-overview')==6
     assert sum(page('division-'+d).count('division-symbol') for d in ['lyudpolya','dnetlinta','huajiangnesia','huilannesia','graciana','arpads'])==9
     assert page('palace').count('royal-person')==5

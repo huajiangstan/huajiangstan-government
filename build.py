@@ -42,7 +42,7 @@ def visitor_counter():
     image,page=counter.get('imageUrl'),counter.get('pageUrl')
     if not (https_url(image) and https_url(page)):
         return f'<p class="counter-status">{bi("統計尚未啟用","Not yet active")}</p>'
-    return f'<a class="visitor-counter" href="{url(page)}"><img src="{url(image)}" alt="來訪地區統計 · Visits by country or region" loading="lazy" referrerpolicy="no-referrer"></a><p class="counter-note">{bi("依連線地區估算，非國籍。由第三方服務統計。","Estimated by connection region, not nationality. Third-party counter.")}</p>'
+    return f'<div class="visitor-counter"><a href="{url(page)}"><img src="{url(image)}" alt="Flag Counter" border="0"></a></div><p class="counter-note">{bi("依連線地區估算，非國籍。","Estimated by connection region, not nationality.")} <a href="https://flagcounter.com/privacy.html">Flag Counter 隱私政策 · Privacy</a></p>'
 def contact_buttons(items,cls):
     buttons=[]
     for item in items:
@@ -54,6 +54,18 @@ def contact_buttons(items,cls):
     return f'<div class="contact-grid {cls}">'+''.join(buttons)+'</div>'
 def contact_body():
     return f'<section class="container section contact-section"><div class="contact-mail"><h2>{bi("政府電子郵件","Government email")}</h2><a class="contact-button email-button" href="mailto:{url(site["email"])}"><span>{e(site["email"])}</span><span aria-hidden="true" class="arrow">↗</span></a></div><section class="contact-group" id="official-channels"><h2>{bi("國家官方社群","Official channels")}</h2>{contact_buttons(site["social"],"official-links")}</section><section class="contact-group" id="media-channels"><h2>{bi("華江斯坦電訊報","The Telegraph of Huajiangstan")}</h2>{contact_buttons(site["mediaSocial"],"media-links")}</section></section>'
+def service_body(section):
+    def service_link(x):
+        href=x['url']; external=https_url(href); href=href if external else '../'+href
+        return f'<a class="service-entry" id="{e(x["id"])}" href="{url(href)}"><span class="service-entry-copy"><strong>{bi(x["zh"],x["en"])}</strong><small>{bi(x["source"],x["sourceEn"])}</small></span><span class="arrow" aria-hidden="true">{"↗" if external else "→"}</span></a>'
+    groups=[]
+    for group,zh,en in [('application','申請與行政事務','Applications and administration'),('information','資訊查詢與聯絡','Information and contact')]:
+        cards=''.join(service_link(x) for x in section['links'] if x['group']==group)
+        groups.append(f'<section class="service-group">{title(zh,en)}<div class="service-grid">{cards}</div></section>')
+    one=section.get('oneStopUrl')
+    portal=ext(one,'一站式公共服務系統','One-stop public services','directory-link') if https_url(one) else ''
+    notice=bi('本網站僅提供服務入口，不收集申請資料；部分表單可能需要 Google 帳戶。','This portal provides service links only and does not collect application data. Some forms may require a Google account.')
+    return '<section class="container section service-directory">'+portal+''.join(groups)+f'<section class="service-holidays" id="holidays">{title("公眾假期","Public holidays")}<p>{bi("正式假期表尚待公布。","Official holiday calendar pending.")}</p></section><p class="service-notice">{notice}</p></section>'
 def footer(p):
     updated=UPDATED_AT.strftime("%Y-%m-%d %H:%M")
     time=f'<time class="last-updated" datetime="{UPDATED_AT.isoformat()}">{updated} (UTC+8)</time>'
@@ -62,7 +74,7 @@ def layout(p,active,main,page_title):
     return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page_title)} | {e(site['name'])}</title><meta name="description" content="華江斯坦政府資訊網：國家資訊、政府、外交、公共服務及官方社群。"><meta name="theme-color" content="#203b34"><link rel="icon" href="{p}assets/images/emblem.png" type="image/png"><link rel="stylesheet" href="{p}assets/css/main.css"><script defer src="{p}assets/js/search-data.js"></script><script defer src="{p}assets/js/main.js"></script></head><body id="top" data-base="{p}">{header(p,active)}<main id="main" tabindex="-1">{main}</main>{footer(p)}<dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">網站搜尋 <span lang="en">Site search</span></h2><button class="search-close" type="button" aria-label="關閉 Close">×</button></div><label for="site-search">輸入關鍵字 Enter a keyword</label><input id="site-search" type="search" placeholder="外交、國旗、government…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog></body></html>'''
 p=''
 hero=site['hero'][0]; motto_zh=e(site['motto'].replace('，','，\n')); motto=f'<span class="bilingual"><span lang="zh-Hant">{motto_zh}</span><span lang="{e(site.get("mottoLang","en"))}">{e(site["mottoEn"])}</span></span>'; facts=''.join(f'<div class="fact"><strong>{e(x["value"])}</strong>{bi(x["zh"],x["en"])}</div>' for x in site['facts'])
-quick=''.join(f'<a class="quick-item" href="{href}"><span class="quick-mark" aria-hidden="true">{symbol}</span>{bi(zh,en)}<span class="arrow" aria-hidden="true">→</span></a>' for href,symbol,zh,en in [('https://huajiangstan.github.io/index.html','法','法規查詢','Laws & archives'),('pages/foreign.html','外','外交事務','Diplomatic affairs'),('pages/services.html','籍','國籍申請','Nationality'),('pages/services.html#holidays','曆','公眾假期','Public holidays')])
+quick=''.join(f'<a class="quick-item" href="{href}"><span class="quick-mark" aria-hidden="true">{symbol}</span>{bi(zh,en)}<span class="arrow" aria-hidden="true">→</span></a>' for href,symbol,zh,en in [('https://huajiangstan.github.io/index.html','法','法規查詢','Laws & archives'),('pages/foreign.html','外','外交事務','Diplomatic affairs'),('pages/services.html#nationality','籍','國籍申請','Nationality'),('pages/services.html#holidays','曆','公眾假期','Public holidays')])
 home=f'''<section class="hero"><div class="container hero-grid"><div class="hero-copy"><div class="hero-rule"></div><h1>{motto}</h1><div class="hero-actions">{internal('pages/about.html','認識華江斯坦','About Huajiangstan','primary-button')}</div></div><div class="hero-art"><img src="{url(hero['image'])}" alt="{url(hero['alt'])}" width="2048" height="1307" fetchpriority="high"></div></div></section>
 <section class="facts-section"><div class="container facts-inner"><div class="facts-intro"><img src="assets/images/flag.png" alt="華江斯坦國旗" width="105" height="65">{title('國家概況','National profile')}</div><div class="facts-grid">{facts}</div></div></section>
 <section class="quick-section container" aria-label="快捷入口 Quick access"><div class="quick-grid">{quick}</div></section>
@@ -74,13 +86,12 @@ for s in sections:
         continue
     if ident=='contact':
         body=contact_body()
+    elif ident=='services':
+        body=service_body(s)
     elif ident=='resources':
         body='<section class="container section resources-grid">'+''.join(f'<div id="{e(i["id"])}">{resource_card(i,"../")}</div>' for i in institutions)+'</section>'
     else:
-        extra=''
-        if ident=='foreign': extra='<div class="notice">'+internal('government.html#agency-foreign','外交及國際事務部','Ministry of Foreign and International Affairs','text-link')+'</div>'
-        if ident=='services': extra='<div class="notice">'+bi('申請表單由相關機關提供；部分服務可能需要 Google 帳戶。本站不收集申請人的個人資料。','Application forms are maintained by the responsible agencies. Some services may require a Google account. This portal does not collect applicant data.')+'</div>'
-        body=f'<section class="container section">{extra}<h2>{bi("現有官方資料","Existing official information")}</h2><p class="record-note">下列連結通往相關機關的服務入口。 · Links below lead to the relevant services.</p><div class="link-list">'+''.join(ext(x['url'],x['zh'],x['en'],'directory-link') for x in s['links'])+'</div>'+('<div class="notice holiday-note" id="holidays">'+bi('公眾假期：正式資料待補','Public holidays: official schedule pending')+'</div>' if ident=='services' else '')+'</section>'
+        raise ValueError('Unexpected section '+ident)
     (ROOT/'pages'/f'{ident}.html').write_text(layout('../',ident,intro+body,s['zh']),encoding='utf-8')
 # Retired news route: old bookmarks reach the official channels, without a news page.
 (ROOT/'pages/news.html').write_text('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=contact.html#official-channels"><title>官方社群 · Official channels</title></head><body><main><h1>官方社群 · Official channels</h1><p><a href="contact.html#official-channels">前往官方資訊發布渠道 · Go to official channels</a></p></main></body></html>',encoding='utf-8')
