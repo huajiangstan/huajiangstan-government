@@ -1,0 +1,35 @@
+# 華江斯坦政府資訊網 / Government Information Website of Huajiangstan
+**v0.1.0** — 首頁及網站基礎架構
+
+## 本機預覽（不用安裝軟體）
+1. 解壓 ZIP。
+2. 開啟解壓後的 `index.html`。請勿單獨移動 HTML 檔：assets、pages 等目錄須保留。
+3. 點選各專區、搜尋圖示及新聞分類；縮窄瀏覽器視窗查看手機布局。
+4. 網頁已由 build.py 生成，不需要 Python、Node.js 或伺服器才能瀏覽。
+
+## 第一次部署 GitHub Pages
+1. 登入 GitHub，建立新的公開儲存庫 `huajiangstan-government`（不要使用國家圖書館的儲存庫）。
+2. 在 Code 頁面選擇上傳檔案，將解壓後的**內容**（index.html、assets、pages、data、build.py 等）放到儲存庫根目錄，不要把它們再包在額外的一層資料夾，也不要上傳 ZIP 本身。保留原有目錄層級。若透過瀏覽器上傳不便，可用 GitHub Desktop。
+3. 提交變更到 main 分支，確認 Code 頁面根目錄可以看到 index.html。
+4. Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → / (root) → Save。
+5. 等待部署成功，使用該頁提供的網址。一般專案網址形如 https://你的帳號.github.io/huajiangstan-government/。
+6. 確認 GitHub Pages 可訪問再更新舊官網連結。初版請先獨立試運作，不必立即關閉舊站。
+
+官方說明：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## 資料管理
+- data/site.json：名稱、標語、國家基本資訊、社群連結、主視覺（首頁目前顯示 hero 陣列的第一張；輪播控制預留到後續版本）。
+- data/news.json：新聞標題、中英文摘要、日期、分類、原文或既有紀錄網址。sourceType 設為 original 時標註原始公告；record 表示舊站紀錄。
+- data/institutions.json：國家資源的正式名稱、中英文介紹、網址（null 代表未取得）。
+- data/sections.json：各導覽分區及對應舊站連結。
+- 修改上述 JSON 後，在本機有 Python 3 時執行 `python build.py`（Windows 亦可用 `py build.py`），會重新生成 index.html、pages/*.html、assets/js/search-data.js。重新上傳生成結果及資料檔。
+- assets/css/main.css：全站版面與配色；assets/js/main.js：選單、搜尋、分類。
+- assets/images：使用者原始國徽、國旗、橫幅。網站不修改這三個檔案的位元內容。
+- 字體採用本機可用的思源字體/系統字體；沒有額外依賴外部字體或 CDN。
+
+## 初版狀態
+- 已建立首頁與七個分區的內容入口；尚未遷移完整舊站資料。
+- 新聞區暫列兩筆舊官網已核對的事件記錄，以事件日期排列；非正式新聞稿發布日期。待提供正式新聞原文後替換或增補。
+- 國家圖書館、柳京科學院及電訊報的正式網址尚待確認，未設假連結。公眾假期正式資料亦待補。
+- 國籍、外交申請沿用舊站相關部會入口，本站不收集個資。
+- 使用靜態文件檢查，尚未完成真實瀏覽器與 GitHub Pages 上線驗收（本地 Chromium 執行檔缺失）。
