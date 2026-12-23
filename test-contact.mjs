@@ -12,8 +12,8 @@ function fixture({reduced=false,seen=false,clipboard=true,fallback=false}={}){
  vm.runInNewContext(code,ctx);
  return {state,btn,intro,pref,get written(){return written},get ended(){return ended}};
 }
-let f=fixture();assert.equal(f.intro.hidden,false);f.intro.animationend();assert.equal(f.intro.hidden,true);
+let f=fixture();
 await f.btn.click();assert.equal(f.written,'Huajiangstan@gmail.com');assert.match(f.state.textContent,/已複製/);
-f=fixture({seen:true,clipboard:false,fallback:true});assert.equal(f.intro.hidden,true);await f.btn.click();assert.match(f.state.textContent,/已複製/);
-f=fixture({reduced:true,clipboard:false});assert.equal(f.intro.hidden,true);await f.btn.click();assert.match(f.state.textContent,/手動複製/);
-console.log('PASS: clipboard success/fallback/manual instruction; entry animation once per tab and reduced motion');
+f=fixture({seen:true,clipboard:false,fallback:true});await f.btn.click();assert.match(f.state.textContent,/已複製/);
+f=fixture({reduced:true,clipboard:false});await f.btn.click();assert.match(f.state.textContent,/手動複製/);
+console.log('PASS: clipboard success/fallback/manual instruction');

@@ -117,8 +117,8 @@
     {
       "start": "2027-05-20",
       "end": null,
-      "zh": "衛臺節",
-      "en": "Taiwan Defence Day",
+      "zh": "衛塞節",
+      "en": "Vesak",
       "kind": "national"
     },
     {
@@ -147,6 +147,13 @@
       "end": null,
       "zh": "格拉西尼亞州設治紀念日",
       "en": "Graciana State Foundation Day",
+      "kind": "state"
+    },
+    {
+      "start": "2027-08-08",
+      "end": null,
+      "zh": "阿爾帕德埃米爾林卷心殿下華誕",
+      "en": "Birthday of H.H. Emir Kokoro Lin of Alpads",
       "kind": "state"
     },
     {

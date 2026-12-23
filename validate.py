@@ -30,14 +30,14 @@ def validate():
             assert any(a.get('http-equiv')=='refresh' and a.get('content')=='0; url=contact.html#official-channels' for a in doc.all('meta'))
             assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
             continue
-        assert 'v0.9.0' in f.read_text(),f
+        assert 'v1.0.0' in f.read_text(),f
         assert doc.count('language-order')==1
-        assert any(a.get('href','').endswith('portal-v090.css') for a in doc.all('link'))
-        assert any(a.get('href','').endswith('main.css?v=0.9.0') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('portal-v100.css') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('main.css?v=1.0.0') for a in doc.all('link'))
         assert not any(a.get('href','').endswith('news.html') for a in doc.all('a'))
         assert doc.count('news-card')==0 and doc.count('news-section')==0
         channels=json.loads((ROOT/'data/site.json').read_text())
-        assert len(channels['social'])==6 and len(channels['mediaSocial'])==3
+        assert len(channels['social'])==7 and len(channels['mediaSocial'])==3
         hrefs={a.get('href') for a in doc.all('a')}
         assert sum(a.get('href','').endswith('contact.html') for a in doc.all('a'))>=2
         updated=[a for a in doc.all('time') if 'last-updated' in a.get('class','').split()]
@@ -45,7 +45,7 @@ def validate():
         if f.stem=='contact':
             assert 'official-channels' in doc.ids() and 'media-channels' in doc.ids()
             assert all(x['url'] in hrefs for x in channels['social']+channels['mediaSocial'] if x['url'])
-            assert doc.count('contact-button')==10
+            assert doc.count('contact-button')==11
             assert sum(a.get('disabled') is not None or 'disabled' in a for a in doc.all('button') if 'contact-pending' in a.get('class','').split())==0
             assert 'mailto:'+channels['email'] not in hrefs
             assert next(a['data-copy-email'] for a in doc.all('button') if 'email-copy' in a.get('class','').split())==channels['email']
@@ -65,7 +65,7 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==299,len(index)
+    assert len(index)==301,len(index)
     assert not any(x['href']=='pages/news.html' for x in index)
     assert json.loads((ROOT/'data/news.json').read_text())==[]
     home=(ROOT/'index.html').read_text()
@@ -76,10 +76,10 @@ def validate():
     assert page('services').count('service-entry')==6
     holidays=json.loads((ROOT/'data/holidays.json').read_text())
     from collections import Counter
-    assert len(holidays['entries'])==30
-    assert Counter(x['kind'] for x in holidays['entries'])=={'national':19,'state':8,'commemorative':2,'religious':1}
-    assert page('services').count('holiday-row')==30
-    assert all('holiday-%02d'%i in page('services').ids() for i in range(1,31))
+    assert len(holidays['entries'])==31
+    assert Counter(x['kind'] for x in holidays['entries'])=={'national':19,'state':9,'commemorative':2,'religious':1}
+    assert page('services').count('holiday-row')==31
+    assert all('holiday-%02d'%i in page('services').ids() for i in range(1,32))
     assert '正式假期表尚待公布' not in (ROOT/'pages/services.html').read_text()
     about=(ROOT/'pages/about.html').read_text()
     assert '國家概況為華江斯坦官方自述' not in about and '依官方資料與微國家百科整理' not in about
@@ -87,9 +87,9 @@ def validate():
     assert docs[(ROOT/'index.html').resolve()].count('entry-intro')==1
     assert all(doc.count('entry-intro')==0 for f,doc in docs.items() if f.stem!='index')
     assert page('services').count('portal-icon')==6
-    assert page('contact').count('portal-icon')==10
+    assert page('contact').count('portal-icon')==11
     assert page('services').count('portal-arrow')==6
-    assert page('contact').count('portal-arrow')==9
+    assert page('contact').count('portal-arrow')==10
     national='https://docs.google.com/forms/d/e/1FAIpQLSeoMatAkQg1rilN_L6PMhwZk2ygaoo9e2K3SnVN8wE6WBwtBQ/viewform'
     foreign_form='https://docs.google.com/forms/d/e/1FAIpQLSfBezdv4AHZUZ1kNEn_iBKdrmt_WdbvnzSlisF7Jh4-P12Fzw/viewform'
     assert next(a['href'] for a in page('services').all('a') if a.get('id')=='nationality')==national
@@ -97,7 +97,7 @@ def validate():
     assert national in home
     assert any(x['href']==national for x in index) and any(x['href']==foreign_form for x in index)
     assert not any('dPf8XNqQj9FT8eMq8' in f.read_text() for f in html)
-    css=(ROOT/'assets/css/portal-v090.css').read_text()
+    css=(ROOT/'assets/css/portal-v100.css').read_text()
     assert css.count('{')==css.count('}')
     assert all(selector in css for selector in ('.service-grid','.contact-grid','.portal-icon','.service-application .service-entry'))
     assert all(x in page('services').ids() for x in ('nationality','diplomatic-application','holidays','laws','travel','missions','contact-government'))
@@ -153,5 +153,17 @@ def validate():
     assert next(a['data-dip-group'] for _,a in page('foreign').tags if a.get('id')=='partner-61')=='diplomatic'
     assert next(a['data-dip-group'] for _,a in page('foreign').tags if a.get('id')=='partner-90')=='office'
     assert '柴可拉夫那協防組織' not in (ROOT/'pages/missions.html').read_text()
+    assert len([a for a in page('contact').all('img') if '/social/' in a.get('src','')])==10
+    assert len({a['src'] for a in page('contact').all('img') if '/social/' in a.get('src','')})==7
+    assert 'https://www.youtube.com/@KesultananHuajiangstan' in (ROOT/'pages/contact.html').read_text()
+    assert docs[(ROOT/'index.html').resolve()].count('quick-mark')==4
+    assert all(docs[(ROOT/'index.html').resolve()].count('icon-'+x)==1 for x in ['book','globe','id','calendar'])
+    assert not any('弦卷心' in f.read_text() or 'Tsurumaki Kokoro' in f.read_text() or '衛臺節' in f.read_text() or 'Taiwan Defence Day' in f.read_text() for f in [*html,*(ROOT/'data').glob('*.json'),ROOT/'assets/js/search-data.js'])
+    assert any(x['start']=='2027-08-08' and x['kind']=='state' and x['zh']=='阿爾帕德埃米爾林卷心殿下華誕' for x in holidays['entries'])
+    assert any(x['start']=='2027-05-20' and x['zh']=='衛塞節' and x['en']=='Vesak' for x in holidays['entries'])
+    intro=next(a for a in docs[(ROOT/'index.html').resolve()].all('div') if 'entry-intro' in a.get('class','').split())
+    assert 'hidden' not in intro
+    assert 'animation:entry-reveal 1.2s' in css and 'visibility:hidden' in css and 'prefers-reduced-motion:reduce' in css
+    assert 'hjst-entry-seen' not in (ROOT/'assets/js/main.js').read_text()
     print(f'PASS: {len(html)} pages, {len(index)} search records, all local links and anchors, 6 division profiles, 9 flag/emblem displays, 5 royal portraits, 3 successive rulers.')
 if __name__=='__main__':validate()

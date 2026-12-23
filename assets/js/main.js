@@ -148,17 +148,3 @@ document.querySelectorAll('.video-load').forEach(button=>{
     status.textContent=copied?'已複製電子郵件 / Email copied':'請選取並手動複製電子郵件 / Select and copy the address';
   });
 })();
-
-// First home visit per tab; never intercept navigation or delay content.
-(() => {
-  const intro=document.querySelector('.entry-intro');
-  if(!intro)return;
-  try{
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('hjst-entry-seen'))return;
-    sessionStorage.setItem('hjst-entry-seen','1');
-  }catch{return;}
-  intro.hidden=false;
-  const finish=()=>{intro.hidden=true;};
-  intro.addEventListener('animationend',finish,{once:true});
-  setTimeout(finish,850);
-})();
