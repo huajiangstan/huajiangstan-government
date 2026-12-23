@@ -1,8 +1,8 @@
 # 華江斯坦政府資訊網 / Government Information Website of Huajiangstan
-**v1.0.0** — 正式版
+**v1.0.1** — 正式版收尾
 
-## 從 v0.9.0 更新
-本次為增量更新。保留完整 v0.9.0 網站，將更新包內的同名檔案覆寫，包含新增 assets/images/social/ 七款圖標與 assets/css/portal-v100.css。提交訊息 `Release v1.0.0`。若視覺樣式未更新，確認新 CSS 上傳後重新整理頁面。
+## 從 v1.0.0 更新
+本次為增量更新。保留完整 v1.0.0 網站，解壓增量包並覆寫同名檔案（保留目錄層級）。包含新輪播圖及資料、天氣 JavaScript、新版 CSS、404、SEO 檔案。提交訊息 `Release v1.0.1`。另提供完整網站備份，不必上傳兩次。。若視覺樣式未更新，確認新 CSS 上傳後重新整理頁面。
 
 ## 本機預覽（不用安裝軟體）
 1. 若為增量更新 ZIP，先將壓縮包內檔案覆寫至完整網站原目錄，再開啟首頁。
@@ -102,3 +102,13 @@
 - 更正全站林卷心（Kokoro Lin）、衛塞節（Vesak），新增8月8日阿爾帕德埃米爾林卷心殿下華誕（比照其他州埃米爾華誕暫列州內節日）。2027年假期31筆。
 - 首頁過場改為 CSS 自動播放，不依賴搜尋程式或瀏覽器工作階段儲存。每次完整重新載入首頁播放約1.2秒，支援減少動態效果設定，不攔截使用者操作。
 - 全站301筆搜尋索引；保留既有其他內容及 Flag Counter。靜態及離線互動檢查通過；瀏覽器環境缺少 Chromium，實際顯示及動態仍待使用者檢查。
+
+
+## v1.0.1 正式版收尾
+- 首頁新增「無用小知識 / Useless Trivia」五則，原始配圖與中文文案保留，中英雙語、8秒自動輪播、0.5秒淡入，左右鍵、分頁按鈕、播放／暫停、指標停留或焦點時暫停；尊重系統減少動態效果設定，離開可見區即停止。五則也納入搜尋，搜尋結果可直達各則並暫停。
+- data/trivia.json 管理內容。配圖存 assets/images/trivia，保留原始 WebP 圖片；更新文字後執行 python build.py。蕭景河及吳柚子之英文姓名尚待核實，英譯先保留中文姓名。
+- 「柳德波利亞一週天氣」與圖書館的地區與資料來源一致：Sanxia, New Taipei City，新北市三峽區，約 24.935/121.370，Asia/Taipei (UTC+8)。Open-Meteo 提供未來7日氣象代碼及最高最低氣溫（攝氏）；每次進站載入，分頁暫存30分鐘，開啟中每小時更新。切頁恢復時檢查快取。無有效回應即顯示暫不可用與中央氣象署連結，不填入過時或捏造的資料；不用訪客定位、無金鑰。設定存 data/site.json。
+- YouTube 圖標取消白色襯底；進場動畫延長至2秒。歡愉節英文統一 April Fools’ Day，君聯國正式名稱核對為 United Monarchies of Great Helcart, Wriglia and Waerland。
+- seo.py 生成 canonical、Open Graph、Twitter card、sitemap.xml、robots.txt 和自訂404。正式站基址存 data/site.json 的 baseUrl（https://huajiangstan.github.io/huajiangstan-government/）；若實際部署在其他路徑，先修改後重建，否則分享／站點地圖／404連結會指向錯誤位置。GitHub Pages 專案路徑的 robots.txt 不等於網域根目錄 robots.txt，可於 Search Console 提交本站 sitemap.xml。社群平台預覽快取由平台決定。
+- 18個正式頁、舊新聞轉址及404，共20個HTML；307筆搜尋記錄。執行 python validate.py、node test-home.mjs、node test-diplomacy.mjs、node test-language.mjs、node test-contact.mjs 可驗證靜態及離線邏輯。天氣 API 測試使用模擬7日回應，並驗證失敗備援；無真實氣象值寫入程式。
+- 實際 Chromium 執行檔仍缺失，因此未完成瀏覽器視覺及手機實機測試。外部網址格式及所有本地連結檢查；外站（包括 Google、社群網站及 GitHub Pages）未能全部實際讀取，不宣稱已驗證可用性。更新後請實地檢視天氣／輪播、社群分享、404、手機版。

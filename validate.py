@@ -12,7 +12,7 @@ class Doc(HTMLParser):
     def all(self,t):return [a for k,a in self.tags if k==t]
 def validate():
     html=sorted(ROOT.rglob('*.html'))
-    assert len(html)==19,len(html) # 18 content pages + retired route redirect
+    assert len(html)==20,len(html) # 18 content pages + retired route redirect
     docs={f.resolve():Doc(f) for f in html}
     for f in html:
         doc=docs[f.resolve()]
@@ -26,14 +26,17 @@ def validate():
             dest=(f.parent/path).resolve() if path else f.resolve()
             assert dest.exists(),(f,href)
             if anchor and dest.suffix=='.html':assert anchor in docs[dest].ids(),(f,href)
+        if f.stem=='404':
+            assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
+            continue
         if f.stem=='news':
             assert any(a.get('http-equiv')=='refresh' and a.get('content')=='0; url=contact.html#official-channels' for a in doc.all('meta'))
             assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
             continue
-        assert 'v1.0.0' in f.read_text(),f
+        assert 'v1.0.1' in f.read_text(),f
         assert doc.count('language-order')==1
-        assert any(a.get('href','').endswith('portal-v100.css') for a in doc.all('link'))
-        assert any(a.get('href','').endswith('main.css?v=1.0.0') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('portal-v101.css') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('main.css?v=1.0.1') for a in doc.all('link'))
         assert not any(a.get('href','').endswith('news.html') for a in doc.all('a'))
         assert doc.count('news-card')==0 and doc.count('news-section')==0
         channels=json.loads((ROOT/'data/site.json').read_text())
@@ -65,7 +68,7 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==301,len(index)
+    assert len(index)==307,len(index)
     assert not any(x['href']=='pages/news.html' for x in index)
     assert json.loads((ROOT/'data/news.json').read_text())==[]
     home=(ROOT/'index.html').read_text()
@@ -97,7 +100,7 @@ def validate():
     assert national in home
     assert any(x['href']==national for x in index) and any(x['href']==foreign_form for x in index)
     assert not any('dPf8XNqQj9FT8eMq8' in f.read_text() for f in html)
-    css=(ROOT/'assets/css/portal-v100.css').read_text()
+    css=(ROOT/'assets/css/portal-v101.css').read_text()
     assert css.count('{')==css.count('}')
     assert all(selector in css for selector in ('.service-grid','.contact-grid','.portal-icon','.service-application .service-entry'))
     assert all(x in page('services').ids() for x in ('nationality','diplomatic-application','holidays','laws','travel','missions','contact-government'))
@@ -163,7 +166,26 @@ def validate():
     assert any(x['start']=='2027-05-20' and x['zh']=='衛塞節' and x['en']=='Vesak' for x in holidays['entries'])
     intro=next(a for a in docs[(ROOT/'index.html').resolve()].all('div') if 'entry-intro' in a.get('class','').split())
     assert 'hidden' not in intro
-    assert 'animation:entry-reveal 1.2s' in css and 'visibility:hidden' in css and 'prefers-reduced-motion:reduce' in css
+    assert 'animation-duration:2s' in css and 'visibility:hidden' in css and 'prefers-reduced-motion:reduce' in css
     assert 'hjst-entry-seen' not in (ROOT/'assets/js/main.js').read_text()
+    home_doc=docs[(ROOT/'index.html').resolve()]
+    assert home_doc.count('trivia-slide')==5 and home_doc.count('trivia-dot')==5
+    assert home_doc.count('weather-section')==1
+    assert home.index('class="facts-section"')<home.index('class="container weather-section"')<home.index('class="quick-section')<home.index('class="container trivia-section"')<home.index('class="resources-grid"')
+    assert all(x['id'] in home_doc.ids() for x in json.loads((ROOT/'data/trivia.json').read_text()))
+    assert len([a for a in home_doc.all('img') if '/trivia/' in a.get('src','')])==5
+    assert 'United Monarchies of Great Helcart, Wriglia and Waerland' in home
+    assert 'April Fools’ Day' in (ROOT/'pages/services.html').read_text()
+    from xml.etree import ElementTree as ET
+    base=json.loads((ROOT/'data/site.json').read_text())['baseUrl']
+    sitemap=ET.parse(ROOT/'sitemap.xml')
+    locs=[x.text for x in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    assert len(locs)==18 and base in locs and not any('404.html' in x or 'news.html' in x for x in locs)
+    for f,doc in docs.items():
+        if f.stem in ('404','news'):continue
+        canonical=next(a['href'] for a in doc.all('link') if a.get('rel')=='canonical')
+        assert canonical in locs
+        assert any(a.get('property')=='og:image' and a.get('content','').startswith(base) for a in doc.all('meta'))
+    assert 'Sitemap: '+base+'sitemap.xml' in (ROOT/'robots.txt').read_text()
     print(f'PASS: {len(html)} pages, {len(index)} search records, all local links and anchors, 6 division profiles, 9 flag/emblem displays, 5 royal portraits, 3 successive rulers.')
 if __name__=='__main__':validate()

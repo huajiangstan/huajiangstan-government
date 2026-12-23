@@ -8,6 +8,8 @@ from country import build_country
 from royal import build_royal
 from government import build_government
 from diplomacy import build_diplomacy
+from homeextras import weather_panel,trivia_panel
+from seo import write_seo
 ROOT=Path(__file__).parent
 def read(name): return json.loads((ROOT/'data'/f'{name}.json').read_text(encoding='utf-8'))
 site, sections, institutions=map(read,['site','sections','institutions'])
@@ -95,14 +97,18 @@ def footer(p):
     time=f'<time class="last-updated" datetime="{UPDATED_AT.isoformat()}">{updated} (UTC+8)</time>'
     return f'''<footer class="footer"><div class="container footer-grid"><div><div class="footer-brand"><img src="{p}assets/images/flag.png" alt="國旗 National flag" width="54" height="34"><div>{bi(site['country'],site['countryEn'])}</div></div><p>{bi("本網站由華江斯坦君憲國政府負責維護","Maintained by the Government of the Sultanate of Huajiangstan.")}</p><p><a href="{p}pages/contact.html">{bi("聯絡我們","Contact us")}</a></p></div><div><h3>{bi("網站資訊","Website information")}</h3><p><a href="{url(site['oldSite'])}">原政府資訊網 · Previous website ↗</a></p><p><a href="{p}pages/resources.html">國家資源 · National resources</a></p><p class="version">v{e(site['version'])}</p><p class="updated-label">{bi("最後更新","Last updated")}{time}</p></div><div class="visitor-panel"><h3>{bi("來訪地區統計","Visitors by country or region")}</h3>{visitor_counter()}</div></div><div class="container footer-bottom"><span>© 華江斯坦君憲國政府 · Government of Huajiangstan</span><a href="#top">返回頂端 Back to top ↑</a></div></footer>'''
 def layout(p,active,main,page_title):
+    extra_js=f'<script defer src="{p}assets/js/home-v101.js?v=1.0.1"></script>' if active=="home" else ""
     intro='<div class="entry-intro" aria-hidden="true"><div class="entry-identity"><img src="assets/images/emblem.png" alt="" width="94" height="94" fetchpriority="high"><span>華江斯坦政府資訊網</span></div></div>' if active=="home" else ""
-    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page_title)} | {e(site['name'])}</title><meta name="description" content="華江斯坦政府資訊網：國家資訊、政府、外交、公共服務及官方社群。"><meta name="theme-color" content="#203b34"><link rel="icon" href="{p}assets/images/emblem.png" type="image/png"><link rel="stylesheet" href="{p}assets/css/main.css?v=1.0.0"><link rel="stylesheet" href="{p}assets/css/portal-v100.css"><script defer src="{p}assets/js/search-data.js?v=1.0.0"></script><script defer src="{p}assets/js/main.js?v=1.0.0"></script></head><body id="top" data-base="{p}">{intro}{header(p,active)}<main id="main" tabindex="-1">{main}</main>{footer(p)}<dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">網站搜尋 <span lang="en">Site search</span></h2><button class="search-close" type="button" aria-label="關閉 Close">×</button></div><label for="site-search">輸入關鍵字 Enter a keyword</label><input id="site-search" type="search" placeholder="外交、國旗、government…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog></body></html>'''
+    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page_title)} | {e(site['name'])}</title><meta name="description" content="華江斯坦政府資訊網：國家資訊、政府、外交、公共服務及官方社群。"><meta name="theme-color" content="#203b34"><link rel="icon" href="{p}assets/images/emblem.png" type="image/png"><link rel="stylesheet" href="{p}assets/css/main.css?v=1.0.1"><link rel="stylesheet" href="{p}assets/css/portal-v101.css"><script defer src="{p}assets/js/search-data.js?v=1.0.1"></script><script defer src="{p}assets/js/main.js?v=1.0.1"></script>{extra_js}</head><body id="top" data-base="{p}">{intro}{header(p,active)}<main id="main" tabindex="-1">{main}</main>{footer(p)}<dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">網站搜尋 <span lang="en">Site search</span></h2><button class="search-close" type="button" aria-label="關閉 Close">×</button></div><label for="site-search">輸入關鍵字 Enter a keyword</label><input id="site-search" type="search" placeholder="外交、國旗、government…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog></body></html>'''
 p=''
 hero=site['hero'][0]; motto_zh=e(site['motto'].replace('，','，\n')); motto=f'<span class="bilingual"><span lang="zh-Hant">{motto_zh}</span><span lang="{e(site.get("mottoLang","en"))}">{e(site["mottoEn"])}</span></span>'; facts=''.join(f'<div class="fact"><strong>{e(x["value"])}</strong>{bi(x["zh"],x["en"])}</div>' for x in site['facts'])
 quick=''.join(f'<a class="quick-item" href="{href}"><span class="quick-mark" aria-hidden="true">{portal_icon(symbol,"")}</span>{bi(zh,en)}<span class="arrow" aria-hidden="true">→</span></a>' for href,symbol,zh,en in [('https://huajiangstan.github.io/index.html','book','法規查詢','Laws & archives'),('pages/foreign.html','globe','外交事務','Diplomatic affairs'),(next(x['url'] for sec in sections if sec['id']=='services' for x in sec['links'] if x['id']=='nationality'),'id','國籍申請','Nationality'),('pages/services.html#holidays','calendar','公眾假期','Public holidays')])
+trivia=read("trivia")
 home=f'''<section class="hero"><div class="container hero-grid"><div class="hero-copy"><div class="hero-rule"></div><h1>{motto}</h1><div class="hero-actions">{internal('pages/about.html','認識華江斯坦','About Huajiangstan','primary-button')}</div></div><div class="hero-art"><img src="{url(hero['image'])}" alt="{url(hero['alt'])}" width="2048" height="1307" fetchpriority="high"></div></div></section>
 <section class="facts-section"><div class="container facts-inner"><div class="facts-intro"><img src="assets/images/flag.png" alt="華江斯坦國旗" width="105" height="65">{title('國家概況','National profile')}</div><div class="facts-grid">{facts}</div></div></section>
+{weather_panel(bi,e,site)}
 <section class="quick-section container" aria-label="快捷入口 Quick access"><div class="quick-grid">{quick}</div></section>
+{trivia_panel(trivia,bi,e,ext)}
 <section class="container section"><div class="section-heading">{title('探索國家資源','National resources')}{internal('pages/resources.html','所有資源','All resources','text-link')}</div><div class="resources-grid">{''.join(resource_card(i) for i in institutions)}</div></section>'''
 (ROOT/'index.html').write_text(layout('','home',home,site['name']),encoding='utf-8')
 for s in sections:
@@ -140,5 +146,8 @@ index.extend(royal_index)
 index.extend({'title':'國家官方 '+n['name'],'en':'Official '+n['name'],'href':n['url'],'keywords':'社群 聯絡 政府 social media official'} for n in site['social'] if n.get('url'))
 index.extend({'title':'電訊報 '+n['name'],'en':'The Telegraph '+n['name'],'href':n['url'],'keywords':'媒體 新聞 報導 news media'} for n in site['mediaSocial'])
 index.extend({'title':n['zh'],'en':n['en'],'href':'pages/resources.html#'+n['id'],'keywords':n['description']+' '+n['descriptionEn']} for n in institutions)
+index.append({'title':'柳德波利亞一週天氣','en':'Lyudpolya weekly forecast','href':'index.html#weather','keywords':'七日 天氣 三峽 weather forecast'})
+index.extend({'title':x['zh'],'en':x['en'],'href':'index.html#'+x['id'],'keywords':'無用小知識 Useless Trivia '+x['body']+' '+x['bodyEn']} for x in trivia)
+write_seo(ROOT,site,UPDATED_AT)
 (ROOT/'assets/js/search-data.js').write_text('window.SEARCH_INDEX = '+json.dumps(index,ensure_ascii=False)+';\n',encoding='utf-8')
 print('Generated',len(list((ROOT/'pages').glob('*.html')))+1,'pages and',len(index),'search records.')

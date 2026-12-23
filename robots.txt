@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://huajiangstan.github.io/huajiangstan-government/sitemap.xml

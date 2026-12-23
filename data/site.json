@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "華江斯坦政府資訊網",
   "nameEn": "Government Information Website of Huajiangstan",
   "country": "華江斯坦君憲國",
@@ -80,5 +80,11 @@
   "visitorCounter": {
     "imageUrl": "https://s05.flagcounter.com/count2/t1oe/bg_F5F0E2/txt_203B34/border_D8C58B/columns_2/maxflags_10/viewers_0/labels_1/pageviews_0/flags_0/percent_0/",
     "pageUrl": "https://info.flagcounter.com/t1oe"
+  },
+  "baseUrl": "https://huajiangstan.github.io/huajiangstan-government/",
+  "weather": {
+    "latitude": 24.935,
+    "longitude": 121.37,
+    "timezone": "Asia/Taipei"
   }
 }
