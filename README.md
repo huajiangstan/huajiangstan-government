@@ -1,8 +1,8 @@
 # 華江斯坦政府資訊網 / Government Information Website of Huajiangstan
-**v1.0.1** — 正式版收尾
+**v1.0.2** — 舊站入口清理及外交旗幟樣式
 
-## 從 v1.0.0 更新
-本次為增量更新。保留完整 v1.0.0 網站，解壓增量包並覆寫同名檔案（保留目錄層級）。包含新輪播圖及資料、天氣 JavaScript、新版 CSS、404、SEO 檔案。提交訊息 `Release v1.0.1`。另提供完整網站備份，不必上傳兩次。。若視覺樣式未更新，確認新 CSS 上傳後重新整理頁面。
+## 從 v1.0.1 更新
+本次為增量更新。保留完整 v1.0.1 網站，解壓增量包並覆寫同名檔案（保留目錄層級）。提交訊息 `Release v1.0.2`。若視覺樣式未更新，確認 CSS 上傳後重新整理頁面。
 
 ## 本機預覽（不用安裝軟體）
 1. 若為增量更新 ZIP，先將壓縮包內檔案覆寫至完整網站原目錄，再開啟首頁。
@@ -112,3 +112,9 @@
 - seo.py 生成 canonical、Open Graph、Twitter card、sitemap.xml、robots.txt 和自訂404。正式站基址存 data/site.json 的 baseUrl（https://huajiangstan.github.io/huajiangstan-government/）；若實際部署在其他路徑，先修改後重建，否則分享／站點地圖／404連結會指向錯誤位置。GitHub Pages 專案路徑的 robots.txt 不等於網域根目錄 robots.txt，可於 Search Console 提交本站 sitemap.xml。社群平台預覽快取由平台決定。
 - 18個正式頁、舊新聞轉址及404，共20個HTML；307筆搜尋記錄。執行 python validate.py、node test-home.mjs、node test-diplomacy.mjs、node test-language.mjs、node test-contact.mjs 可驗證靜態及離線邏輯。天氣 API 測試使用模擬7日回應，並驗證失敗備援；無真實氣象值寫入程式。
 - 實際 Chromium 執行檔仍缺失，因此未完成瀏覽器視覺及手機實機測試。外部網址格式及所有本地連結檢查；外站（包括 Google、社群網站及 GitHub Pages）未能全部實際讀取，不宣稱已驗證可用性。更新後請實地檢視天氣／輪播、社群分享、404、手機版。
+
+## v1.0.2 維護修訂
+- 移除全站舊政府網站入口、舊站搜尋連結及對應資料欄位；國歌仍由現有 YouTube 播放，保留國家博物館、國家圖書館、微國家百科、表單及其他有效連結。
+- 外交名錄（含歷史、國際組織及駐外機構）旗幟移除邊框與底色，保持原圖及比例。
+- 第五則無用小知識正式英文姓名更新：Xiao Jing-he、Yozi wu。
+- 20個HTML、306筆搜尋記錄，全部本機連結與離線互動測試通過；尚未進行實際瀏覽器渲染。

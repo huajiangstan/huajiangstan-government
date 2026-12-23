@@ -159,7 +159,7 @@
 .dip-card summary{padding:13px;list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:112px}
 .dip-card summary::-webkit-details-marker{display:none}.dip-card summary:hover{background:#f7f3e7}.dip-card summary:focus-visible{outline:3px solid #d77935;outline-offset:2px}
 .dip-card-main{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
-.dip-flag{width:72px;height:46px;object-fit:contain;flex-shrink:0;background:#f8f7f3;border:1px solid #e8e5d9}
+.dip-flag{width:72px;height:46px;object-fit:contain;flex-shrink:0;background:transparent;border:0;box-shadow:none}
 .dip-card-text{min-width:0;flex:1}
 .dip-card h3,.mission-card h3{color:var(--green);font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
 .dip-card h3 [lang=en],.mission-card h3 [lang=en]{color:var(--muted);margin-top:3px;line-height:1.35}
@@ -188,7 +188,7 @@
 .former-row{grid-column:1/-1}
 .former-row summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto 15px;gap:14px;align-items:center;min-height:0;padding:12px 16px}
 .former-name{display:flex;align-items:center;gap:10px;min-width:0}
-.former-flag{width:24px;height:18px;object-fit:contain;flex-shrink:0}
+.former-flag{width:24px;height:18px;object-fit:contain;flex-shrink:0;background:transparent;border:0;box-shadow:none}
 .former-name h3{font-size:.98rem;line-height:1.4;overflow-wrap:anywhere}
 .former-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;color:var(--green);font-size:.84rem}
 .former-dates>div{display:grid;gap:2px;min-width:0}

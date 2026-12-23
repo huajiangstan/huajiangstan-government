@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "華江斯坦政府資訊網",
   "nameEn": "Government Information Website of Huajiangstan",
   "country": "華江斯坦君憲國",
@@ -7,7 +7,6 @@
   "motto": "上帝垂統柳京，我等宏治寰宇",
   "mottoEn": "Tuhan memerintah Lyudpolia; kita mentadbir alam semesta.",
   "email": "Huajiangstan@gmail.com",
-  "oldSite": "https://sites.google.com/view/huajiangstan",
   "social": [
     {
       "name": "Facebook",

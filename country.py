@@ -1,13 +1,12 @@
 """National profile pages and search entries."""
-def build_country(country, sources, bi, ext, internal, title, heading, layout, root, e, media):
-    about, divisions_source = [a['url'] for a in sources]
+def build_country(country, bi, ext, internal, title, heading, layout, root, e, media):
     pages = [('about','認識華江斯坦','About Huajiangstan'),('symbols','國家象徵','National symbols'),('history','國家歷史','National history'),('divisions','行政區劃','Administrative divisions')]
     def subnav(active):
         return '<div class="country-nav-wrap"><div class="container country-nav" aria-label="國家資訊分區 National information sections">'+''.join(f'<a href="{k}.html"'+(' aria-current="location"' if k==active else '')+'>'+bi(zh,en)+'</a>' for k,zh,en in pages)+'</div></div>'
     def source(link,zh,en, note=False):
         words=bi('依官方資料與微國家百科整理（2026年12月）；未有正式英文名稱者採暫譯。','Compiled from official material and Micropedia (December 2026); names without official English forms are provisional translations.')
         if note: words+=bi('現實地名僅表示微國家活動或設定所關聯的地理位置，不代表對當地的主權或管轄。','Real-world locations indicate geographical associations of the micronational project, not claims of actual sovereignty or jurisdiction.')
-        return '<aside class="country-source"><p>'+words+'</p>'+ext(link,zh,en,'source-link')+'</aside>'
+        return '<aside class="country-source"><p>'+words+'</p>'+(ext(link,zh,en,'source-link') if link else '')+'</aside>'
     def description(zh,en):
         return '<p class="country-description">'+bi(zh,en)+'</p>'
     def facts(rows):
@@ -35,7 +34,7 @@ def build_country(country, sources, bi, ext, internal, title, heading, layout, r
         action='' if item['id']=='motto' else media(country['anthemVideo'],'播放國歌','Play national anthem') if item['id']=='anthem' else f'<a href="../assets/images/{e(item["image"])}" download class="source-link">{bi("下載原始圖檔","Download original artwork")} ↓</a>'
         syms+=f'<article class="symbol-card" id="{e(item["id"])}">{img}<div><h2>{bi(item["zh"],item["en"])}</h2>{description(item["description"],item["descriptionEn"])}{action}</div></article>'
         entry(item['zh'],item['en'],'symbols.html#'+item['id'],item['description']+' '+item['descriptionEn'])
-    save('symbols','國家象徵','National symbols',syms+source(about,'原官網國家象徵','Previous official symbols'),'旗幟、徽章及國歌','Flag, emblem and anthem')
+    save('symbols','國家象徵','National symbols',syms,'旗幟、徽章及國歌','Flag, emblem and anthem')
     periods=country['history']
     jump='<div class="country-jump"><span>'+bi('跳轉時期','Jump to period')+'</span>'+''.join(f'<a href="#{e(x["id"])}">{e(x["period"])}</a>' for x in periods)+'</div>'
     timeline=''
@@ -74,5 +73,5 @@ def build_country(country, sources, bi, ext, internal, title, heading, layout, r
         if d.get('extraSource'):foot+=ext(d['extraSource'],'諾客齊堡（Rantau Noctchill）','Rantau Noctchill reference','source-link')
         main=heading(d['zh'],d['en'],d['type'],d['typeEn'])+subnav('divisions')+'<section class="container section country-content"><a class="breadcrumb" href="divisions.html">← 行政區總覽 / All divisions</a><div class="division-assets">'+art+'</div>'+description(d['description'],d['descriptionEn'])+facts(rows)+subs+events+foot+'</section>'
         (root/'pages'/href).write_text(layout('../','about',main,d['zh']),encoding='utf-8')
-    save('divisions','行政區劃','Administrative divisions','<div class="division-summary"><strong>1 + 5</strong>'+bi('一皇冠領地・五州','One crown territory · Five states')+ext(divisions_source,'原官網區劃與地圖','Previous official divisions and map','source-link')+'</div><div class="division-grid">'+cards+'</div>'+source(divisions_source,'原官網行政區劃','Previous administrative divisions',True),'華江斯坦一級行政區','First-level administrative divisions of Huajiangstan')
+    save('divisions','行政區劃','Administrative divisions','<div class="division-summary"><strong>1 + 5</strong>'+bi('一皇冠領地・五州','One crown territory · Five states')+'</div><div class="division-grid">'+cards+'</div>'+source(None,'','',True),'華江斯坦一級行政區','First-level administrative divisions of Huajiangstan')
     return entries

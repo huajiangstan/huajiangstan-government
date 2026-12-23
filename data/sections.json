@@ -5,18 +5,7 @@
     "en": "About",
     "intro": "國家概況、歷史與國家象徵。",
     "introEn": "National profile, history and symbols.",
-    "links": [
-      {
-        "zh": "國家概況、國家象徵及歷史",
-        "en": "National profile, symbols and history",
-        "url": "https://sites.google.com/view/huajiangstan/關於華江斯坦-about-huajiangstan"
-      },
-      {
-        "zh": "行政區劃",
-        "en": "Administrative divisions",
-        "url": "https://sites.google.com/view/huajiangstan/行政區劃-administrative-divisions"
-      }
-    ]
+    "links": []
   },
   {
     "id": "palace",
@@ -24,13 +13,7 @@
     "en": "Royal Palace",
     "intro": "蘇丹陛下、皇室成員及歷任蘇丹。",
     "introEn": "His Majesty the Sultan, the Royal Family and former Sultans.",
-    "links": [
-      {
-        "zh": "丹絨拉納皇宮",
-        "en": "Tanjung Rana Palace",
-        "url": "https://sites.google.com/view/huajiangstan/丹絨拉納皇宮-tanjung-rana-palace"
-      }
-    ]
+    "links": []
   },
   {
     "id": "government",
@@ -38,33 +21,7 @@
     "en": "Government",
     "intro": "政府組織、國家最高統治會議與各部會。",
     "introEn": "The Supreme Governing Council and government institutions.",
-    "links": [
-      {
-        "zh": "國家最高統治會議",
-        "en": "Supreme Governing Council",
-        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council"
-      },
-      {
-        "zh": "國家行政部",
-        "en": "Ministry of Administration",
-        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration"
-      },
-      {
-        "zh": "國家防衛部",
-        "en": "Ministry of National Defense",
-        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家防衛部-ministry-of-national-defense"
-      },
-      {
-        "zh": "國民體育部",
-        "en": "Ministry of National Sports",
-        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國民體育部-ministry-of-national-sports"
-      },
-      {
-        "zh": "國家工業技術研究院",
-        "en": "National Industrial Technology Research Institute",
-        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家工業技術研究院-n-i-t-r-i"
-      }
-    ]
+    "links": []
   },
   {
     "id": "foreign",

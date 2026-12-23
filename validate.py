@@ -33,10 +33,10 @@ def validate():
             assert any(a.get('http-equiv')=='refresh' and a.get('content')=='0; url=contact.html#official-channels' for a in doc.all('meta'))
             assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
             continue
-        assert 'v1.0.1' in f.read_text(),f
+        assert 'v1.0.2' in f.read_text(),f
         assert doc.count('language-order')==1
         assert any(a.get('href','').endswith('portal-v101.css') for a in doc.all('link'))
-        assert any(a.get('href','').endswith('main.css?v=1.0.1') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('main.css?v=1.0.2') for a in doc.all('link'))
         assert not any(a.get('href','').endswith('news.html') for a in doc.all('a'))
         assert doc.count('news-card')==0 and doc.count('news-section')==0
         channels=json.loads((ROOT/'data/site.json').read_text())
@@ -68,7 +68,7 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==307,len(index)
+    assert len(index)==306,len(index)
     assert not any(x['href']=='pages/news.html' for x in index)
     assert json.loads((ROOT/'data/news.json').read_text())==[]
     home=(ROOT/'index.html').read_text()
@@ -187,5 +187,15 @@ def validate():
         assert canonical in locs
         assert any(a.get('property')=='og:image' and a.get('content','').startswith(base) for a in doc.all('meta'))
     assert 'Sitemap: '+base+'sitemap.xml' in (ROOT/'robots.txt').read_text()
+    # Retired portal links must not be exposed in pages, search or editable data.
+    legacy='sites.google.com/view/huajiangstan'
+    assert all(legacy not in f.read_text() for f in [*html,*(ROOT/'data').glob('*.json'),ROOT/'assets/js/search-data.js'])
+    assert '原官網聆聽' not in (ROOT/'pages/symbols.html').read_text()
+    assert 'Xiao Jing-he, Yozi wu' in home
+    assert any('Xiao Jing-he, Yozi wu' in x['keywords'] for x in index if x['href']=='index.html#trivia-5')
+    main_css=(ROOT/'assets/css/main.css').read_text()
+    for flag in ('dip-flag','former-flag'):
+        match=re.search(r'\.'+flag+r'\{([^}]+)\}',main_css)
+        assert match and 'border:0' in match[1] and 'background:transparent' in match[1]
     print(f'PASS: {len(html)} pages, {len(index)} search records, all local links and anchors, 6 division profiles, 9 flag/emblem displays, 5 royal portraits, 3 successive rulers.')
 if __name__=='__main__':validate()
