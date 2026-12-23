@@ -33,10 +33,10 @@ def validate():
             assert any(a.get('http-equiv')=='refresh' and a.get('content')=='0; url=contact.html#official-channels' for a in doc.all('meta'))
             assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
             continue
-        assert 'v1.0.2' in f.read_text(),f
+        assert 'v1.0.3' in f.read_text(),f
         assert doc.count('language-order')==1
         assert any(a.get('href','').endswith('portal-v101.css') for a in doc.all('link'))
-        assert any(a.get('href','').endswith('main.css?v=1.0.2') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('main.css?v=1.0.3') for a in doc.all('link'))
         assert not any(a.get('href','').endswith('news.html') for a in doc.all('a'))
         assert doc.count('news-card')==0 and doc.count('news-section')==0
         channels=json.loads((ROOT/'data/site.json').read_text())
@@ -136,6 +136,11 @@ def validate():
     assert sum(len(r['history']) for r in records)==252
     assert Counter(r['category'] for r in records)=={'diplomatic':84,'office':11,'recognized':2,'organization':3,'former':32}
     assert Counter(r['status'] for r in records)=={'active':95,'frozen':2,'terminated':35}
+    main_css=(ROOT/'assets/css/main.css').read_text()
+    assert '.dip-card{border:0;background:#cedacc;' in main_css
+    assert '.dip-card summary:hover{background:#c1d0bf}' in main_css
+    assert '.dip-card details[open] summary{background:#c1d0bf;border-bottom:0;' in main_css
+    assert 'min-width:0;background:#cedacc;border:0;border-radius:4px;' in main_css
     assert page('foreign').count('dip-card')==132
     assert page('foreign').count('former-row')==35
     assert page('foreign').count('former-flag')==35
