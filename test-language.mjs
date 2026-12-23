@@ -1,0 +1,25 @@
+// Exercise the actual language-order handler without a browser.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const makeSpan=lang=>({getAttribute:key=>key==='lang'?lang:null});
+const makePair=(a,b)=>({children:[a,b],insertBefore(node,before){this.children=this.children.filter(x=>x!==node);this.children.splice(this.children.indexOf(before),0,node);}});
+const pair=makePair(makeSpan('zh-Hant'),makeSpan('en'));
+const motto=makePair(makeSpan('zh-Hant'),makeSpan('ms'));
+const button={hidden:true,attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn}};
+const prefs={};const ctx={document:{querySelector(s){return s==='.language-order'?button:null},querySelectorAll(s){return s==='.bilingual'?[pair,motto]:[]}},window:{},localStorage:{getItem:k=>prefs[k],setItem:(k,v)=>prefs[k]=v}};
+const run=()=>vm.runInNewContext(fs.readFileSync('assets/js/main.js','utf8'),ctx);
+run();
+assert.equal(button.hidden,false);
+assert.equal(pair.children[0].getAttribute('lang'),'zh-Hant');
+button.click();
+assert.equal(pair.children[0].getAttribute('lang'),'en');
+assert.equal(prefs['hjst-language-order'],'en');
+assert.equal(button.attributes['aria-pressed'],'true');
+assert.equal(motto.children[0].getAttribute('lang'),'zh-Hant');
+run();
+assert.equal(pair.children[0].getAttribute('lang'),'en');
+button.click();
+assert.equal(pair.children[0].getAttribute('lang'),'zh-Hant');
+assert.equal(prefs['hjst-language-order'],'zh');
+console.log('PASS: bilingual order toggle, persisted preference, Malay motto unchanged');

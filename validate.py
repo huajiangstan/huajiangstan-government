@@ -22,6 +22,7 @@ def validate():
             href=a.get('href',a.get('src'))
             if not href or re.match(r'^[a-zA-Z]+:',href):continue
             path,_,anchor=href.partition('#')
+            path=path.split('?',1)[0]
             dest=(f.parent/path).resolve() if path else f.resolve()
             assert dest.exists(),(f,href)
             if anchor and dest.suffix=='.html':assert anchor in docs[dest].ids(),(f,href)
@@ -29,7 +30,10 @@ def validate():
             assert any(a.get('http-equiv')=='refresh' and a.get('content')=='0; url=contact.html#official-channels' for a in doc.all('meta'))
             assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
             continue
-        assert 'v0.7.0' in f.read_text(),f
+        assert 'v0.8.0' in f.read_text(),f
+        assert doc.count('language-order')==1
+        assert any(a.get('href','').endswith('portal-v080.css') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('main.css?v=0.8.0') for a in doc.all('link'))
         assert not any(a.get('href','').endswith('news.html') for a in doc.all('a'))
         assert doc.count('news-card')==0 and doc.count('news-section')==0
         channels=json.loads((ROOT/'data/site.json').read_text())
@@ -68,6 +72,20 @@ def validate():
     assert len(stamps)==1,stamps
     page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
     assert page('services').count('service-entry')==6
+    assert page('services').count('portal-icon')==6
+    assert page('contact').count('portal-icon')==9
+    assert page('services').count('portal-arrow')==6
+    assert page('contact').count('portal-arrow')==8
+    national='https://docs.google.com/forms/d/e/1FAIpQLSeoMatAkQg1rilN_L6PMhwZk2ygaoo9e2K3SnVN8wE6WBwtBQ/viewform'
+    foreign_form='https://docs.google.com/forms/d/e/1FAIpQLSfBezdv4AHZUZ1kNEn_iBKdrmt_WdbvnzSlisF7Jh4-P12Fzw/viewform'
+    assert next(a['href'] for a in page('services').all('a') if a.get('id')=='nationality')==national
+    assert next(a['href'] for a in page('services').all('a') if a.get('id')=='diplomatic-application')==foreign_form
+    assert national in home
+    assert any(x['href']==national for x in index) and any(x['href']==foreign_form for x in index)
+    assert not any('dPf8XNqQj9FT8eMq8' in f.read_text() for f in html)
+    css=(ROOT/'assets/css/portal-v080.css').read_text()
+    assert css.count('{')==css.count('}')
+    assert all(selector in css for selector in ('.service-grid','.contact-grid','.portal-icon','.service-application .service-entry'))
     assert all(x in page('services').ids() for x in ('nationality','diplomatic-application','holidays','laws','travel','missions','contact-government'))
     assert page('divisions').count('division-overview')==6
     assert sum(page('division-'+d).count('division-symbol') for d in ['lyudpolya','dnetlinta','huajiangnesia','huilannesia','graciana','arpads'])==9
@@ -112,7 +130,7 @@ def validate():
     foreign=(ROOT/'pages/foreign.html').read_text()
     assert 'Empire of Lurtis' in foreign and '2026-05-01' in foreign
     assert 'Banned Countries' not in foreign and 'partner-99' not in foreign and 'partner-100' not in foreign
-    assert 'https://forms.gle/dPf8XNqQj9FT8eMq8' in foreign
+    assert 'https://docs.google.com/forms/d/e/1FAIpQLSfBezdv4AHZUZ1kNEn_iBKdrmt_WdbvnzSlisF7Jh4-P12Fzw/viewform' in foreign
     assert 'Observer' in foreign and '共同召集國' in foreign
     assert '已中止' not in foreign and '中止外交關係' not in foreign
     assert page('foreign').count('dip-card')==132

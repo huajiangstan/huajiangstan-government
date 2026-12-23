@@ -89,6 +89,15 @@ assert.equal(await page.locator('.last-updated').count(),1);
 assert.equal(await page.locator('.visitor-counter a img').count(),1);
 await page.goto(new URL('pages/services.html',root).href);
 assert.equal(await page.locator('.service-entry').count(),6);
+assert.equal(await page.locator('.service-entry .portal-icon').count(),6);
+assert.equal(await page.locator('.service-grid').first().evaluate(el=>getComputedStyle(el).display),'grid');
+assert.equal(await page.locator('#nationality').evaluate(el=>getComputedStyle(el).display),'grid');
+assert.equal(await page.locator('#nationality').getAttribute('href'),'https://docs.google.com/forms/d/e/1FAIpQLSeoMatAkQg1rilN_L6PMhwZk2ygaoo9e2K3SnVN8wE6WBwtBQ/viewform');
+await page.locator('.language-order').click();
+assert.equal(await page.locator('.service-entry .bilingual').first().locator('span').first().getAttribute('lang'),'en');
+await page.locator('.language-order').click();
+assert.equal(await page.locator('.service-entry .bilingual').first().locator('span').first().getAttribute('lang'),'zh-Hant');
+
 assert.equal(await page.locator('#holidays').count(),1);
 assert.equal(await page.locator('.news-card').count(),0);
 assert.equal(await page.locator('#navigation a[href$="news.html"]').count(),0);

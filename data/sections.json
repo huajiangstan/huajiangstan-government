@@ -82,18 +82,18 @@
     "introEn": "Nationality, diplomacy, laws and public information.",
     "links": [
       {
-        "zh": "國籍申請與行政事務",
-        "en": "Nationality application and administrative affairs",
-        "url": "https://sites.google.com/view/huajiangstan/國家最高統治會議-supreme-governing-council/國家行政部-ministry-of-administration",
+        "zh": "國籍申請書",
+        "en": "Nationality application form",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSeoMatAkQg1rilN_L6PMhwZk2ygaoo9e2K3SnVN8wE6WBwtBQ/viewform",
         "id": "nationality",
         "group": "application",
-        "source": "原國家行政部頁面",
-        "sourceEn": "Previous Ministry of Administration page"
+        "source": "國家行政部申請表單",
+        "sourceEn": "Ministry of Administration form"
       },
       {
-        "zh": "外交申請",
-        "en": "Diplomatic applications",
-        "url": "https://forms.gle/dPf8XNqQj9FT8eMq8",
+        "zh": "外交事務表單",
+        "en": "Diplomatic affairs form",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSfBezdv4AHZUZ1kNEn_iBKdrmt_WdbvnzSlisF7Jh4-P12Fzw/viewform",
         "id": "diplomatic-application",
         "group": "application",
         "source": "外交及國際事務部表單",

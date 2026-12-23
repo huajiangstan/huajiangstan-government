@@ -104,3 +104,25 @@ document.querySelectorAll('.video-load').forEach(button=>{
   window.addEventListener('hashchange',()=>{if(cards.some(c=>'#'+c.id===location.hash)){query.value='';render();}});
   render();
 })();
+
+
+// Language order is a preference, not machine translation. Retain both languages.
+(() => {
+  const toggle=document.querySelector('.language-order');
+  if(!toggle)return;
+  let english=false;
+  try{english=localStorage.getItem('hjst-language-order')==='en';}catch{}
+  function apply(){
+    document.querySelectorAll('.bilingual').forEach(item=>{
+      const children=[...item.children];
+      const zh=children.find(el=>el.getAttribute('lang')==='zh-Hant');
+      const en=children.find(el=>el.getAttribute('lang')==='en');
+      if(zh&&en){item.insertBefore(english?en:zh,english?zh:en);}
+    });
+    toggle.textContent=english?'中文優先':'English first';
+    toggle.setAttribute('aria-pressed',String(english));
+    toggle.setAttribute('aria-label',english?'中文優先 / Chinese first':'English first / 英文優先');
+  }
+  toggle.hidden=false;apply();
+  toggle.addEventListener('click',()=>{english=!english;try{localStorage.setItem('hjst-language-order',english?'en':'zh');}catch{}apply();});
+})();
