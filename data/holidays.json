@@ -1,0 +1,216 @@
+{
+  "year": 2027,
+  "source": "使用者提供之2027年公眾假期一覽表；英文為參考譯名。",
+  "entries": [
+    {
+      "start": "2027-01-01",
+      "end": "2027-01-05",
+      "zh": "新年及登霄節",
+      "en": "New Year and Ascension Festival",
+      "kind": "national"
+    },
+    {
+      "start": "2027-01-23",
+      "end": null,
+      "zh": "行憲紀念日暨拜拉特夜",
+      "en": "Constitution Day and Barat Night",
+      "kind": "national"
+    },
+    {
+      "start": "2027-02-04",
+      "end": "2027-02-21",
+      "zh": "華人新年",
+      "en": "Lunar New Year",
+      "kind": "national"
+    },
+    {
+      "start": "2027-02-08",
+      "end": "2027-03-09",
+      "zh": "齋戒月",
+      "en": "Ramadan",
+      "kind": "religious"
+    },
+    {
+      "start": "2027-02-22",
+      "end": null,
+      "zh": "皇儲巒安宮奈子公主殿下華誕",
+      "en": "Birthday of H.R.H. Crown Princess Nako",
+      "kind": "national"
+    },
+    {
+      "start": "2027-02-22",
+      "end": null,
+      "zh": "聯邦直轄區日",
+      "en": "Federal Territory Day",
+      "kind": "state"
+    },
+    {
+      "start": "2027-03-10",
+      "end": null,
+      "zh": "開齋節",
+      "en": "Eid al-Fitr",
+      "kind": "national"
+    },
+    {
+      "start": "2027-03-14",
+      "end": null,
+      "zh": "新聞自由日",
+      "en": "Press Freedom Day",
+      "kind": "commemorative"
+    },
+    {
+      "start": "2027-03-14",
+      "end": null,
+      "zh": "阿爾帕德州設治紀念日",
+      "en": "Alpads State Foundation Day",
+      "kind": "state"
+    },
+    {
+      "start": "2027-03-29",
+      "end": null,
+      "zh": "華江尼西亞埃米爾蕾莉婭 · 瓦爾赫拉 · 愛莎殿下華誕",
+      "en": "Birthday of H.H. Emir Lelia · Valhera · Elsa of Huajiangnesia",
+      "kind": "state"
+    },
+    {
+      "start": "2027-04-01",
+      "end": null,
+      "zh": "歡愉節",
+      "en": "Festival of Joy",
+      "kind": "national"
+    },
+    {
+      "start": "2027-04-17",
+      "end": "2027-04-19",
+      "zh": "國慶節",
+      "en": "National Day",
+      "kind": "national"
+    },
+    {
+      "start": "2027-05-01",
+      "end": null,
+      "zh": "勞動人民節",
+      "en": "Workers' Day",
+      "kind": "national"
+    },
+    {
+      "start": "2027-05-03",
+      "end": null,
+      "zh": "德涅特琳塔州設治紀念日",
+      "en": "Dnetlinta State Foundation Day",
+      "kind": "state"
+    },
+    {
+      "start": "2027-05-16",
+      "end": null,
+      "zh": "哈芝節",
+      "en": "Eid al-Adha",
+      "kind": "national"
+    },
+    {
+      "start": "2027-05-17",
+      "end": null,
+      "zh": "洄瀾尼西亞州設治紀念日",
+      "en": "Huilannesia State Foundation Day",
+      "kind": "state"
+    },
+    {
+      "start": "2027-05-20",
+      "end": null,
+      "zh": "衛臺節",
+      "en": "Taiwan Defence Day",
+      "kind": "national"
+    },
+    {
+      "start": "2027-05-26",
+      "end": null,
+      "zh": "外交節",
+      "en": "Diplomacy Day",
+      "kind": "commemorative"
+    },
+    {
+      "start": "2027-06-06",
+      "end": null,
+      "zh": "伊斯蘭曆1449年新年",
+      "en": "Islamic New Year 1449 AH",
+      "kind": "national"
+    },
+    {
+      "start": "2027-06-09",
+      "end": null,
+      "zh": "端午節",
+      "en": "Dragon Boat Festival",
+      "kind": "national"
+    },
+    {
+      "start": "2027-07-21",
+      "end": null,
+      "zh": "格拉西尼亞州設治紀念日",
+      "en": "Graciana State Foundation Day",
+      "kind": "state"
+    },
+    {
+      "start": "2027-08-15",
+      "end": null,
+      "zh": "聖紀節",
+      "en": "Mawlid",
+      "kind": "national"
+    },
+    {
+      "start": "2027-08-22",
+      "end": null,
+      "zh": "華江尼西亞州設治紀念日",
+      "en": "Huajiangnesia State Foundation Day",
+      "kind": "state"
+    },
+    {
+      "start": "2027-09-15",
+      "end": null,
+      "zh": "中秋節",
+      "en": "Mid-Autumn Festival",
+      "kind": "national"
+    },
+    {
+      "start": "2027-09-17",
+      "end": null,
+      "zh": "德涅特琳塔埃米爾張文岑殿下華誕",
+      "en": "Birthday of H.H. Emir Elias Chang of Dnetlinta",
+      "kind": "state"
+    },
+    {
+      "start": "2027-09-22",
+      "end": null,
+      "zh": "衛國戰爭始戰紀念日",
+      "en": "Commemoration of the Beginning of the War of National Defence",
+      "kind": "national"
+    },
+    {
+      "start": "2027-10-09",
+      "end": "2027-10-11",
+      "zh": "華江斯坦日",
+      "en": "Huajiangstan Day",
+      "kind": "national"
+    },
+    {
+      "start": "2027-10-29",
+      "end": null,
+      "zh": "屠妖節",
+      "en": "Deepavali",
+      "kind": "national"
+    },
+    {
+      "start": "2027-11-14",
+      "end": null,
+      "zh": "全華江斯坦最高統治者華誕",
+      "en": "Birthday of the Supreme Ruler of Huajiangstan",
+      "kind": "national"
+    },
+    {
+      "start": "2027-12-24",
+      "end": "2027-12-26",
+      "zh": "平安夜及登霄節",
+      "en": "Christmas Eve and Ascension Festival",
+      "kind": "national"
+    }
+  ]
+}

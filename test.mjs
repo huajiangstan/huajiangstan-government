@@ -82,13 +82,15 @@ assert.ok(await page.locator('#search-results a').filter({hasText:'瓦爾多蘭'
 await page.keyboard.press('Escape');
 await page.goto(new URL('pages/news.html',root).href);
 await page.waitForURL('**/contact.html#official-channels');
-assert.equal(await page.locator('.official-links a').count(),5);
-assert.equal(await page.locator('.media-links a').count(),2);
-assert.equal(await page.locator('.contact-pending:disabled').count(),1);
+assert.equal(await page.locator('.official-links a').count(),6);
+assert.equal(await page.locator('.media-links a').count(),3);
+assert.equal(await page.locator('.contact-pending:disabled').count(),0);
 assert.equal(await page.locator('.last-updated').count(),1);
 assert.equal(await page.locator('.visitor-counter a img').count(),1);
 await page.goto(new URL('pages/services.html',root).href);
 assert.equal(await page.locator('.service-entry').count(),6);
+assert.equal(await page.locator('.holiday-row').count(),30);
+assert.equal(await page.locator('#nationality strong .bilingual > span').first().evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)');
 assert.equal(await page.locator('.service-entry .portal-icon').count(),6);
 assert.equal(await page.locator('.service-grid').first().evaluate(el=>getComputedStyle(el).display),'grid');
 assert.equal(await page.locator('#nationality').evaluate(el=>getComputedStyle(el).display),'grid');

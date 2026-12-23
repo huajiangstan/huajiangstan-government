@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "name": "華江斯坦政府資訊網",
   "nameEn": "Government Information Website of Huajiangstan",
   "country": "華江斯坦君憲國",
@@ -31,7 +31,7 @@
     },
     {
       "name": "X / Twitter",
-      "url": null
+      "url": "https://x.com/huajiangstan"
     }
   ],
   "facts": [
@@ -67,6 +67,10 @@
     {
       "name": "Instagram",
       "url": "https://www.instagram.com/ifrof_news/"
+    },
+    {
+      "name": "X / Twitter",
+      "url": "https://x.com/HJNS_GOV"
     }
   ],
   "visitorCounter": {

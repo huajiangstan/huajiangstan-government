@@ -126,3 +126,39 @@ document.querySelectorAll('.video-load').forEach(button=>{
   toggle.hidden=false;apply();
   toggle.addEventListener('click',()=>{english=!english;try{localStorage.setItem('hjst-language-order',english?'en':'zh');}catch{}apply();});
 })();
+
+// Copy the displayed address; no mail application required.
+(() => {
+  const btn=document.querySelector('.email-copy');
+  if(!btn)return;
+  const status=document.querySelector('#email-copy-status');
+  const address=btn.dataset.copyEmail;
+  btn.addEventListener('click',async()=>{
+    let copied=false;
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(address);copied=true;}}catch{}
+    if(!copied){
+      try{
+        const range=document.createRange();
+        range.selectNodeContents(document.querySelector('#government-email'));
+        const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+        copied=document.execCommand('copy');
+        if(copied)selection.removeAllRanges();
+      }catch{}
+    }
+    status.textContent=copied?'已複製電子郵件 / Email copied':'請選取並手動複製電子郵件 / Select and copy the address';
+  });
+})();
+
+// First home visit per tab; never intercept navigation or delay content.
+(() => {
+  const intro=document.querySelector('.entry-intro');
+  if(!intro)return;
+  try{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('hjst-entry-seen'))return;
+    sessionStorage.setItem('hjst-entry-seen','1');
+  }catch{return;}
+  intro.hidden=false;
+  const finish=()=>{intro.hidden=true;};
+  intro.addEventListener('animationend',finish,{once:true});
+  setTimeout(finish,850);
+})();

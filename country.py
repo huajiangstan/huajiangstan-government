@@ -27,7 +27,7 @@ def build_country(country, sources, bi, ext, internal, title, heading, layout, r
         ('divisions','行政區劃','Administrative divisions','皇冠領地及五州','Crown territory and five states')
     ]:
         cards+=f'<a class="country-card" href="{k}.html"><h3>{bi(zh,en)}</h3>{description(detail,detail_en)}<span class="arrow" aria-hidden="true">→</span></a>'
-    overview='<div class="profile-intro"><div><h2>'+bi('國家概況','National profile')+'</h2>'+description(profile['zh'],profile['en'])+'</div><div class="profile-art"><img src="../assets/images/emblem.png" alt="華江斯坦國徽 National emblem" width="240" height="220"></div></div>'+facts(profile['facts'])+'<div class="country-block">'+title('更多國家資訊','Explore national information')+'<div class="country-cards">'+cards+'</div></div>'+'<p class="record-note">'+bi('國家概況為華江斯坦官方自述。','The national profile reflects Huajiangstan’s own official description.')+'</p>'+source(about,'原官網國家概況','Previous national profile')
+    overview='<div class="profile-intro"><div><h2>'+bi('國家概況','National profile')+'</h2>'+description(profile['zh'],profile['en'])+'</div><div class="profile-art"><img src="../assets/images/emblem.png" alt="華江斯坦國徽 National emblem" width="240" height="220"></div></div>'+facts(profile['facts'])+'<div class="country-block">'+title('更多國家資訊','Explore national information')+'<div class="country-cards">'+cards+'</div></div>'+'<div class="country-profile-actions">'+ext(country['micropediaUrl'],'微國家百科：華江斯坦君憲國','Micropedia: Sultanate of Huajiangstan','directory-link')+'</div>'
     save('about','認識華江斯坦','About Huajiangstan',overview,'國家基本資訊與國家制度','National profile and system of government')
     syms=''
     for item in country['symbols']:

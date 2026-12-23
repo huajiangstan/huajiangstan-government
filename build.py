@@ -59,7 +59,23 @@ def contact_buttons(items,cls):
     return f'<div class="contact-grid {cls}">'+''.join(buttons)+'</div>'
 def contact_body():
     mail=portal_icon("mail","")
-    return f'<section class="container section contact-section"><div class="contact-mail"><a class="contact-button email-button" href="mailto:{url(site["email"])}">{mail}<span class="portal-copy"><strong>{bi("政府電子郵件","Government email")}</strong><small>{e(site["email"])}</small></span><span aria-hidden="true" class="portal-arrow">↗</span></a></div><section class="contact-group" id="official-channels"><h2>{bi("國家官方社群","Official channels")}</h2>{contact_buttons(site["social"],"official-links")}</section><section class="contact-group" id="media-channels"><h2>{bi("華江斯坦電訊報","The Telegraph of Huajiangstan")}</h2>{contact_buttons(site["mediaSocial"],"media-links")}</section></section>'
+    return f'<section class="container section contact-section"><div class="contact-mail"><div class="contact-button email-button email-display">{mail}<span class="portal-copy"><strong>{bi("政府電子郵件","Government email")}</strong><small id="government-email">{e(site["email"])}</small></span><button class="email-copy" type="button" data-copy-email="{url(site["email"])}" aria-label="複製政府電子郵件 Copy government email">{bi("複製","Copy")}</button></div><p class="copy-status" id="email-copy-status" role="status" aria-live="polite"></p></div><section class="contact-group" id="official-channels"><h2>{bi("國家官方社群","Official channels")}</h2>{contact_buttons(site["social"],"official-links")}</section><section class="contact-group" id="media-channels"><h2>{bi("華江斯坦電訊報","The Telegraph of Huajiangstan")}</h2>{contact_buttons(site["mediaSocial"],"media-links")}</section></section>'
+def holiday_calendar():
+    data=read('holidays')
+    labels={'national':('全國假期','National holiday'),'state':('州內節日','State holiday'),'commemorative':('紀念日（不放假）','Commemoration (no holiday)'),'religious':('宗教期間','Religious period')}
+    def date_text(start,end):
+        a=datetime.fromisoformat(start);b=datetime.fromisoformat(end) if end else None
+        zh=f'{a.month}月{a.day}日';en=a.strftime('%b ') + str(a.day)
+        if b:
+            zh+=f' – {b.day}日' if a.month==b.month else f' – {b.month}月{b.day}日'
+            en+=f'–{b.day}' if a.month==b.month else f' – {b.strftime("%b ")}{b.day}'
+        return bi(zh,en)
+    legend=''.join(f'<span class="holiday-kind kind-{k}">{bi(*v)}</span>' for k,v in labels.items())
+    rows=[]
+    for i,x in enumerate(data['entries'],1):
+        rows.append(f'<tr id="holiday-{i:02}" class="holiday-row"><td>{date_text(x["start"],x["end"])}</td><td>{bi(x["zh"],x["en"])}</td><td><span class="holiday-kind kind-{e(x["kind"])}">{bi(*labels[x["kind"]])}</span></td></tr>')
+    return f'<section class="service-holidays" id="holidays">{title("2027年公眾假期一覽表","Public Holidays of Huajiangstan 2027")}<div class="holiday-legend">{legend}</div><div class="holiday-scroll"><table class="holiday-table"><thead><tr><th scope="col">{bi("日期","Date")}</th><th scope="col">{bi("節日及紀念日","Holiday / observance")}</th><th scope="col">{bi("性質","Category")}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
+
 def service_body(section):
     icons={"nationality":("id",""),"diplomatic-application":("globe",""),"laws":("book",""),"travel":("compass",""),"missions":("building",""),"contact-government":("mail","")}
     def service_link(x):
@@ -73,13 +89,14 @@ def service_body(section):
     one=section.get('oneStopUrl')
     portal=ext(one,'一站式公共服務系統','One-stop public services','directory-link') if https_url(one) else ''
     notice=bi('本網站僅提供服務入口，不收集申請資料；部分表單可能需要 Google 帳戶。','This portal provides service links only and does not collect application data. Some forms may require a Google account.')
-    return '<section class="container section service-directory">'+portal+''.join(groups)+f'<section class="service-holidays" id="holidays">{title("公眾假期","Public holidays")}<p>{bi("正式假期表尚待公布。","Official holiday calendar pending.")}</p></section><p class="service-notice">{notice}</p></section>'
+    return '<section class="container section service-directory">'+portal+''.join(groups)+holiday_calendar()+f'<p class="service-notice">{notice}</p></section>'
 def footer(p):
     updated=UPDATED_AT.strftime("%Y-%m-%d %H:%M")
     time=f'<time class="last-updated" datetime="{UPDATED_AT.isoformat()}">{updated} (UTC+8)</time>'
     return f'''<footer class="footer"><div class="container footer-grid"><div><div class="footer-brand"><img src="{p}assets/images/flag.png" alt="國旗 National flag" width="54" height="34"><div>{bi(site['country'],site['countryEn'])}</div></div><p>{bi("本網站由華江斯坦君憲國政府負責維護","Maintained by the Government of the Sultanate of Huajiangstan.")}</p><p><a href="{p}pages/contact.html">{bi("聯絡我們","Contact us")}</a></p></div><div><h3>{bi("網站資訊","Website information")}</h3><p><a href="{url(site['oldSite'])}">原政府資訊網 · Previous website ↗</a></p><p><a href="{p}pages/resources.html">國家資源 · National resources</a></p><p class="version">v{e(site['version'])}</p><p class="updated-label">{bi("最後更新","Last updated")}{time}</p></div><div class="visitor-panel"><h3>{bi("來訪地區統計","Visitors by country or region")}</h3>{visitor_counter()}</div></div><div class="container footer-bottom"><span>© 華江斯坦君憲國政府 · Government of Huajiangstan</span><a href="#top">返回頂端 Back to top ↑</a></div></footer>'''
 def layout(p,active,main,page_title):
-    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page_title)} | {e(site['name'])}</title><meta name="description" content="華江斯坦政府資訊網：國家資訊、政府、外交、公共服務及官方社群。"><meta name="theme-color" content="#203b34"><link rel="icon" href="{p}assets/images/emblem.png" type="image/png"><link rel="stylesheet" href="{p}assets/css/main.css?v=0.8.0"><link rel="stylesheet" href="{p}assets/css/portal-v080.css"><script defer src="{p}assets/js/search-data.js?v=0.8.0"></script><script defer src="{p}assets/js/main.js?v=0.8.0"></script></head><body id="top" data-base="{p}">{header(p,active)}<main id="main" tabindex="-1">{main}</main>{footer(p)}<dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">網站搜尋 <span lang="en">Site search</span></h2><button class="search-close" type="button" aria-label="關閉 Close">×</button></div><label for="site-search">輸入關鍵字 Enter a keyword</label><input id="site-search" type="search" placeholder="外交、國旗、government…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog></body></html>'''
+    intro='<div class="entry-intro" aria-hidden="true" hidden><img src="assets/images/emblem.png" alt=""></div>' if active=="home" else ""
+    return f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page_title)} | {e(site['name'])}</title><meta name="description" content="華江斯坦政府資訊網：國家資訊、政府、外交、公共服務及官方社群。"><meta name="theme-color" content="#203b34"><link rel="icon" href="{p}assets/images/emblem.png" type="image/png"><link rel="stylesheet" href="{p}assets/css/main.css?v=0.9.0"><link rel="stylesheet" href="{p}assets/css/portal-v090.css"><script defer src="{p}assets/js/search-data.js?v=0.9.0"></script><script defer src="{p}assets/js/main.js?v=0.9.0"></script></head><body id="top" data-base="{p}">{intro}{header(p,active)}<main id="main" tabindex="-1">{main}</main>{footer(p)}<dialog class="search-dialog" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">網站搜尋 <span lang="en">Site search</span></h2><button class="search-close" type="button" aria-label="關閉 Close">×</button></div><label for="site-search">輸入關鍵字 Enter a keyword</label><input id="site-search" type="search" placeholder="外交、國旗、government…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog></body></html>'''
 p=''
 hero=site['hero'][0]; motto_zh=e(site['motto'].replace('，','，\n')); motto=f'<span class="bilingual"><span lang="zh-Hant">{motto_zh}</span><span lang="{e(site.get("mottoLang","en"))}">{e(site["mottoEn"])}</span></span>'; facts=''.join(f'<div class="fact"><strong>{e(x["value"])}</strong>{bi(x["zh"],x["en"])}</div>' for x in site['facts'])
 quick=''.join(f'<a class="quick-item" href="{href}"><span class="quick-mark" aria-hidden="true">{symbol}</span>{bi(zh,en)}<span class="arrow" aria-hidden="true">→</span></a>' for href,symbol,zh,en in [('https://huajiangstan.github.io/index.html','法','法規查詢','Laws & archives'),('pages/foreign.html','外','外交事務','Diplomatic affairs'),(next(x['url'] for sec in sections if sec['id']=='services' for x in sec['links'] if x['id']=='nationality'),'籍','國籍申請','Nationality'),('pages/services.html#holidays','曆','公眾假期','Public holidays')])
@@ -114,6 +131,9 @@ for s in sections:
     if s['id']=='government': continue
     index.extend({'title':a['zh'],'en':a['en'],'href':a['url'],'keywords':s['zh']} for a in s['links'])
 index.extend(country_index)
+index.append({'title':'微國家百科：華江斯坦君憲國','en':'Micropedia: Sultanate of Huajiangstan','href':read('country')['micropediaUrl'],'keywords':'華江斯坦 百科 國家概況'})
+index.append({'title':'2027年公眾假期','en':'Public holidays 2027','href':'pages/services.html#holidays','keywords':'假期 節日 紀念日 holiday calendar'})
+index.extend({'title':x['zh'],'en':x['en'],'href':f'pages/services.html#holiday-{i:02}','keywords':'2027 '+x['start']+' 公眾假期 holiday'} for i,x in enumerate(read('holidays')['entries'],1))
 index.extend(gov_index)
 index.extend(dip_index)
 index.extend(royal_index)

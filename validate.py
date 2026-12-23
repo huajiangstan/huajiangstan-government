@@ -30,14 +30,14 @@ def validate():
             assert any(a.get('http-equiv')=='refresh' and a.get('content')=='0; url=contact.html#official-channels' for a in doc.all('meta'))
             assert any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for a in doc.all('meta'))
             continue
-        assert 'v0.8.0' in f.read_text(),f
+        assert 'v0.9.0' in f.read_text(),f
         assert doc.count('language-order')==1
-        assert any(a.get('href','').endswith('portal-v080.css') for a in doc.all('link'))
-        assert any(a.get('href','').endswith('main.css?v=0.8.0') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('portal-v090.css') for a in doc.all('link'))
+        assert any(a.get('href','').endswith('main.css?v=0.9.0') for a in doc.all('link'))
         assert not any(a.get('href','').endswith('news.html') for a in doc.all('a'))
         assert doc.count('news-card')==0 and doc.count('news-section')==0
         channels=json.loads((ROOT/'data/site.json').read_text())
-        assert len(channels['social'])==6 and len(channels['mediaSocial'])==2
+        assert len(channels['social'])==6 and len(channels['mediaSocial'])==3
         hrefs={a.get('href') for a in doc.all('a')}
         assert sum(a.get('href','').endswith('contact.html') for a in doc.all('a'))>=2
         updated=[a for a in doc.all('time') if 'last-updated' in a.get('class','').split()]
@@ -45,9 +45,11 @@ def validate():
         if f.stem=='contact':
             assert 'official-channels' in doc.ids() and 'media-channels' in doc.ids()
             assert all(x['url'] in hrefs for x in channels['social']+channels['mediaSocial'] if x['url'])
-            assert doc.count('contact-button')==9
-            assert sum(a.get('disabled') is not None or 'disabled' in a for a in doc.all('button') if 'contact-pending' in a.get('class','').split())==1
-            assert 'mailto:'+channels['email'] in hrefs
+            assert doc.count('contact-button')==10
+            assert sum(a.get('disabled') is not None or 'disabled' in a for a in doc.all('button') if 'contact-pending' in a.get('class','').split())==0
+            assert 'mailto:'+channels['email'] not in hrefs
+            assert next(a['data-copy-email'] for a in doc.all('button') if 'email-copy' in a.get('class','').split())==channels['email']
+            assert 'https://x.com/huajiangstan' in hrefs and 'https://x.com/HJNS_GOV' in hrefs
         else:
             assert not any(x['url'] in hrefs for x in channels['social'] if x['url'])
         counter=channels['visitorCounter']
@@ -63,7 +65,7 @@ def validate():
         path,_,anchor=x['href'].partition('#');dest=(ROOT/path).resolve()
         assert dest in docs,x
         if anchor:assert anchor in docs[dest].ids(),x
-    assert len(index)==265,len(index)
+    assert len(index)==299,len(index)
     assert not any(x['href']=='pages/news.html' for x in index)
     assert json.loads((ROOT/'data/news.json').read_text())==[]
     home=(ROOT/'index.html').read_text()
@@ -72,10 +74,22 @@ def validate():
     assert len(stamps)==1,stamps
     page=lambda n:docs[(ROOT/'pages'/f'{n}.html').resolve()]
     assert page('services').count('service-entry')==6
+    holidays=json.loads((ROOT/'data/holidays.json').read_text())
+    from collections import Counter
+    assert len(holidays['entries'])==30
+    assert Counter(x['kind'] for x in holidays['entries'])=={'national':19,'state':8,'commemorative':2,'religious':1}
+    assert page('services').count('holiday-row')==30
+    assert all('holiday-%02d'%i in page('services').ids() for i in range(1,31))
+    assert '正式假期表尚待公布' not in (ROOT/'pages/services.html').read_text()
+    about=(ROOT/'pages/about.html').read_text()
+    assert '國家概況為華江斯坦官方自述' not in about and '依官方資料與微國家百科整理' not in about
+    assert json.loads((ROOT/'data/country.json').read_text())['micropediaUrl'] in about
+    assert docs[(ROOT/'index.html').resolve()].count('entry-intro')==1
+    assert all(doc.count('entry-intro')==0 for f,doc in docs.items() if f.stem!='index')
     assert page('services').count('portal-icon')==6
-    assert page('contact').count('portal-icon')==9
+    assert page('contact').count('portal-icon')==10
     assert page('services').count('portal-arrow')==6
-    assert page('contact').count('portal-arrow')==8
+    assert page('contact').count('portal-arrow')==9
     national='https://docs.google.com/forms/d/e/1FAIpQLSeoMatAkQg1rilN_L6PMhwZk2ygaoo9e2K3SnVN8wE6WBwtBQ/viewform'
     foreign_form='https://docs.google.com/forms/d/e/1FAIpQLSfBezdv4AHZUZ1kNEn_iBKdrmt_WdbvnzSlisF7Jh4-P12Fzw/viewform'
     assert next(a['href'] for a in page('services').all('a') if a.get('id')=='nationality')==national
@@ -83,7 +97,7 @@ def validate():
     assert national in home
     assert any(x['href']==national for x in index) and any(x['href']==foreign_form for x in index)
     assert not any('dPf8XNqQj9FT8eMq8' in f.read_text() for f in html)
-    css=(ROOT/'assets/css/portal-v080.css').read_text()
+    css=(ROOT/'assets/css/portal-v090.css').read_text()
     assert css.count('{')==css.count('}')
     assert all(selector in css for selector in ('.service-grid','.contact-grid','.portal-icon','.service-application .service-entry'))
     assert all(x in page('services').ids() for x in ('nationality','diplomatic-application','holidays','laws','travel','missions','contact-government'))
